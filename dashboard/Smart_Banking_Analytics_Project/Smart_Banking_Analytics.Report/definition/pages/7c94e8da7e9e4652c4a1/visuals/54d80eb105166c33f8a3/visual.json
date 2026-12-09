@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "54d80eb105166c33f8a3",
+  "position": {
+    "x": 975,
+    "y": 695,
+    "z": 4000,
+    "height": 335,
+    "width": 915,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_application"
+                    }
+                  },
+                  "Property": "credit_type"
+                }
+              },
+              "queryRef": "bi fact_credit_application.credit_type",
+              "nativeQueryRef": "Type de crédit",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Montant total des crédits"
+                }
+              },
+              "queryRef": "bi dim_client.Montant total des crédits",
+              "nativeQueryRef": "Montant demandé total"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi dim_client"
+                  }
+                },
+                "Property": "Montant total des crédits"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Montants demandés par type de crédit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

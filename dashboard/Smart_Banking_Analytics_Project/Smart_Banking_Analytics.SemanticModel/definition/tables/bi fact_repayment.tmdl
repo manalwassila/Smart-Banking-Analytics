@@ -1,0 +1,120 @@
+table 'bi fact_repayment'
+	lineageTag: fe6a6592-7cbf-4051-84da-3cf924259d3d
+
+	column sk_id_instalment
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a54fa2f-3dce-42df-919c-130d3deb43a9
+		summarizeBy: sum
+		sourceColumn: sk_id_instalment
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_id_curr
+		dataType: int64
+		formatString: 0
+		lineageTag: 373d44c1-daa8-45a3-b2bc-e5a215319506
+		summarizeBy: none
+		sourceColumn: sk_id_curr
+
+		annotation SummarizationSetBy = Automatic
+
+	column instalment_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 73d63b42-b087-495f-b2f1-cb73afe46ca5
+		summarizeBy: sum
+		sourceColumn: instalment_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column due_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ff6172e2-61b2-433d-8fe0-d291fcee3a6e
+		summarizeBy: none
+		sourceColumn: due_date
+
+		variation Variation
+			isDefault
+			relationship: 2224b4c7-6789-42bf-ba2d-ea2bad6159e1
+			defaultHierarchy: LocalDateTable_0812b7ee-cce9-492b-a25d-849dc9fb595d.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column payment_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 97000279-97ed-435c-ac8f-9b75baf6c7f9
+		summarizeBy: none
+		sourceColumn: payment_date
+
+		variation Variation
+			isDefault
+			relationship: ed59d461-416e-4bc3-acd7-fab1ea50501b
+			defaultHierarchy: LocalDateTable_91b64b31-d525-4c2f-ba36-512f0964e627.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column amount_due_mad
+		dataType: double
+		lineageTag: 8633e819-dd17-4212-9f54-345f71ade560
+		summarizeBy: sum
+		sourceColumn: amount_due_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_paid_mad
+		dataType: double
+		lineageTag: ac14e944-7b88-42a3-ac57-14dad3767dd6
+		summarizeBy: sum
+		sourceColumn: amount_paid_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 74e53431-e5a5-4b84-8221-8f6ae48caf94
+		summarizeBy: sum
+		sourceColumn: payment_delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late_payment
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7238129b-a63b-4ea6-9b65-3f25a3e65200
+		summarizeBy: none
+		sourceColumn: is_late_payment
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_partial_payment
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3cc29b96-dd60-4c07-9871-e36af48356bb
+		summarizeBy: none
+		sourceColumn: is_partial_payment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi fact_repayment' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "smart_banking_db"),
+				    bi_fact_repayment = Source{[Schema="bi",Item="fact_repayment"]}[Data]
+				in
+				    bi_fact_repayment
+
+	annotation PBI_ResultType = Table
+

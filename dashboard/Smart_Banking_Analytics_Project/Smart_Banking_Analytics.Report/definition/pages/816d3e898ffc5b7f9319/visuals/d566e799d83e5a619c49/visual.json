@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d566e799d83e5a619c49",
+  "position": {
+    "x": 30,
+    "y": 15,
+    "z": 1000,
+    "height": 102,
+    "width": 1860,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "SMART BANKING ANALYTICS",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Aptos Display",
+                      "fontSize": "28px",
+                      "color": "#12304A"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Performance ML — validation comparative et test final",
+                    "textStyle": {
+                      "fontStyle": "italic",
+                      "fontFamily": "Aptos",
+                      "fontSize": "20px",
+                      "color": "#2E77A5",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Données synthétiques — outil expérimental d’aide à la décision humaine",
+                    "textStyle": {
+                      "fontFamily": "Aptos",
+                      "fontSize": "11px",
+                      "color": "#5B6B7A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

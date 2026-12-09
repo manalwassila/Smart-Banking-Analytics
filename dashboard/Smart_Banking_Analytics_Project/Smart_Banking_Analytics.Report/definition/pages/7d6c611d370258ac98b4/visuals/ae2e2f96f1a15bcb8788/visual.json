@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ae2e2f96f1a15bcb8788",
+  "position": {
+    "x": 30,
+    "y": 370,
+    "z": 8000,
+    "height": 230,
+    "width": 608,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_prediction"
+                    }
+                  },
+                  "Property": "credit_type"
+                }
+              },
+              "queryRef": "bi fact_credit_prediction.credit_type",
+              "nativeQueryRef": "Type de crédit",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Probabilite moyenne de defaut"
+                }
+              },
+              "queryRef": "bi dim_client.Probabilite moyenne de defaut",
+              "nativeQueryRef": "Probabilite moyenne de defaut"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Probabilité moyenne par type de crédit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

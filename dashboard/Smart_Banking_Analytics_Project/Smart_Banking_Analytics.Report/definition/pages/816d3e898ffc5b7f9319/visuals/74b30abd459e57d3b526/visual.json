@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "74b30abd459e57d3b526",
+  "position": {
+    "x": 30,
+    "y": 132,
+    "z": 2000,
+    "height": 112,
+    "width": 1860,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Accuracy test finale"
+                }
+              },
+              "queryRef": "bi dim_client.Accuracy test finale",
+              "nativeQueryRef": "Accuracy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Precision test finale"
+                }
+              },
+              "queryRef": "bi dim_client.Precision test finale",
+              "nativeQueryRef": "Précision défaut"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Recall test final"
+                }
+              },
+              "queryRef": "bi dim_client.Recall test final",
+              "nativeQueryRef": "Recall défaut"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "F1 test final"
+                }
+              },
+              "queryRef": "bi dim_client.F1 test final",
+              "nativeQueryRef": "F1-score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "F2 test final"
+                }
+              },
+              "queryRef": "bi dim_client.F2 test final",
+              "nativeQueryRef": "F2-score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "ROC AUC test final"
+                }
+              },
+              "queryRef": "bi dim_client.ROC AUC test final",
+              "nativeQueryRef": "ROC-AUC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "PR AUC test final"
+                }
+              },
+              "queryRef": "bi dim_client.PR AUC test final",
+              "nativeQueryRef": "PR-AUC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Brier test final"
+                }
+              },
+              "queryRef": "bi dim_client.Brier test final",
+              "nativeQueryRef": "Brier score"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

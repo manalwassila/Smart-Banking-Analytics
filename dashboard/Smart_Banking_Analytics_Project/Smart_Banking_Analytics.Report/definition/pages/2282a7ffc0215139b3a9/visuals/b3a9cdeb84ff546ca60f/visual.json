@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b3a9cdeb84ff546ca60f",
+  "position": {
+    "x": 656,
+    "y": 355,
+    "z": 6000,
+    "height": 270,
+    "width": 608,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_repayment"
+                    }
+                  },
+                  "Property": "due_date"
+                }
+              },
+              "queryRef": "bi fact_repayment.due_date",
+              "nativeQueryRef": "Date d'échéance",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Paiements en retard"
+                }
+              },
+              "queryRef": "bi dim_client.Paiements en retard",
+              "nativeQueryRef": "Paiements en retard"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Paiements en retard par échéance'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

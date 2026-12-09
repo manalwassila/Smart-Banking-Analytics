@@ -1,0 +1,23 @@
+{
+  "name": "Smart Banking Analytics",
+  "dataColors": ["#12304A", "#2E77A5", "#36A6C8", "#3B8C6E", "#E6A23C", "#C94C4C", "#8AA0B2", "#5B6B7A"],
+  "background": "#F4F7FA",
+  "foreground": "#163247",
+  "tableAccent": "#2E77A5",
+  "good": "#3B8C6E",
+  "neutral": "#E6A23C",
+  "bad": "#C94C4C",
+  "maximum": "#C94C4C",
+  "center": "#E6A23C",
+  "minimum": "#3B8C6E",
+  "null": "#D8E0E8",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{"show": true, "fontFamily": "Aptos", "fontSize": 12, "color": {"solid": {"color": "#163247"}}}],
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+        "border": [{"show": true, "color": {"solid": {"color": "#D8E0E8"}}}]
+      }
+    }
+  }
+}

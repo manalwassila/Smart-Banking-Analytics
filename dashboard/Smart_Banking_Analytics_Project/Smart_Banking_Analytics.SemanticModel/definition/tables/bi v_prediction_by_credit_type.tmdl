@@ -1,0 +1,93 @@
+table 'bi v_prediction_by_credit_type'
+	lineageTag: 063a3b14-b5a7-4967-8333-e92d40b740ad
+
+	column credit_type
+		dataType: string
+		lineageTag: 323e0279-a8e4-44d9-9ddc-2440f308d36c
+		summarizeBy: none
+		sourceColumn: credit_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column context
+		dataType: string
+		lineageTag: 86e6b2f2-02f8-46be-8bbd-31de12f84174
+		summarizeBy: none
+		sourceColumn: context
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_name
+		dataType: string
+		lineageTag: 25250a01-a07e-4ab2-ac04-752424fab6a7
+		summarizeBy: none
+		sourceColumn: model_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_version
+		dataType: string
+		lineageTag: 765b6fdd-0055-470f-9782-0d5ce4e7c531
+		summarizeBy: none
+		sourceColumn: model_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column scored_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bd8d205-7f03-4417-a6a5-1e2f13fadb8a
+		summarizeBy: sum
+		sourceColumn: scored_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column scored_applications
+		dataType: int64
+		formatString: 0
+		lineageTag: f01fb11f-8fe3-4efe-ae91-9d621b271280
+		summarizeBy: sum
+		sourceColumn: scored_applications
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_risky_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 68a6e88b-0af1-4082-a709-40b90efa409d
+		summarizeBy: sum
+		sourceColumn: predicted_risky_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_predicted_probability
+		dataType: double
+		lineageTag: 44bfb93c-40a8-43fe-b6e9-f59abe71aec4
+		summarizeBy: sum
+		sourceColumn: mean_predicted_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column observed_default_rate_on_scored_rows
+		dataType: double
+		lineageTag: 38aa4834-8ed2-47fc-b5c6-12fa3110cde7
+		summarizeBy: sum
+		sourceColumn: observed_default_rate_on_scored_rows
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'bi v_prediction_by_credit_type' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "smart_banking_db"),
+				    bi_v_prediction_by_credit_type = Source{[Schema="bi",Item="v_prediction_by_credit_type"]}[Data]
+				in
+				    bi_v_prediction_by_credit_type
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1b9f8a29e5595939aebb",
+  "position": {
+    "x": 975,
+    "y": 355,
+    "z": 7000,
+    "height": 280,
+    "width": 915,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "feature_name"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.feature_name",
+              "nativeQueryRef": "Variable",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "contribution_direction"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.contribution_direction",
+              "nativeQueryRef": "Sens de contribution"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bi fact_prediction_explanation"
+                        }
+                      },
+                      "Property": "shap_contribution"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(bi fact_prediction_explanation.shap_contribution)",
+              "nativeQueryRef": "Average of shap_contribution"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Contributions SHAP positives et négatives'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

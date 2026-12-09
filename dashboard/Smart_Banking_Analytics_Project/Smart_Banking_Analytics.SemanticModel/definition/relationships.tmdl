@@ -1,0 +1,134 @@
+relationship 85693e49-ecc7-4f9e-8e1d-c92071217d8c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi dim_model'.trained_at
+	toColumn: LocalDateTable_51c09bb2-0936-478c-afe5-1ee3f8cba5a2.Date
+
+relationship b0c02ca0-c7a8-4328-b71a-270f0517ff7c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi fact_bureau_monthly'.month_date
+	toColumn: LocalDateTable_1a4207f9-7d46-41a4-a20e-72c7b6c7e891.Date
+
+relationship cc391d29-c981-40b5-a0d9-5c53e46a9c2e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi fact_credit_application'.application_date
+	toColumn: LocalDateTable_3ce68389-cb47-4aa1-99f8-10e5ff6e5698.Date
+
+relationship f988347c-3008-40cf-a01f-065617afbd7b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi fact_credit_history'.credit_start_date
+	toColumn: LocalDateTable_a2034d09-8456-4d51-abf3-06488755bc06.Date
+
+relationship 7eb90d19-c123-4d33-85ad-1a04ff5da5e3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi fact_credit_prediction'.application_date
+	toColumn: LocalDateTable_91dd0587-860b-454c-b2e9-a4790de305c4.Date
+
+relationship 38ec902d-68ad-4eee-9abd-aba78a670015
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi fact_credit_prediction'.predicted_at
+	toColumn: LocalDateTable_e9a758ac-b74b-4bba-97f8-7ec410d4ed85.Date
+
+relationship ec349d82-7406-450e-b957-774d4d0e4344
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi fact_model_metrics'.evaluated_at
+	toColumn: LocalDateTable_6c1cbb0a-38b3-400d-ae0e-d96a3749dbc5.Date
+
+relationship 2224b4c7-6789-42bf-ba2d-ea2bad6159e1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi fact_repayment'.due_date
+	toColumn: LocalDateTable_0812b7ee-cce9-492b-a25d-849dc9fb595d.Date
+
+relationship ed59d461-416e-4bc3-acd7-fab1ea50501b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi fact_repayment'.payment_date
+	toColumn: LocalDateTable_91b64b31-d525-4c2f-ba36-512f0964e627.Date
+
+relationship e4fec0b3-3348-4644-98af-740392ba8c57
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi v_customer_financial_profile'.application_date
+	toColumn: LocalDateTable_df3d6d2b-bca5-4a16-a57f-ac58e38cd147.Date
+
+relationship 5f48bc58-854b-4790-995a-a65381921953
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi v_repayment_monthly'.due_month
+	toColumn: LocalDateTable_04c696d9-a87a-4330-900f-0f6c242304d6.Date
+
+relationship AutoDetected_e8740c40-3d55-4928-baf5-3c75a826517d
+	fromColumn: 'bi fact_bureau_monthly'.sk_id_curr
+	toColumn: 'bi dim_client'.sk_id_curr
+
+relationship AutoDetected_40b3e9b8-2ffc-42c9-ad40-728131357285
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'bi fact_credit_application'.sk_id_curr
+	toColumn: 'bi dim_client'.sk_id_curr
+
+relationship AutoDetected_ab140094-4037-4947-ad1f-f7263dba0848
+	fromColumn: 'bi fact_credit_history'.sk_id_curr
+	toColumn: 'bi dim_client'.sk_id_curr
+
+relationship AutoDetected_2475b3c2-b0c4-4813-bd58-8eccd843a6d6
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'bi fact_credit_prediction'.sk_id_curr
+	toColumn: 'bi dim_client'.sk_id_curr
+
+relationship AutoDetected_ad12a05e-596f-4593-b1d5-2d63978d97bb
+	fromColumn: 'bi fact_repayment'.sk_id_curr
+	toColumn: 'bi dim_client'.sk_id_curr
+
+relationship AutoDetected_c7375c40-98dd-48e8-af78-e97eaca218db
+	fromColumn: 'bi fact_prediction_explanation'.sk_id_curr
+	toColumn: 'bi dim_client'.sk_id_curr
+
+relationship AutoDetected_3f1d7296-a5ae-4190-8d03-2238515b95c5
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'bi v_customer_financial_profile'.sk_id_curr
+	toColumn: 'bi dim_client'.sk_id_curr
+
+relationship AutoDetected_a59b129e-902c-438a-b070-2772dd7fec47
+	fromColumn: 'bi fact_credit_prediction'.model_id
+	toColumn: 'bi dim_model'.model_id
+
+relationship AutoDetected_2b95204b-09d1-4491-a69e-223ec00a7cf8
+	fromColumn: 'bi fact_model_metrics'.model_id
+	toColumn: 'bi dim_model'.model_id
+
+relationship AutoDetected_e2112027-c6ac-4176-b4e5-63737483774f
+	isActive: false
+	fromColumn: 'bi fact_prediction_explanation'.model_id
+	toColumn: 'bi dim_model'.model_id
+
+relationship AutoDetected_0a3c1290-174b-4aeb-8c81-db0d08ac9285
+	fromColumn: 'bi v_prediction_by_credit_type'.model_name
+	toColumn: 'bi dim_model'.model_name
+
+relationship AutoDetected_fc36cef7-3e66-4578-8777-5ba5df66480e
+	fromColumn: 'bi fact_credit_application'.credit_type
+	toColumn: 'bi v_default_by_credit_type'.credit_type
+
+relationship AutoDetected_1ccdfcd6-d164-4e64-b08a-5e5ad7c76c7b
+	isActive: false
+	fromColumn: 'bi fact_credit_history'.credit_type
+	toColumn: 'bi v_default_by_credit_type'.credit_type
+
+relationship AutoDetected_02c60563-09a6-49c5-9f99-2d5244162f77
+	isActive: false
+	fromColumn: 'bi fact_credit_prediction'.credit_type
+	toColumn: 'bi v_default_by_credit_type'.credit_type
+
+relationship AutoDetected_dde646b6-09e7-46ec-9dc1-011e96d352f0
+	isActive: false
+	fromColumn: 'bi v_customer_financial_profile'.credit_type
+	toColumn: 'bi v_default_by_credit_type'.credit_type
+
+relationship AutoDetected_1a6297ca-5298-4fb1-a244-537109490217
+	fromColumn: 'bi v_prediction_by_credit_type'.credit_type
+	toColumn: 'bi v_default_by_credit_type'.credit_type
+
+relationship AutoDetected_ced16e2e-272c-4b2f-b16a-4760b130c621
+	isActive: false
+	fromColumn: 'bi fact_prediction_explanation'.prediction_id
+	toColumn: 'bi fact_credit_prediction'.prediction_id
+

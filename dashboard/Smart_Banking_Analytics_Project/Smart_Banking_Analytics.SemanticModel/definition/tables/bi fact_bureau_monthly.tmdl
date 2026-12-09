@@ -1,0 +1,96 @@
+table 'bi fact_bureau_monthly'
+	lineageTag: 6b1ae626-74bf-43df-b4c8-e9589874d302
+
+	column sk_id_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b2054ca-be28-4062-afd8-869cebc703a4
+		summarizeBy: sum
+		sourceColumn: sk_id_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_id_curr
+		dataType: int64
+		formatString: 0
+		lineageTag: abab40b9-0a28-4420-b1e9-8fceab44860d
+		summarizeBy: none
+		sourceColumn: sk_id_curr
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9389faaf-b9e1-49c2-9435-ab4ac43d4ce5
+		summarizeBy: none
+		sourceColumn: month_date
+
+		variation Variation
+			isDefault
+			relationship: b0c02ca0-c7a8-4328-b71a-270f0517ff7c
+			defaultHierarchy: LocalDateTable_1a4207f9-7d46-41a4-a20e-72c7b6c7e891.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column utilization_rate
+		dataType: double
+		lineageTag: 44262388-799b-4561-afd5-ef3d4c6ae417
+		summarizeBy: sum
+		sourceColumn: utilization_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column account_balance_mad
+		dataType: double
+		lineageTag: 82322b5a-658f-4c5a-99f3-33b64eb355a1
+		summarizeBy: sum
+		sourceColumn: account_balance_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column overdue_amount_mad
+		dataType: double
+		lineageTag: 4c10af7d-9450-4976-a191-73b8e9a9bd90
+		summarizeBy: sum
+		sourceColumn: overdue_amount_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column active_credit_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a7340d6-7851-41a9-a68c-d838742fcf01
+		summarizeBy: sum
+		sourceColumn: active_credit_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column missed_payment_count_12m
+		dataType: int64
+		formatString: 0
+		lineageTag: 10cbb154-d52e-4e9e-9010-71a48adcbfd5
+		summarizeBy: sum
+		sourceColumn: missed_payment_count_12m
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi fact_bureau_monthly' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "smart_banking_db"),
+				    bi_fact_bureau_monthly = Source{[Schema="bi",Item="fact_bureau_monthly"]}[Data]
+				in
+				    bi_fact_bureau_monthly
+
+	annotation PBI_ResultType = Table
+

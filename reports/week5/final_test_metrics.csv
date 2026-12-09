@@ -1,0 +1,2 @@
+threshold,accuracy,precision_default,recall_default,f1_default,f2_default,false_positive_rate,false_negative_rate,roc_auc,pr_auc,brier_score,log_loss,tn,fp,fn,tp,model,calibration,version,test_dates_start,test_dates_end,test_previously_consulted_week4
+0.225,0.7506234413965087,0.3809154383242824,0.5206786850477201,0.4399641577060932,0.4850819996048212,0.196092886103944,0.47932131495228,0.703317895051737,0.36753142664830446,0.13798714304864237,0.44000486770793534,6543,1596,904,982,logistic_regression,sigmoid,week5-1.0.0-d9cd68cbba,2025-05-26,2025-12-30,True

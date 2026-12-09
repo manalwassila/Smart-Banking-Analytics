@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1caf3a28ab0a517d8b2b",
+  "position": {
+    "x": 30,
+    "y": 620,
+    "z": 9000,
+    "height": 220,
+    "width": 915,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "bi fact_credit_prediction"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "application_date"
+                        }
+                      },
+                      "Hierarchy": "Hiérarchie de dates"
+                    }
+                  },
+                  "Level": "Année"
+                }
+              },
+              "queryRef": "bi fact_credit_prediction.application_date.Variation.Hiérarchie de dates.Année",
+              "nativeQueryRef": "application_date Année",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "bi fact_credit_prediction"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "application_date"
+                        }
+                      },
+                      "Hierarchy": "Hiérarchie de dates"
+                    }
+                  },
+                  "Level": "Mois"
+                }
+              },
+              "queryRef": "bi fact_credit_prediction.application_date.Variation.Hiérarchie de dates.Mois",
+              "nativeQueryRef": "application_date Mois",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Probabilite moyenne de defaut"
+                }
+              },
+              "queryRef": "bi dim_client.Probabilite moyenne de defaut",
+              "nativeQueryRef": "Probabilite moyenne de defaut"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Probabilité moyenne de défaut dans le temps'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

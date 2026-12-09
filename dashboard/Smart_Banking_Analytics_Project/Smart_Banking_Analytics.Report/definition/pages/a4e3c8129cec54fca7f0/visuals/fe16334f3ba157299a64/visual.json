@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fe16334f3ba157299a64",
+  "position": {
+    "x": 30,
+    "y": 132,
+    "z": 2000,
+    "height": 112,
+    "width": 1860,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "SHAP moyen absolu"
+                }
+              },
+              "queryRef": "bi dim_client.SHAP moyen absolu",
+              "nativeQueryRef": "SHAP moyen absolu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Faux positifs"
+                }
+              },
+              "queryRef": "bi dim_client.Faux positifs",
+              "nativeQueryRef": "Faux positifs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Faux negatifs"
+                }
+              },
+              "queryRef": "bi dim_client.Faux negatifs",
+              "nativeQueryRef": "Faux negatifs"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

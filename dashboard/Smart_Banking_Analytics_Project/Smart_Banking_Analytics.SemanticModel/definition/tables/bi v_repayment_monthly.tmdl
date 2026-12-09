@@ -1,0 +1,89 @@
+table 'bi v_repayment_monthly'
+	lineageTag: 13dd87b4-904e-44fc-a57b-ace1334483fa
+
+	column due_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8a2f3641-36a6-4771-9184-878a0cca7561
+		summarizeBy: none
+		sourceColumn: due_month
+
+		variation Variation
+			isDefault
+			relationship: 5f48bc58-854b-4790-995a-a65381921953
+			defaultHierarchy: LocalDateTable_04c696d9-a87a-4330-900f-0f6c242304d6.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column repayment_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ac6e123-b642-43d3-ae07-724c585472b2
+		summarizeBy: sum
+		sourceColumn: repayment_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_due_mad
+		dataType: double
+		lineageTag: f4d6111b-6ba3-4f93-8beb-85871e206b66
+		summarizeBy: sum
+		sourceColumn: amount_due_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_paid_mad
+		dataType: double
+		lineageTag: 476ab8b2-5425-4ee8-89c8-cf1b3685fabf
+		summarizeBy: sum
+		sourceColumn: amount_paid_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_payment_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f98228b-cab5-461d-ab0f-a88056af114f
+		summarizeBy: sum
+		sourceColumn: late_payment_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column partial_payment_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3036401b-83c3-403a-b78e-2e988cd7539f
+		summarizeBy: sum
+		sourceColumn: partial_payment_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_payment_rate
+		dataType: double
+		lineageTag: 230f9782-d420-4c2c-87e2-8947a5d1dd26
+		summarizeBy: sum
+		sourceColumn: late_payment_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'bi v_repayment_monthly' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "smart_banking_db"),
+				    bi_v_repayment_monthly = Source{[Schema="bi",Item="v_repayment_monthly"]}[Data]
+				in
+				    bi_v_repayment_monthly
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

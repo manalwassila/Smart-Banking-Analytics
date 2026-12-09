@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "2282a7ffc0215139b3a9",
+  "displayName": "06 - Analyse des remboursements",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "85eeb4510b5c523fb802",
+    "type": "Default",
+    "parameters": []
+  }
+}

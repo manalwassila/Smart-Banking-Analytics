@@ -1,0 +1,128 @@
+table 'bi fact_prediction_explanation'
+	lineageTag: 568f8a61-818a-4853-bce5-aa1345052ba9
+
+	column explanation_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 836cdcc3-b9b2-4f13-ba74-fe792b46b604
+		summarizeBy: sum
+		sourceColumn: explanation_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column prediction_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bf4688a9-e474-4f03-b9c4-9698259487f2
+		summarizeBy: sum
+		sourceColumn: prediction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_id_curr
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ad9d2db-2841-4b4e-b980-b7ef98ca4f1d
+		summarizeBy: none
+		sourceColumn: sk_id_curr
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cbf7e87d-ce76-4e2b-81eb-acc581735b28
+		summarizeBy: sum
+		sourceColumn: model_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_version
+		dataType: string
+		lineageTag: 2f652b60-80d1-4ab9-9dea-4a72ff40d2c9
+		summarizeBy: none
+		sourceColumn: model_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column context
+		dataType: string
+		lineageTag: d023e7b9-36c2-44cc-84e8-15d6d0cd620d
+		summarizeBy: none
+		sourceColumn: context
+
+		annotation SummarizationSetBy = Automatic
+
+	column probability_default
+		dataType: double
+		lineageTag: 43786b93-1fbb-4888-a1e6-b2065fdb2e83
+		summarizeBy: sum
+		sourceColumn: probability_default
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column predicted_class
+		dataType: int64
+		formatString: 0
+		lineageTag: dbb1d368-2e43-4fc3-bab1-9fba0fdcf2c2
+		summarizeBy: sum
+		sourceColumn: predicted_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_level
+		dataType: string
+		lineageTag: 86c91b89-2985-4edd-ba76-f6408c888f5f
+		summarizeBy: none
+		sourceColumn: risk_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column feature_name
+		dataType: string
+		lineageTag: cb21e5ff-6ca2-436c-86ec-5830db2624ed
+		summarizeBy: none
+		sourceColumn: feature_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column feature_value
+		dataType: string
+		lineageTag: 5b0260c0-c9ea-4aa2-9abd-0f7726f2563e
+		summarizeBy: none
+		sourceColumn: feature_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column shap_contribution
+		dataType: double
+		formatString: 0.000000
+		lineageTag: d7b3d921-0f02-4ac1-ab13-29c48635a752
+		summarizeBy: sum
+		sourceColumn: shap_contribution
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column contribution_direction
+		dataType: string
+		lineageTag: b72a64e9-125d-4ab8-aa67-2bc7672fe72e
+		summarizeBy: none
+		sourceColumn: contribution_direction
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi fact_prediction_explanation' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "smart_banking_db"),
+				    bi_fact_prediction_explanation = Source{[Schema="bi",Item="fact_prediction_explanation"]}[Data]
+				in
+				    bi_fact_prediction_explanation
+
+	annotation PBI_ResultType = Table
+

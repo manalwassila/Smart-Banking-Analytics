@@ -1,0 +1,10 @@
+table,rows,missing_cells,missing_rate,duplicate_rows,primary_key_nulls,primary_key_duplicate_rows
+clients,50000,0,0.0,0,0,0
+financial_profiles,50000,0,0.0,0,0,0
+credit_applications,50000,0,0.0,0,0,0
+credit_history,82500,0,0.0,0,0,0
+repayments,600000,0,0.0,0,0,0
+bureau_monthly,300000,0,0.0,0,0,0
+assets,50000,0,0.0,0,0,0
+insurance,50000,0,0.0,0,0,0
+decision_scenarios,50000,18009,0.030015,0,0,0

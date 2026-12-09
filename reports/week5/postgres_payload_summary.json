@@ -1,0 +1,40 @@
+{
+  "model": {
+    "name": "logistic_regression",
+    "version": "week5-1.0.0-d9cd68cbba",
+    "algorithm": "logistic_regression",
+    "trained_at": "2026-12-01T21:30:24.943729+00:00",
+    "hyperparameters": {
+      "classifier__solver": "saga",
+      "classifier__penalty": "l1",
+      "classifier__class_weight": "balanced",
+      "classifier__C": 10.0
+    },
+    "features": [
+      "CREDIT_TYPE",
+      "AMOUNT_REQUESTED_MAD",
+      "CREDIT_TERM_MONTHS",
+      "MONTHLY_INCOME_MAD",
+      "MONTHLY_EXPENSES_MAD",
+      "EXISTING_DEBT_MAD",
+      "OTHER_MONTHLY_PAYMENTS_MAD",
+      "SAVINGS_MAD",
+      "AVG_ACCOUNT_BALANCE_MAD",
+      "INCOME_SOURCE",
+      "MONTHLY_FAMILY_EXPENSES_MAD",
+      "ADDITIONAL_MONTHLY_INCOME_MAD"
+    ],
+    "threshold": 0.225,
+    "calibration": "sigmoid",
+    "status": "candidate"
+  },
+  "metrics_partitions": [
+    "validation",
+    "test"
+  ],
+  "validation_predictions": 5467,
+  "test_predictions": 10025,
+  "explanation_rows": 60,
+  "schema": "C:\\Users\\hibaa\\smart-banking-analytics\\database\\week5_ml_schema.sql",
+  "database_write_performed": false
+}

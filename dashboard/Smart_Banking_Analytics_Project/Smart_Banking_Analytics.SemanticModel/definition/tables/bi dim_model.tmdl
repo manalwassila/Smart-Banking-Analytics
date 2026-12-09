@@ -1,0 +1,103 @@
+table 'bi dim_model'
+	lineageTag: 3b33a5fd-293d-4a7c-ad89-a6eb97ee0f5e
+
+	column model_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ef860c0-e5f4-4482-a23a-3a41135103a5
+		summarizeBy: none
+		sourceColumn: model_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_name
+		dataType: string
+		lineageTag: d3806d80-2caf-4312-82f2-87a86a4a0f73
+		summarizeBy: none
+		sourceColumn: model_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_version
+		dataType: string
+		lineageTag: 6866a537-e07d-4244-bda0-46f34a9c1425
+		summarizeBy: none
+		sourceColumn: model_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column algorithm
+		dataType: string
+		lineageTag: 04f414e1-5240-4bed-a32a-7be395e9053a
+		summarizeBy: none
+		sourceColumn: algorithm
+
+		annotation SummarizationSetBy = Automatic
+
+	column trained_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: da8d1573-0f39-4e1d-99b3-6eced435486e
+		summarizeBy: none
+		sourceColumn: trained_at
+
+		variation Variation
+			isDefault
+			relationship: 85693e49-ecc7-4f9e-8e1d-c92071217d8c
+			defaultHierarchy: LocalDateTable_51c09bb2-0936-478c-afe5-1ee3f8cba5a2.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column hyperparameters
+		dataType: string
+		lineageTag: da800fd1-ae7d-4223-88d3-8c3806f707fa
+		summarizeBy: none
+		sourceColumn: hyperparameters
+
+		annotation SummarizationSetBy = Automatic
+
+	column feature_names
+		dataType: string
+		lineageTag: 8f881fe4-7626-475b-8a20-59e4389651ce
+		summarizeBy: none
+		sourceColumn: feature_names
+
+		annotation SummarizationSetBy = Automatic
+
+	column classification_threshold
+		dataType: double
+		lineageTag: 36d1eca7-75ee-4d9c-99f1-0a6f8a59b3ea
+		summarizeBy: sum
+		sourceColumn: classification_threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column calibration_method
+		dataType: string
+		lineageTag: 29e0f1e8-d04c-4fe4-b4e3-f1ad4717e20a
+		summarizeBy: none
+		sourceColumn: calibration_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 87fe82ed-93ff-4962-a2f1-b2bd3b413275
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi dim_model' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "smart_banking_db"),
+				    bi_dim_model = Source{[Schema="bi",Item="dim_model"]}[Data]
+				in
+				    bi_dim_model
+
+	annotation PBI_ResultType = Table
+

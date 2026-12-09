@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5fe647eed61e5013b7ce",
+  "position": {
+    "x": 30,
+    "y": 132,
+    "z": 2000,
+    "height": 120,
+    "width": 1860,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Nombre de clients"
+                }
+              },
+              "queryRef": "bi dim_client.Nombre de clients",
+              "nativeQueryRef": "Clients"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Revenu mensuel moyen (MAD)"
+                }
+              },
+              "queryRef": "bi dim_client.Revenu mensuel moyen (MAD)",
+              "nativeQueryRef": "Revenu moyen (MAD)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Dette moyenne (MAD)"
+                }
+              },
+              "queryRef": "bi dim_client.Dette moyenne (MAD)",
+              "nativeQueryRef": "Dette moyenne (MAD)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Épargne moyenne (MAD)"
+                }
+              },
+              "queryRef": "bi dim_client.Épargne moyenne (MAD)",
+              "nativeQueryRef": "Épargne moyenne (MAD)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

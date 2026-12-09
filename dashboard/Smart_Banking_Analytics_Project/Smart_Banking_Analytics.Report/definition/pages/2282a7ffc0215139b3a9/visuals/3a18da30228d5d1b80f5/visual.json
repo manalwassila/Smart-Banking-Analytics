@@ -1,0 +1,207 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3a18da30228d5d1b80f5",
+  "position": {
+    "x": 30.055803841043605,
+    "y": 644.5300157023795,
+    "z": 8000,
+    "height": 390,
+    "width": 915,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_repayment"
+                    }
+                  },
+                  "Property": "sk_id_curr"
+                }
+              },
+              "queryRef": "bi fact_repayment.sk_id_curr",
+              "nativeQueryRef": "Identifiant dossier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_repayment"
+                    }
+                  },
+                  "Property": "instalment_number"
+                }
+              },
+              "queryRef": "bi fact_repayment.instalment_number",
+              "nativeQueryRef": "instalment_number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_repayment"
+                    }
+                  },
+                  "Property": "due_date"
+                }
+              },
+              "queryRef": "bi fact_repayment.due_date",
+              "nativeQueryRef": "Date d'échéance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_repayment"
+                    }
+                  },
+                  "Property": "payment_date"
+                }
+              },
+              "queryRef": "bi fact_repayment.payment_date",
+              "nativeQueryRef": "Date de paiement"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_repayment"
+                    }
+                  },
+                  "Property": "amount_due_mad"
+                }
+              },
+              "queryRef": "bi fact_repayment.amount_due_mad",
+              "nativeQueryRef": "Montant dû (MAD)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_repayment"
+                    }
+                  },
+                  "Property": "amount_paid_mad"
+                }
+              },
+              "queryRef": "bi fact_repayment.amount_paid_mad",
+              "nativeQueryRef": "Montant payé (MAD)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_repayment"
+                    }
+                  },
+                  "Property": "payment_delay_days"
+                }
+              },
+              "queryRef": "bi fact_repayment.payment_delay_days",
+              "nativeQueryRef": "Retard (jours)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_repayment"
+                    }
+                  },
+                  "Property": "is_late_payment"
+                }
+              },
+              "queryRef": "bi fact_repayment.is_late_payment",
+              "nativeQueryRef": "Paiement en retard"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_repayment"
+                    }
+                  },
+                  "Property": "is_partial_payment"
+                }
+              },
+              "queryRef": "bi fact_repayment.is_partial_payment",
+              "nativeQueryRef": "Paiement partiel"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AlternatingRows'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail des remboursements'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

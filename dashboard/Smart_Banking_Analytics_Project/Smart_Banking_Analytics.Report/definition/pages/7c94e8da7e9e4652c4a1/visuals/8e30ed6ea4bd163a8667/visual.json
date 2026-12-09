@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8e30ed6ea4bd163a8667",
+  "position": {
+    "x": 30,
+    "y": 132,
+    "z": 0,
+    "height": 128,
+    "width": 1860,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Nombre de clients"
+                }
+              },
+              "queryRef": "bi dim_client.Nombre de clients",
+              "nativeQueryRef": "Clients"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Montant moyen des crédits"
+                }
+              },
+              "queryRef": "bi dim_client.Montant moyen des crédits",
+              "nativeQueryRef": "Montant moyen demandé"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Montant total des crédits"
+                }
+              },
+              "queryRef": "bi dim_client.Montant total des crédits",
+              "nativeQueryRef": "Montant demandé total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Taux de défaut"
+                }
+              },
+              "queryRef": "bi dim_client.Taux de défaut",
+              "nativeQueryRef": "Taux de défaut"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Nombre de demandes"
+                }
+              },
+              "queryRef": "bi dim_client.Nombre de demandes",
+              "nativeQueryRef": "Demandes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Dossiers évalués"
+                }
+              },
+              "queryRef": "bi dim_client.Dossiers évalués",
+              "nativeQueryRef": "Dossiers évalués"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

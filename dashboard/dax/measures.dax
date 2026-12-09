@@ -1,0 +1,78 @@
+-- Ajouter ces mesures dans Power BI (table d'accueil: _Measures).
+-- Montants en MAD. Les taux sont des ratios a formater en pourcentage.
+
+Clients = DISTINCTCOUNT(dim_client[sk_id_curr])
+
+Demandes = DISTINCTCOUNT(fact_credit_application[sk_id_curr])
+
+Montant total demande (MAD) = SUM(fact_credit_application[amount_requested_mad])
+
+Montant moyen demande (MAD) = AVERAGE(fact_credit_application[amount_requested_mad])
+
+Revenu mensuel moyen (MAD) = AVERAGE(fact_credit_application[monthly_income_mad])
+
+Defauts observes = CALCULATE(DISTINCTCOUNT(fact_credit_application[sk_id_curr]), fact_credit_application[target] = 1)
+
+Taux de defaut observe = DIVIDE([Defauts observes], [Demandes])
+
+Dossiers evalues = DISTINCTCOUNT(fact_credit_prediction[sk_id_curr])
+
+Couverture predictions = DIVIDE([Dossiers evalues], [Demandes])
+
+Defauts observes parmi predictions = CALCULATE(DISTINCTCOUNT(fact_credit_prediction[sk_id_curr]), fact_credit_prediction[observed_default] = 1)
+
+Taux defaut observe parmi predictions = DIVIDE([Defauts observes parmi predictions], [Dossiers evalues])
+
+Dossiers predits a risque = CALCULATE(DISTINCTCOUNT(fact_credit_prediction[sk_id_curr]), fact_credit_prediction[predicted_class] = 1)
+
+Taux de defaut predit = DIVIDE([Dossiers predits a risque], [Dossiers evalues])
+
+Probabilite moyenne de defaut = AVERAGE(fact_credit_prediction[probability_default])
+
+Remboursements = COUNTROWS(fact_repayment)
+
+Montant rembourse (MAD) = SUM(fact_repayment[amount_paid_mad])
+
+Paiements en retard = CALCULATE(COUNTROWS(fact_repayment), fact_repayment[is_late_payment] = TRUE())
+
+Taux de retard = DIVIDE([Paiements en retard], [Remboursements])
+
+Paiements partiels = CALCULATE(COUNTROWS(fact_repayment), fact_repayment[is_partial_payment] = TRUE())
+
+Faux positifs = CALCULATE(COUNTROWS(fact_credit_prediction), fact_credit_prediction[predicted_class] = 1, fact_credit_prediction[observed_default] = 0)
+
+Faux negatifs = CALCULATE(COUNTROWS(fact_credit_prediction), fact_credit_prediction[predicted_class] = 0, fact_credit_prediction[observed_default] = 1)
+
+Vrais negatifs = CALCULATE(COUNTROWS(fact_credit_prediction), fact_credit_prediction[predicted_class] = 0, fact_credit_prediction[observed_default] = 0)
+
+Vrais positifs = CALCULATE(COUNTROWS(fact_credit_prediction), fact_credit_prediction[predicted_class] = 1, fact_credit_prediction[observed_default] = 1)
+
+Taux de faux positifs = DIVIDE([Faux positifs], [Faux positifs] + [Vrais negatifs])
+
+Taux de faux negatifs = DIVIDE([Faux negatifs], [Faux negatifs] + [Vrais positifs])
+
+Accuracy enregistre = AVERAGE(fact_model_metrics[accuracy])
+
+Precision defaut enregistree = AVERAGE(fact_model_metrics[precision_default])
+
+Recall defaut enregistre = AVERAGE(fact_model_metrics[recall_default])
+
+F1 enregistre = AVERAGE(fact_model_metrics[f1_score])
+
+F2 enregistre = AVERAGE(fact_model_metrics[f2_score])
+
+ROC AUC enregistre = AVERAGE(fact_model_metrics[roc_auc])
+
+PR AUC enregistre = AVERAGE(fact_model_metrics[pr_auc])
+
+Brier enregistre = AVERAGE(fact_model_metrics[brier_score])
+
+Log Loss enregistre = AVERAGE(fact_model_metrics[log_loss])
+
+Seuil du modele = SELECTEDVALUE(dim_model[classification_threshold])
+
+Version du modele = SELECTEDVALUE(dim_model[model_version], "Plusieurs versions")
+
+-- Chaque KPI de performance doit etre accompagne de partition_name.
+-- Ne pas sommer/moyenner les partitions: selectionner une partition dans le visuel.
+-- Les vues val/test comportent 5 467/10 025 lignes pour le run final actuellement charge.

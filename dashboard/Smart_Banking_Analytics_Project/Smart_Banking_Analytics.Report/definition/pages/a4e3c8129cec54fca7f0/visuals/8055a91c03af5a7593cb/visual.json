@@ -1,0 +1,221 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8055a91c03af5a7593cb",
+  "position": {
+    "x": 30,
+    "y": 655,
+    "z": 8000,
+    "height": 380,
+    "width": 1860,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "sk_id_curr"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.sk_id_curr",
+              "nativeQueryRef": "Identifiant dossier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "prediction_id"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.prediction_id",
+              "nativeQueryRef": "prediction_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "context"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.context",
+              "nativeQueryRef": "Partition"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "probability_default"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.probability_default",
+              "nativeQueryRef": "Probabilité de défaut"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "predicted_class"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.predicted_class",
+              "nativeQueryRef": "Défaut prédit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "risk_level"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.risk_level",
+              "nativeQueryRef": "Niveau de risque"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "feature_name"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.feature_name",
+              "nativeQueryRef": "Variable"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "feature_value"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.feature_value",
+              "nativeQueryRef": "Valeur de la variable"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "shap_contribution"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.shap_contribution",
+              "nativeQueryRef": "Contribution SHAP"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_prediction_explanation"
+                    }
+                  },
+                  "Property": "contribution_direction"
+                }
+              },
+              "queryRef": "bi fact_prediction_explanation.contribution_direction",
+              "nativeQueryRef": "Sens de contribution"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AlternatingRows'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Explications SHAP individuelles réellement enregistrées'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

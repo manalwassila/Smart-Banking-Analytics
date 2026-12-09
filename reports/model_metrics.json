@@ -1,0 +1,151 @@
+{
+  "dataset": "synthetic educational dataset; metrics do not estimate real bank performance",
+  "metrics_test": {
+    "logistic_regression": {
+      "threshold": 0.5,
+      "accuracy": 0.7289775561097257,
+      "precision_default": 0.35794871794871796,
+      "recall_default": 0.5551431601272534,
+      "f1_default": 0.43525254624818127,
+      "roc_auc": 0.703297504376829,
+      "pr_auc_average_precision": 0.3674735182238312,
+      "confusion_matrix_labels_0_1": [
+        [
+          6261,
+          1878
+        ],
+        [
+          839,
+          1047
+        ]
+      ],
+      "true_negatives": 6261,
+      "false_positives": 1878,
+      "false_negatives": 839,
+      "true_positives": 1047,
+      "training_seconds": 0.14779930000077002,
+      "validation_recall_default": 0.5441412520064205,
+      "validation_roc_auc": 0.6985962277059103
+    },
+    "random_forest": {
+      "threshold": 0.5,
+      "accuracy": 0.7741645885286783,
+      "precision_default": 0.4119291705498602,
+      "recall_default": 0.4687168610816543,
+      "f1_default": 0.4384920634920635,
+      "roc_auc": 0.6993318764098393,
+      "pr_auc_average_precision": 0.37897446417436276,
+      "confusion_matrix_labels_0_1": [
+        [
+          6877,
+          1262
+        ],
+        [
+          1002,
+          884
+        ]
+      ],
+      "true_negatives": 6877,
+      "false_positives": 1262,
+      "false_negatives": 1002,
+      "true_positives": 884,
+      "training_seconds": 1.9092228999979852,
+      "validation_recall_default": 0.45532370251471377,
+      "validation_roc_auc": 0.6976612822587365
+    },
+    "xgboost": {
+      "threshold": 0.5,
+      "accuracy": 0.7371571072319202,
+      "precision_default": 0.3655296229802513,
+      "recall_default": 0.5397667020148462,
+      "f1_default": 0.4358809676728752,
+      "roc_auc": 0.700385090599091,
+      "pr_auc_average_precision": 0.37282629349015867,
+      "confusion_matrix_labels_0_1": [
+        [
+          6372,
+          1767
+        ],
+        [
+          868,
+          1018
+        ]
+      ],
+      "true_negatives": 6372,
+      "false_positives": 1767,
+      "false_negatives": 868,
+      "true_positives": 1018,
+      "training_seconds": 2.1712547999995877,
+      "validation_recall_default": 0.5318352059925093,
+      "validation_roc_auc": 0.6932909993023264
+    }
+  },
+  "overfitting_diagnostics_train_vs_validation": {
+    "logistic_regression": {
+      "train_roc_auc": 0.7000104689641652,
+      "validation_roc_auc": 0.6985962277059103,
+      "train_minus_validation_roc_auc": 0.0014142412582548447,
+      "train_f1_default": 0.42589014628760696,
+      "validation_f1_default": 0.4311148791860958,
+      "train_minus_validation_f1_default": -0.005224732898488849
+    },
+    "random_forest": {
+      "train_roc_auc": 0.878884208886453,
+      "validation_roc_auc": 0.6976612822587365,
+      "train_minus_validation_roc_auc": 0.18122292662771655,
+      "train_f1_default": 0.5282080089880427,
+      "validation_f1_default": 0.43318910664291166,
+      "train_minus_validation_f1_default": 0.095018902345131
+    },
+    "xgboost": {
+      "train_roc_auc": 0.8167615284041573,
+      "validation_roc_auc": 0.6932909993023264,
+      "train_minus_validation_roc_auc": 0.12347052910183087,
+      "train_f1_default": 0.5192564012627149,
+      "validation_f1_default": 0.4334932402965547,
+      "train_minus_validation_f1_default": 0.08576316096616016
+    }
+  },
+  "class_counts": {
+    "train": {
+      "rows": 30085,
+      "class_0": 24402,
+      "class_1": 5683,
+      "default_rate": 0.1888981219877015,
+      "date_start": "2023-01-01",
+      "date_end": "2024-10-18"
+    },
+    "validation": {
+      "rows": 9890,
+      "class_0": 8021,
+      "class_1": 1869,
+      "default_rate": 0.18897876643073813,
+      "date_start": "2024-10-19",
+      "date_end": "2025-05-25"
+    },
+    "test": {
+      "rows": 10025,
+      "class_0": 8139,
+      "class_1": 1886,
+      "default_rate": 0.18812967581047382,
+      "date_start": "2025-05-26",
+      "date_end": "2025-12-30"
+    }
+  },
+  "files": {
+    "metrics_csv": "C:\\Users\\hibaa\\smart-banking-analytics\\reports\\model_metrics.csv",
+    "config_json": "C:\\Users\\hibaa\\smart-banking-analytics\\reports\\training_config.json",
+    "models": {
+      "logistic_regression": "C:\\Users\\hibaa\\smart-banking-analytics\\models\\logistic_regression.joblib",
+      "random_forest": "C:\\Users\\hibaa\\smart-banking-analytics\\models\\random_forest.joblib",
+      "xgboost": "C:\\Users\\hibaa\\smart-banking-analytics\\models\\xgboost.joblib"
+    },
+    "plots": [
+      "roc_curves_test.png",
+      "precision_recall_curves_test.png",
+      "confusion_matrices_test.png",
+      "model_comparison.png"
+    ]
+  },
+  "preliminary_readout": "The highest test-set recall is a preliminary indicator only; model selection and tuning are reserved for week 5."
+}

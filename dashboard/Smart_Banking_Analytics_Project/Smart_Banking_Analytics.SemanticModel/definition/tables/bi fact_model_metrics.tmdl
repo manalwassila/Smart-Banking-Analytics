@@ -1,0 +1,183 @@
+table 'bi fact_model_metrics'
+	lineageTag: d97caf75-6b1b-4b01-aa29-9becc300c070
+
+	column metric_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d1dbfd9-28cb-4a78-8df5-4a1faf3e379d
+		summarizeBy: sum
+		sourceColumn: metric_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a191a07-84c0-4e74-8647-4391b56eba82
+		summarizeBy: none
+		sourceColumn: model_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_name
+		dataType: string
+		lineageTag: ebefccae-d315-4fcb-bac2-5ccd6d25af99
+		summarizeBy: none
+		sourceColumn: model_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_version
+		dataType: string
+		lineageTag: 2b01725e-da5b-4fcc-a817-96b32287b746
+		summarizeBy: none
+		sourceColumn: model_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column algorithm
+		dataType: string
+		lineageTag: 7639f931-9209-4750-b067-b909d78fffc0
+		summarizeBy: none
+		sourceColumn: algorithm
+
+		annotation SummarizationSetBy = Automatic
+
+	column partition_name
+		dataType: string
+		lineageTag: cbb4cec9-9842-470a-be89-fdf7d4b82dda
+		summarizeBy: none
+		sourceColumn: partition_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column accuracy
+		dataType: double
+		lineageTag: 0820ebe5-537a-472b-a2e8-0557b1e25680
+		summarizeBy: sum
+		sourceColumn: accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precision_default
+		dataType: double
+		lineageTag: 3dc583e2-62cb-40af-88f3-a7abd5ef1576
+		summarizeBy: sum
+		sourceColumn: precision_default
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recall_default
+		dataType: double
+		lineageTag: 08ed6959-aea1-4e94-87ef-433b00584b99
+		summarizeBy: sum
+		sourceColumn: recall_default
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column f1_score
+		dataType: double
+		lineageTag: 54ae4503-8699-413d-ac7f-72385d74fcc7
+		summarizeBy: sum
+		sourceColumn: f1_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column f2_score
+		dataType: double
+		lineageTag: bf0547cb-11dc-4e00-8add-c4205963a7e2
+		summarizeBy: sum
+		sourceColumn: f2_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column roc_auc
+		dataType: double
+		lineageTag: 863308df-68b7-476c-9407-f5236f01330d
+		summarizeBy: sum
+		sourceColumn: roc_auc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pr_auc
+		dataType: double
+		lineageTag: 97e3b4ac-206d-4b3f-a3cd-aef4b108be13
+		summarizeBy: sum
+		sourceColumn: pr_auc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column brier_score
+		dataType: double
+		lineageTag: 114354e4-675a-426d-b607-b12bc6362e86
+		summarizeBy: sum
+		sourceColumn: brier_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column log_loss
+		dataType: double
+		lineageTag: 3e7c4802-02be-4921-895f-f44e10709d98
+		summarizeBy: sum
+		sourceColumn: log_loss
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column training_seconds
+		dataType: double
+		lineageTag: dfca352d-6d6c-44a1-967b-c82f10b79841
+		summarizeBy: sum
+		sourceColumn: training_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column evaluated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 01446a13-0bdb-4c04-b0e8-b665b6022be8
+		summarizeBy: none
+		sourceColumn: evaluated_at
+
+		variation Variation
+			isDefault
+			relationship: ec349d82-7406-450e-b957-774d4d0e4344
+			defaultHierarchy: LocalDateTable_6c1cbb0a-38b3-400d-ae0e-d96a3749dbc5.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi fact_model_metrics' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(
+				        "127.0.0.1:5433",
+				        "smart_banking_db",
+				        [Query = "SELECT * FROM bi.fact_model_metrics"]
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

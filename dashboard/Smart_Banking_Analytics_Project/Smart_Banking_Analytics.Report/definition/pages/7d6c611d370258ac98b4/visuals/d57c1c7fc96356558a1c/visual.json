@@ -1,0 +1,193 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d57c1c7fc96356558a1c",
+  "position": {
+    "x": 30,
+    "y": 855,
+    "z": 11000,
+    "height": 190,
+    "width": 1860,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_prediction"
+                    }
+                  },
+                  "Property": "sk_id_curr"
+                }
+              },
+              "queryRef": "bi fact_credit_prediction.sk_id_curr",
+              "nativeQueryRef": "Identifiant dossier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_prediction"
+                    }
+                  },
+                  "Property": "application_date"
+                }
+              },
+              "queryRef": "bi fact_credit_prediction.application_date",
+              "nativeQueryRef": "Date de demande"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_prediction"
+                    }
+                  },
+                  "Property": "credit_type"
+                }
+              },
+              "queryRef": "bi fact_credit_prediction.credit_type",
+              "nativeQueryRef": "Type de crédit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_prediction"
+                    }
+                  },
+                  "Property": "observed_default"
+                }
+              },
+              "queryRef": "bi fact_credit_prediction.observed_default",
+              "nativeQueryRef": "Défaut observé"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_prediction"
+                    }
+                  },
+                  "Property": "probability_default"
+                }
+              },
+              "queryRef": "bi fact_credit_prediction.probability_default",
+              "nativeQueryRef": "Probabilité de défaut"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_prediction"
+                    }
+                  },
+                  "Property": "predicted_class"
+                }
+              },
+              "queryRef": "bi fact_credit_prediction.predicted_class",
+              "nativeQueryRef": "Défaut prédit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_prediction"
+                    }
+                  },
+                  "Property": "context"
+                }
+              },
+              "queryRef": "bi fact_credit_prediction.context",
+              "nativeQueryRef": "Partition"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_prediction"
+                    }
+                  },
+                  "Property": "risk_level"
+                }
+              },
+              "queryRef": "bi fact_credit_prediction.risk_level",
+              "nativeQueryRef": "Niveau de risque"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AlternatingRows'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail des demandes évaluées — défaut observé et prédit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

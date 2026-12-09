@@ -1,0 +1,179 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3d709d2ab6a15d74a62a",
+  "position": {
+    "x": 975,
+    "y": 645,
+    "z": 9000,
+    "height": 390,
+    "width": 915,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_history"
+                    }
+                  },
+                  "Property": "sk_id_curr"
+                }
+              },
+              "queryRef": "bi fact_credit_history.sk_id_curr",
+              "nativeQueryRef": "Identifiant dossier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_history"
+                    }
+                  },
+                  "Property": "credit_type"
+                }
+              },
+              "queryRef": "bi fact_credit_history.credit_type",
+              "nativeQueryRef": "Type de crédit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_history"
+                    }
+                  },
+                  "Property": "credit_amount_mad"
+                }
+              },
+              "queryRef": "bi fact_credit_history.credit_amount_mad",
+              "nativeQueryRef": "Montant du crédit (MAD)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_history"
+                    }
+                  },
+                  "Property": "credit_start_date"
+                }
+              },
+              "queryRef": "bi fact_credit_history.credit_start_date",
+              "nativeQueryRef": "Début du crédit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_history"
+                    }
+                  },
+                  "Property": "credit_status"
+                }
+              },
+              "queryRef": "bi fact_credit_history.credit_status",
+              "nativeQueryRef": "Statut du crédit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_history"
+                    }
+                  },
+                  "Property": "overdue_days_max"
+                }
+              },
+              "queryRef": "bi fact_credit_history.overdue_days_max",
+              "nativeQueryRef": "Retard maximal (jours)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_history"
+                    }
+                  },
+                  "Property": "outstanding_balance_mad"
+                }
+              },
+              "queryRef": "bi fact_credit_history.outstanding_balance_mad",
+              "nativeQueryRef": "Solde restant dû (MAD)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AlternatingRows'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Historique des crédits'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

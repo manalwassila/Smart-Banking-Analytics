@@ -1,0 +1,114 @@
+{
+  "task": "synthetic credit-default classification at application intake",
+  "target": "TARGET",
+  "positive_class": 1,
+  "features": [
+    "CREDIT_TYPE",
+    "AMOUNT_REQUESTED_MAD",
+    "CREDIT_TERM_MONTHS",
+    "MONTHLY_INCOME_MAD",
+    "MONTHLY_EXPENSES_MAD",
+    "EXISTING_DEBT_MAD",
+    "OTHER_MONTHLY_PAYMENTS_MAD",
+    "SAVINGS_MAD",
+    "AVG_ACCOUNT_BALANCE_MAD",
+    "INCOME_SOURCE",
+    "MONTHLY_FAMILY_EXPENSES_MAD",
+    "ADDITIONAL_MONTHLY_INCOME_MAD"
+  ],
+  "excluded_features": [
+    "APPLICATION_DATE",
+    "CREDIT_TO_ANNUAL_INCOME",
+    "DEBT_TO_INCOME_RATIO",
+    "DEMO_RISK_SCORE",
+    "ESTIMATED_MONTHLY_INSTALLMENT_MAD",
+    "INTEREST_RATE_ANNUAL_PCT",
+    "PAYMENT_TO_INCOME_RATIO",
+    "RECOMMENDED_DECISION",
+    "SK_ID_CURR",
+    "TARGET",
+    "TARGET_LABEL",
+    "assets",
+    "bureau_monthly",
+    "credit_history",
+    "insurance",
+    "repayments"
+  ],
+  "prediction_time_assumptions": [
+    "CREDIT_TYPE, AMOUNT_REQUESTED_MAD and CREDIT_TERM_MONTHS are treated as application-time fields.",
+    "financial_profiles is treated as an applicant-provided application-time snapshot; the CSV has no as-of timestamp, so this assumption cannot be verified from the source.",
+    "Post-decision pricing/installment fields, undocumented derived ratios, demographic/asset/insurance fields, decision scenarios, repayment events and unaggregated histories are excluded."
+  ],
+  "split": {
+    "strategy": "chronological by unique APPLICATION_DATE",
+    "fractions": {
+      "train": 0.6,
+      "validation": 0.2,
+      "test": 0.2
+    },
+    "random_state": 42,
+    "threshold": 0.5
+  },
+  "class_counts": {
+    "train": {
+      "rows": 30085,
+      "class_0": 24402,
+      "class_1": 5683,
+      "default_rate": 0.1888981219877015,
+      "date_start": "2023-01-01",
+      "date_end": "2024-10-18"
+    },
+    "validation": {
+      "rows": 9890,
+      "class_0": 8021,
+      "class_1": 1869,
+      "default_rate": 0.18897876643073813,
+      "date_start": "2024-10-19",
+      "date_end": "2025-05-25"
+    },
+    "test": {
+      "rows": 10025,
+      "class_0": 8139,
+      "class_1": 1886,
+      "default_rate": 0.18812967581047382,
+      "date_start": "2025-05-26",
+      "date_end": "2025-12-30"
+    }
+  },
+  "model_parameters": {
+    "logistic_regression": {
+      "C": 1.0,
+      "max_iter": 2000,
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "numeric_scaling": "StandardScaler(with_mean=False)"
+    },
+    "random_forest": {
+      "n_estimators": 300,
+      "max_depth": 12,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1
+    },
+    "xgboost": {
+      "objective": "binary:logistic",
+      "eval_metric": "logloss",
+      "tree_method": "hist",
+      "n_estimators": 250,
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0,
+      "scale_pos_weight": "train negatives / train positives",
+      "n_jobs": -1
+    }
+  },
+  "versions": {
+    "python": "3.11.9",
+    "pandas": "3.1.2",
+    "numpy": "2.4.6",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.2.0"
+  }
+}

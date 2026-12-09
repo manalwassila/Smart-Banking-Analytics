@@ -1,0 +1,947 @@
+{
+  "dataset": {
+    "description": "Jeu synthétique pédagogique; provenance/générateur externe non documentés.",
+    "tables": [
+      {
+        "table": "clients",
+        "rows": 50000,
+        "columns": [
+          "SK_ID_CURR",
+          "AGE",
+          "GENDER",
+          "MARITAL_STATUS",
+          "EDUCATION_LEVEL",
+          "CITY",
+          "EMPLOYMENT_STATUS",
+          "EMPLOYMENT_CONTRACT",
+          "EMPLOYMENT_YEARS",
+          "HOUSING_STATUS",
+          "HOUSEHOLD_SIZE",
+          "DEPENDENTS",
+          "BANK_TENURE_YEARS",
+          "ACCOUNT_TYPE",
+          "NUMBER_OF_CHILDREN",
+          "DEPENDENT_CHILDREN",
+          "OTHER_DEPENDENTS",
+          "HAS_FINANCIAL_DEPENDENTS",
+          "FAMILY_RESPONSIBILITY_LEVEL"
+        ],
+        "missing_cells": 0,
+        "missing_rate": 0.0,
+        "duplicate_rows": 0,
+        "primary_key_nulls": 0,
+        "primary_key_duplicate_rows": 0
+      },
+      {
+        "table": "financial_profiles",
+        "rows": 50000,
+        "columns": [
+          "SK_ID_CURR",
+          "MONTHLY_INCOME_MAD",
+          "MONTHLY_EXPENSES_MAD",
+          "EXISTING_DEBT_MAD",
+          "OTHER_MONTHLY_PAYMENTS_MAD",
+          "SAVINGS_MAD",
+          "AVG_ACCOUNT_BALANCE_MAD",
+          "INCOME_SOURCE",
+          "MONTHLY_FAMILY_EXPENSES_MAD",
+          "ADDITIONAL_MONTHLY_INCOME_MAD",
+          "HOUSEHOLD_MONTHLY_INCOME_MAD",
+          "TOTAL_MONTHLY_COMMITMENTS_MAD",
+          "DISPOSABLE_INCOME_MAD",
+          "HOUSEHOLD_EXPENSE_RATIO",
+          "SAVINGS_TO_MONTHLY_INCOME"
+        ],
+        "missing_cells": 0,
+        "missing_rate": 0.0,
+        "duplicate_rows": 0,
+        "primary_key_nulls": 0,
+        "primary_key_duplicate_rows": 0
+      },
+      {
+        "table": "credit_applications",
+        "rows": 50000,
+        "columns": [
+          "SK_ID_CURR",
+          "APPLICATION_DATE",
+          "CREDIT_TYPE",
+          "AMOUNT_REQUESTED_MAD",
+          "CREDIT_TERM_MONTHS",
+          "INTEREST_RATE_ANNUAL_PCT",
+          "ESTIMATED_MONTHLY_INSTALLMENT_MAD",
+          "CREDIT_TO_ANNUAL_INCOME",
+          "PAYMENT_TO_INCOME_RATIO",
+          "DEBT_TO_INCOME_RATIO",
+          "TARGET",
+          "TARGET_LABEL"
+        ],
+        "missing_cells": 0,
+        "missing_rate": 0.0,
+        "duplicate_rows": 0,
+        "primary_key_nulls": 0,
+        "primary_key_duplicate_rows": 0
+      },
+      {
+        "table": "credit_history",
+        "rows": 82500,
+        "columns": [
+          "SK_ID_BUREAU",
+          "SK_ID_CURR",
+          "CREDIT_TYPE",
+          "CREDIT_AMOUNT_MAD",
+          "CREDIT_TERM_MONTHS",
+          "CREDIT_START_DATE",
+          "CREDIT_STATUS",
+          "OVERDUE_DAYS_MAX",
+          "OUTSTANDING_BALANCE_MAD"
+        ],
+        "missing_cells": 0,
+        "missing_rate": 0.0,
+        "duplicate_rows": 0,
+        "primary_key_nulls": 0,
+        "primary_key_duplicate_rows": 0
+      },
+      {
+        "table": "repayments",
+        "rows": 600000,
+        "columns": [
+          "SK_ID_INSTALMENT",
+          "SK_ID_CURR",
+          "INSTALMENT_NUMBER",
+          "DUE_DATE",
+          "PAYMENT_DATE",
+          "AMOUNT_DUE_MAD",
+          "AMOUNT_PAID_MAD",
+          "PAYMENT_DELAY_DAYS",
+          "IS_LATE_PAYMENT",
+          "IS_PARTIAL_PAYMENT"
+        ],
+        "missing_cells": 0,
+        "missing_rate": 0.0,
+        "duplicate_rows": 0,
+        "primary_key_nulls": 0,
+        "primary_key_duplicate_rows": 0
+      },
+      {
+        "table": "bureau_monthly",
+        "rows": 300000,
+        "columns": [
+          "SK_ID_MONTH",
+          "SK_ID_CURR",
+          "MONTH_DATE",
+          "UTILIZATION_RATE",
+          "ACCOUNT_BALANCE_MAD",
+          "OVERDUE_AMOUNT_MAD",
+          "ACTIVE_CREDIT_COUNT",
+          "MISSED_PAYMENT_COUNT_12M"
+        ],
+        "missing_cells": 0,
+        "missing_rate": 0.0,
+        "duplicate_rows": 0,
+        "primary_key_nulls": 0,
+        "primary_key_duplicate_rows": 0
+      },
+      {
+        "table": "assets",
+        "rows": 50000,
+        "columns": [
+          "SK_ID_CURR",
+          "OWNS_PROPERTY",
+          "NUMBER_OF_PROPERTIES",
+          "PROPERTY_TYPE",
+          "TOTAL_PROPERTY_VALUE_MAD",
+          "PROPERTY_FULLY_PAID",
+          "OUTSTANDING_MORTGAGE_MAD",
+          "MONTHLY_RENTAL_INCOME_MAD",
+          "OTHER_FINANCIAL_ASSETS_MAD",
+          "NET_PROPERTY_VALUE_MAD"
+        ],
+        "missing_cells": 0,
+        "missing_rate": 0.0,
+        "duplicate_rows": 0,
+        "primary_key_nulls": 0,
+        "primary_key_duplicate_rows": 0
+      },
+      {
+        "table": "insurance",
+        "rows": 50000,
+        "columns": [
+          "SK_ID_CURR",
+          "HAS_LIFE_INSURANCE",
+          "HAS_LOAN_PROTECTION_INSURANCE",
+          "LIFE_COVERAGE_AMOUNT_MAD",
+          "LOAN_PROTECTION_COVERAGE_AMOUNT_MAD",
+          "TOTAL_MONTHLY_INSURANCE_PREMIUM_MAD",
+          "INSURANCE_CONTRACT_STATUS"
+        ],
+        "missing_cells": 0,
+        "missing_rate": 0.0,
+        "duplicate_rows": 0,
+        "primary_key_nulls": 0,
+        "primary_key_duplicate_rows": 0
+      },
+      {
+        "table": "decision_scenarios",
+        "rows": 50000,
+        "columns": [
+          "SK_ID_CURR",
+          "DEMO_RISK_SCORE",
+          "DEMO_RISK_LEVEL",
+          "MAX_AFFORDABLE_MONTHLY_INSTALLMENT_MAD",
+          "MAX_AFFORDABLE_LOAN_AMOUNT_MAD",
+          "RECOMMENDED_DECISION",
+          "RECOMMENDED_FINANCING_RATIO",
+          "RECOMMENDED_LOAN_AMOUNT_MAD",
+          "PROPOSED_ANNUAL_INTEREST_RATE_PCT",
+          "ESTIMATED_NEW_MONTHLY_INSTALLMENT_MAD",
+          "HUMAN_VALIDATION_STATUS",
+          "POLICY_SCENARIO_VERSION"
+        ],
+        "missing_cells": 18009,
+        "missing_rate": 0.030015,
+        "duplicate_rows": 0,
+        "primary_key_nulls": 0,
+        "primary_key_duplicate_rows": 0
+      }
+    ],
+    "total_rows_across_tables": 1282500
+  },
+  "relationships": [
+    {
+      "table": "financial_profiles",
+      "column": "SK_ID_CURR",
+      "references": "clients.SK_ID_CURR",
+      "orphan_rows": 0,
+      "valid": true
+    },
+    {
+      "table": "credit_applications",
+      "column": "SK_ID_CURR",
+      "references": "clients.SK_ID_CURR",
+      "orphan_rows": 0,
+      "valid": true
+    },
+    {
+      "table": "credit_history",
+      "column": "SK_ID_CURR",
+      "references": "clients.SK_ID_CURR",
+      "orphan_rows": 0,
+      "valid": true
+    },
+    {
+      "table": "repayments",
+      "column": "SK_ID_CURR",
+      "references": "clients.SK_ID_CURR",
+      "orphan_rows": 0,
+      "valid": true
+    },
+    {
+      "table": "bureau_monthly",
+      "column": "SK_ID_CURR",
+      "references": "clients.SK_ID_CURR",
+      "orphan_rows": 0,
+      "valid": true
+    },
+    {
+      "table": "assets",
+      "column": "SK_ID_CURR",
+      "references": "clients.SK_ID_CURR",
+      "orphan_rows": 0,
+      "valid": true
+    },
+    {
+      "table": "insurance",
+      "column": "SK_ID_CURR",
+      "references": "clients.SK_ID_CURR",
+      "orphan_rows": 0,
+      "valid": true
+    },
+    {
+      "table": "decision_scenarios",
+      "column": "SK_ID_CURR",
+      "references": "clients.SK_ID_CURR",
+      "orphan_rows": 0,
+      "valid": true
+    }
+  ],
+  "target": {
+    "column": "TARGET",
+    "definition": "1=défaut observé dans le scénario synthétique; 0=aucun défaut observé",
+    "distribution": {
+      "0": {
+        "count": 40562,
+        "rate": 0.81124
+      },
+      "1": {
+        "count": 9438,
+        "rate": 0.18876
+      }
+    },
+    "class_imbalance_ratio_majority_to_minority": 4.297732570459843
+  },
+  "financial_checks": {
+    "monthly_income_nonpositive_rows": 3,
+    "household_expense_ratio_gt_1": 6086,
+    "household_expense_ratio_gt_2": 404,
+    "household_expense_ratio_gt_5": 61,
+    "savings_to_income_gt_1": 42451,
+    "savings_to_income_gt_5": 11946,
+    "credit_to_annual_income_gt_5": 3464,
+    "debt_to_income_ratio_gt_5": 3755
+  },
+  "formula_checks": {
+    "household_income_identity": {
+      "rows_compared": 50000,
+      "within_1e-4": 50000,
+      "mean_absolute_difference": 0.0,
+      "max_absolute_difference": 0.0,
+      "validated_as_formula": true
+    },
+    "disposable_income_identity": {
+      "rows_compared": 50000,
+      "within_1e-4": 50000,
+      "mean_absolute_difference": 0.0,
+      "max_absolute_difference": 0.0,
+      "validated_as_formula": true
+    },
+    "savings_ratio_vs_household_income": {
+      "rows_compared": 50000,
+      "within_1e-4": 50000,
+      "mean_absolute_difference": 2.4984236407802626e-05,
+      "max_absolute_difference": 5.0000000000105516e-05,
+      "validated_as_formula": true
+    },
+    "expense_ratio_vs_monthly_expenses_over_household_income": {
+      "rows_compared": 50000,
+      "within_1e-4": 20,
+      "mean_absolute_difference": 0.13791165759261148,
+      "max_absolute_difference": 0.7899338677354708,
+      "validated_as_formula": false
+    }
+  },
+  "outliers": [
+    {
+      "table": "clients",
+      "variable": "NUMBER_OF_CHILDREN",
+      "q1": 0.0,
+      "q3": 1.0,
+      "iqr_lower": -1.5,
+      "iqr_upper": 2.5,
+      "outlier_count": 4252,
+      "outlier_rate": 0.08504,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "clients",
+      "variable": "DEPENDENT_CHILDREN",
+      "q1": 0.0,
+      "q3": 1.0,
+      "iqr_lower": -1.5,
+      "iqr_upper": 2.5,
+      "outlier_count": 4252,
+      "outlier_rate": 0.08504,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "clients",
+      "variable": "OTHER_DEPENDENTS",
+      "q1": 0.0,
+      "q3": 1.0,
+      "iqr_lower": -1.5,
+      "iqr_upper": 2.5,
+      "outlier_count": 4248,
+      "outlier_rate": 0.08496,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "clients",
+      "variable": "BANK_TENURE_YEARS",
+      "q1": 4.1,
+      "q3": 10.3,
+      "iqr_lower": -5.200000000000001,
+      "iqr_upper": 19.6,
+      "outlier_count": 1311,
+      "outlier_rate": 0.02622,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "clients",
+      "variable": "EMPLOYMENT_YEARS",
+      "q1": 2.4,
+      "q3": 7.7,
+      "iqr_lower": -5.550000000000001,
+      "iqr_upper": 15.650000000000002,
+      "outlier_count": 1076,
+      "outlier_rate": 0.02152,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "clients",
+      "variable": "HOUSEHOLD_SIZE",
+      "q1": 2.0,
+      "q3": 4.0,
+      "iqr_lower": -1.0,
+      "iqr_upper": 7.0,
+      "outlier_count": 282,
+      "outlier_rate": 0.00564,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "clients",
+      "variable": "AGE",
+      "q1": 31.0,
+      "q3": 45.0,
+      "iqr_lower": 10.0,
+      "iqr_upper": 66.0,
+      "outlier_count": 123,
+      "outlier_rate": 0.00246,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "clients",
+      "variable": "DEPENDENTS",
+      "q1": 0.0,
+      "q3": 3.0,
+      "iqr_lower": -4.5,
+      "iqr_upper": 7.5,
+      "outlier_count": 0,
+      "outlier_rate": 0.0,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "SAVINGS_MAD",
+      "q1": 9717.75,
+      "q3": 43085.5,
+      "iqr_lower": -40333.875,
+      "iqr_upper": 93137.125,
+      "outlier_count": 4022,
+      "outlier_rate": 0.08044,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "SAVINGS_TO_MONTHLY_INCOME",
+      "q1": 1.395175,
+      "q3": 4.84285,
+      "iqr_lower": -3.7763375000000003,
+      "iqr_upper": 10.0143625,
+      "outlier_count": 3515,
+      "outlier_rate": 0.0703,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "AVG_ACCOUNT_BALANCE_MAD",
+      "q1": -945.0,
+      "q3": 16052.5,
+      "iqr_lower": -26441.25,
+      "iqr_upper": 41548.75,
+      "outlier_count": 3240,
+      "outlier_rate": 0.0648,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "OTHER_MONTHLY_PAYMENTS_MAD",
+      "q1": 355.0,
+      "q3": 1707.0,
+      "iqr_lower": -1673.0,
+      "iqr_upper": 3735.0,
+      "outlier_count": 2804,
+      "outlier_rate": 0.05608,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "EXISTING_DEBT_MAD",
+      "q1": 3032.75,
+      "q3": 12608.0,
+      "iqr_lower": -11330.125,
+      "iqr_upper": 26970.875,
+      "outlier_count": 2584,
+      "outlier_rate": 0.05168,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "TOTAL_MONTHLY_COMMITMENTS_MAD",
+      "q1": 3712.75,
+      "q3": 8028.0,
+      "iqr_lower": -2760.125,
+      "iqr_upper": 14500.875,
+      "outlier_count": 2031,
+      "outlier_rate": 0.04062,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "ADDITIONAL_MONTHLY_INCOME_MAD",
+      "q1": 240.0,
+      "q3": 1115.25,
+      "iqr_lower": -1072.875,
+      "iqr_upper": 2428.125,
+      "outlier_count": 2010,
+      "outlier_rate": 0.0402,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "MONTHLY_INCOME_MAD",
+      "q1": 4884.0,
+      "q3": 10352.0,
+      "iqr_lower": -3318.0,
+      "iqr_upper": 18554.0,
+      "outlier_count": 1962,
+      "outlier_rate": 0.03924,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "MONTHLY_EXPENSES_MAD",
+      "q1": 2990.0,
+      "q3": 6440.0,
+      "iqr_lower": -2185.0,
+      "iqr_upper": 11615.0,
+      "outlier_count": 1901,
+      "outlier_rate": 0.03802,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "HOUSEHOLD_MONTHLY_INCOME_MAD",
+      "q1": 5612.0,
+      "q3": 11228.0,
+      "iqr_lower": -2812.0,
+      "iqr_upper": 19652.0,
+      "outlier_count": 1898,
+      "outlier_rate": 0.03796,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "DISPOSABLE_INCOME_MAD",
+      "q1": 857.0,
+      "q3": 3870.0,
+      "iqr_lower": -3662.5,
+      "iqr_upper": 8389.5,
+      "outlier_count": 1653,
+      "outlier_rate": 0.03306,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "HOUSEHOLD_EXPENSE_RATIO",
+      "q1": 0.5600750000000001,
+      "q3": 0.8694,
+      "iqr_lower": 0.09608750000000033,
+      "iqr_upper": 1.3333874999999997,
+      "outlier_count": 1465,
+      "outlier_rate": 0.0293,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "financial_profiles",
+      "variable": "MONTHLY_FAMILY_EXPENSES_MAD",
+      "q1": 0.0,
+      "q3": 1744.0,
+      "iqr_lower": -2616.0,
+      "iqr_upper": 4360.0,
+      "outlier_count": 511,
+      "outlier_rate": 0.01022,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "credit_applications",
+      "variable": "CREDIT_TO_ANNUAL_INCOME",
+      "q1": 0.321,
+      "q3": 0.965625,
+      "iqr_lower": -0.6459375,
+      "iqr_upper": 1.9325625,
+      "outlier_count": 10211,
+      "outlier_rate": 0.20422,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "credit_applications",
+      "variable": "DEBT_TO_INCOME_RATIO",
+      "q1": 0.4143,
+      "q3": 1.0613,
+      "iqr_lower": -0.5561999999999999,
+      "iqr_upper": 2.0317999999999996,
+      "outlier_count": 10210,
+      "outlier_rate": 0.2042,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "credit_applications",
+      "variable": "CREDIT_TERM_MONTHS",
+      "q1": 24.0,
+      "q3": 60.0,
+      "iqr_lower": -30.0,
+      "iqr_upper": 114.0,
+      "outlier_count": 9885,
+      "outlier_rate": 0.1977,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "credit_applications",
+      "variable": "AMOUNT_REQUESTED_MAD",
+      "q1": 23140.0,
+      "q3": 94581.25,
+      "iqr_lower": -84021.875,
+      "iqr_upper": 201743.125,
+      "outlier_count": 8371,
+      "outlier_rate": 0.16742,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "credit_applications",
+      "variable": "ESTIMATED_MONTHLY_INSTALLMENT_MAD",
+      "q1": 754.89,
+      "q3": 2815.7599999999998,
+      "iqr_lower": -2336.415,
+      "iqr_upper": 5907.065,
+      "outlier_count": 2990,
+      "outlier_rate": 0.0598,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "credit_applications",
+      "variable": "PAYMENT_TO_INCOME_RATIO",
+      "q1": 0.2581,
+      "q3": 0.5498,
+      "iqr_lower": -0.17944999999999994,
+      "iqr_upper": 0.98735,
+      "outlier_count": 793,
+      "outlier_rate": 0.01586,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "credit_applications",
+      "variable": "INTEREST_RATE_ANNUAL_PCT",
+      "q1": 6.88,
+      "q3": 10.13,
+      "iqr_lower": 2.004999999999998,
+      "iqr_upper": 15.005000000000003,
+      "outlier_count": 214,
+      "outlier_rate": 0.00428,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "credit_history",
+      "variable": "OUTSTANDING_BALANCE_MAD",
+      "q1": 0.0,
+      "q3": 16546.0,
+      "iqr_lower": -24819.0,
+      "iqr_upper": 41365.0,
+      "outlier_count": 10270,
+      "outlier_rate": 0.12448484848484849,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "credit_history",
+      "variable": "OVERDUE_DAYS_MAX",
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr_lower": 0.0,
+      "iqr_upper": 0.0,
+      "outlier_count": 9032,
+      "outlier_rate": 0.10947878787878788,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "credit_history",
+      "variable": "CREDIT_AMOUNT_MAD",
+      "q1": 28949.0,
+      "q3": 105505.75,
+      "iqr_lower": -85886.125,
+      "iqr_upper": 220340.875,
+      "outlier_count": 3178,
+      "outlier_rate": 0.03852121212121212,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "credit_history",
+      "variable": "CREDIT_TERM_MONTHS",
+      "q1": 18.0,
+      "q3": 84.0,
+      "iqr_lower": -81.0,
+      "iqr_upper": 183.0,
+      "outlier_count": 0,
+      "outlier_rate": 0.0,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "repayments",
+      "variable": "AMOUNT_PAID_MAD",
+      "q1": 578.41,
+      "q3": 1815.0325,
+      "iqr_lower": -1276.5237499999998,
+      "iqr_upper": 3669.96625,
+      "outlier_count": 24533,
+      "outlier_rate": 0.04088833333333333,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "repayments",
+      "variable": "AMOUNT_DUE_MAD",
+      "q1": 626.8675000000001,
+      "q3": 1962.6825000000001,
+      "iqr_lower": -1376.855,
+      "iqr_upper": 3966.405,
+      "outlier_count": 24466,
+      "outlier_rate": 0.04077666666666667,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "repayments",
+      "variable": "PAYMENT_DELAY_DAYS",
+      "q1": -10.0,
+      "q3": -2.0,
+      "iqr_lower": -22.0,
+      "iqr_upper": 10.0,
+      "outlier_count": 5770,
+      "outlier_rate": 0.009616666666666667,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "repayments",
+      "variable": "INSTALMENT_NUMBER",
+      "q1": 12.0,
+      "q3": 37.0,
+      "iqr_lower": -25.5,
+      "iqr_upper": 74.5,
+      "outlier_count": 0,
+      "outlier_rate": 0.0,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "bureau_monthly",
+      "variable": "OVERDUE_AMOUNT_MAD",
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr_lower": 0.0,
+      "iqr_upper": 0.0,
+      "outlier_count": 25268,
+      "outlier_rate": 0.08422666666666667,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "bureau_monthly",
+      "variable": "ACCOUNT_BALANCE_MAD",
+      "q1": -1517.3775,
+      "q3": 16470.445,
+      "iqr_lower": -28499.111249999998,
+      "iqr_upper": 43452.17875,
+      "outlier_count": 17844,
+      "outlier_rate": 0.05948,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "bureau_monthly",
+      "variable": "MISSED_PAYMENT_COUNT_12M",
+      "q1": 0.0,
+      "q3": 1.0,
+      "iqr_lower": -1.5,
+      "iqr_upper": 2.5,
+      "outlier_count": 5629,
+      "outlier_rate": 0.018763333333333333,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "bureau_monthly",
+      "variable": "UTILIZATION_RATE",
+      "q1": 0.2109,
+      "q3": 0.4755,
+      "iqr_lower": -0.18599999999999992,
+      "iqr_upper": 0.8723999999999998,
+      "outlier_count": 900,
+      "outlier_rate": 0.003,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "bureau_monthly",
+      "variable": "ACTIVE_CREDIT_COUNT",
+      "q1": 0.0,
+      "q3": 2.0,
+      "iqr_lower": -3.0,
+      "iqr_upper": 5.0,
+      "outlier_count": 430,
+      "outlier_rate": 0.0014333333333333333,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "assets",
+      "variable": "OUTSTANDING_MORTGAGE_MAD",
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr_lower": 0.0,
+      "iqr_upper": 0.0,
+      "outlier_count": 7386,
+      "outlier_rate": 0.14772,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "assets",
+      "variable": "OTHER_FINANCIAL_ASSETS_MAD",
+      "q1": 5507.75,
+      "q3": 37430.25,
+      "iqr_lower": -42376.0,
+      "iqr_upper": 85314.0,
+      "outlier_count": 4431,
+      "outlier_rate": 0.08862,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "assets",
+      "variable": "MONTHLY_RENTAL_INCOME_MAD",
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr_lower": 0.0,
+      "iqr_upper": 0.0,
+      "outlier_count": 4304,
+      "outlier_rate": 0.08608,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "assets",
+      "variable": "NET_PROPERTY_VALUE_MAD",
+      "q1": 0.0,
+      "q3": 443603.0,
+      "iqr_lower": -665404.5,
+      "iqr_upper": 1109007.5,
+      "outlier_count": 3144,
+      "outlier_rate": 0.06288,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "assets",
+      "variable": "TOTAL_PROPERTY_VALUE_MAD",
+      "q1": 0.0,
+      "q3": 518000.0,
+      "iqr_lower": -777000.0,
+      "iqr_upper": 1295000.0,
+      "outlier_count": 2807,
+      "outlier_rate": 0.05614,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "insurance",
+      "variable": "LOAN_PROTECTION_COVERAGE_AMOUNT_MAD",
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr_lower": 0.0,
+      "iqr_upper": 0.0,
+      "outlier_count": 11954,
+      "outlier_rate": 0.23908,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "insurance",
+      "variable": "LIFE_COVERAGE_AMOUNT_MAD",
+      "q1": 0.0,
+      "q3": 321000.0,
+      "iqr_lower": -481500.0,
+      "iqr_upper": 802500.0,
+      "outlier_count": 7498,
+      "outlier_rate": 0.14996,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "insurance",
+      "variable": "TOTAL_MONTHLY_INSURANCE_PREMIUM_MAD",
+      "q1": 0.0,
+      "q3": 287.0,
+      "iqr_lower": -430.5,
+      "iqr_upper": 717.5,
+      "outlier_count": 0,
+      "outlier_rate": 0.0,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "decision_scenarios",
+      "variable": "MAX_AFFORDABLE_LOAN_AMOUNT_MAD",
+      "q1": 11695.6975,
+      "q3": 91759.2525,
+      "iqr_lower": -108399.63500000002,
+      "iqr_upper": 211854.58500000002,
+      "outlier_count": 3979,
+      "outlier_rate": 0.07958,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "decision_scenarios",
+      "variable": "RECOMMENDED_LOAN_AMOUNT_MAD",
+      "q1": 0.0,
+      "q3": 34665.5,
+      "iqr_lower": -51998.25,
+      "iqr_upper": 86663.75,
+      "outlier_count": 2104,
+      "outlier_rate": 0.04208,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "decision_scenarios",
+      "variable": "ESTIMATED_NEW_MONTHLY_INSTALLMENT_MAD",
+      "q1": 0.0,
+      "q3": 1262.0,
+      "iqr_lower": -1893.0,
+      "iqr_upper": 3155.0,
+      "outlier_count": 1883,
+      "outlier_rate": 0.03766,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "decision_scenarios",
+      "variable": "MAX_AFFORDABLE_MONTHLY_INSTALLMENT_MAD",
+      "q1": 451.2,
+      "q3": 2245.275,
+      "iqr_lower": -2239.9125000000004,
+      "iqr_upper": 4936.387500000001,
+      "outlier_count": 1330,
+      "outlier_rate": 0.0266,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "decision_scenarios",
+      "variable": "PROPOSED_ANNUAL_INTEREST_RATE_PCT",
+      "q1": 7.76,
+      "q3": 11.07,
+      "iqr_lower": 2.794999999999999,
+      "iqr_upper": 16.035,
+      "outlier_count": 123,
+      "outlier_rate": 0.003844831358819668,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "decision_scenarios",
+      "variable": "DEMO_RISK_SCORE",
+      "q1": 0.2761,
+      "q3": 0.5187,
+      "iqr_lower": -0.08780000000000004,
+      "iqr_upper": 0.8826,
+      "outlier_count": 173,
+      "outlier_rate": 0.00346,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    },
+    {
+      "table": "decision_scenarios",
+      "variable": "RECOMMENDED_FINANCING_RATIO",
+      "q1": 0.0,
+      "q3": 1.0,
+      "iqr_lower": -1.5,
+      "iqr_upper": 2.5,
+      "outlier_count": 0,
+      "outlier_rate": 0.0,
+      "treatment": "signalement uniquement; aucune suppression/cap automatique"
+    }
+  ],
+  "prediction_cutoff": "Intake de la demande, avant tarification/décision et tout remboursement.",
+  "availability_assumptions": [
+    "Le profil financier est supposé fourni pour la demande; les CSV ne contiennent pas de date as-of.",
+    "Seuls les champs listés dans src/ml/train_model.py sont admis dans le baseline.",
+    "Taux, mensualité estimée, ratios non documentés, TARGET_LABEL, scénarios, remboursements, bureau et historique sont exclus."
+  ],
+  "outlier_policy": "Détection et rapport uniquement; pas de suppression automatique."
+}

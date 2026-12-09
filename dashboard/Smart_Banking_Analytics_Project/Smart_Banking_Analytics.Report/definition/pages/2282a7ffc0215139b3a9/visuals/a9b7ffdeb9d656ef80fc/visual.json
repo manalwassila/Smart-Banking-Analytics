@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a9b7ffdeb9d656ef80fc",
+  "position": {
+    "x": 30,
+    "y": 132,
+    "z": 2000,
+    "height": 112,
+    "width": 1860,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Remboursements"
+                }
+              },
+              "queryRef": "bi dim_client.Remboursements",
+              "nativeQueryRef": "Remboursements"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Montant rembourse (MAD)"
+                }
+              },
+              "queryRef": "bi dim_client.Montant rembourse (MAD)",
+              "nativeQueryRef": "Montant rembourse (MAD)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Paiements en retard"
+                }
+              },
+              "queryRef": "bi dim_client.Paiements en retard",
+              "nativeQueryRef": "Paiements en retard"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Taux de retard"
+                }
+              },
+              "queryRef": "bi dim_client.Taux de retard",
+              "nativeQueryRef": "Taux de retard"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Paiements partiels"
+                }
+              },
+              "queryRef": "bi dim_client.Paiements partiels",
+              "nativeQueryRef": "Paiements partiels"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

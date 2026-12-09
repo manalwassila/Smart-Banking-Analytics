@@ -1,0 +1,192 @@
+table 'bi fact_credit_prediction'
+	lineageTag: a0239985-2ad7-4d1d-bec4-bb69caba59fd
+
+	column prediction_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1636f894-3afe-47a6-8755-2ab7835b1715
+		summarizeBy: sum
+		sourceColumn: prediction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_id_curr
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b6640c8-8d86-4905-9513-746bdb121589
+		summarizeBy: none
+		sourceColumn: sk_id_curr
+
+		annotation SummarizationSetBy = Automatic
+
+	column application_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3184cb17-45b5-4ca9-8af4-0cf33cc1808f
+		summarizeBy: none
+		sourceColumn: application_date
+
+		variation Variation
+			isDefault
+			relationship: 7eb90d19-c123-4d33-85ad-1a04ff5da5e3
+			defaultHierarchy: LocalDateTable_91dd0587-860b-454c-b2e9-a4790de305c4.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column credit_type
+		dataType: string
+		lineageTag: c814ba72-fbb1-4329-a709-e2111ae8a4b6
+		summarizeBy: none
+		sourceColumn: credit_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_default
+		dataType: int64
+		formatString: 0
+		lineageTag: a64d7813-6e5c-484a-a2b0-01936daa3c4e
+		summarizeBy: sum
+		sourceColumn: observed_default
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e67397f-a996-4a76-9efa-161cc0d3b45c
+		summarizeBy: none
+		sourceColumn: model_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_name
+		dataType: string
+		lineageTag: f9670c46-31a1-4c80-8f3f-27d691b5ff0b
+		summarizeBy: none
+		sourceColumn: model_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_version
+		dataType: string
+		lineageTag: e874a42f-ac23-42c2-8757-3792f1c563b3
+		summarizeBy: none
+		sourceColumn: model_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column algorithm
+		dataType: string
+		lineageTag: f29ee31e-3730-4b02-b038-22c2d346e71d
+		summarizeBy: none
+		sourceColumn: algorithm
+
+		annotation SummarizationSetBy = Automatic
+
+	column classification_threshold
+		dataType: double
+		lineageTag: 92d65c0b-ba1f-4acb-b4ab-49fdeb7851cd
+		summarizeBy: sum
+		sourceColumn: classification_threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column calibration_method
+		dataType: string
+		lineageTag: 3ed860ef-cd85-4354-9605-ad75caaf0127
+		summarizeBy: none
+		sourceColumn: calibration_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_status
+		dataType: string
+		lineageTag: e4cfedfc-5d3d-4e41-9874-01e0777bea94
+		summarizeBy: none
+		sourceColumn: model_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column probability_default
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a3943139-d497-4fbe-95fc-5e4b0099c092
+		summarizeBy: sum
+		sourceColumn: probability_default
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column predicted_class
+		dataType: int64
+		formatString: 0
+		lineageTag: deed1a50-b984-49c6-a8d9-1c67b40a106d
+		summarizeBy: sum
+		sourceColumn: predicted_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_level
+		dataType: string
+		lineageTag: 3adb64c6-a1e7-42bc-809a-dba684b903fc
+		summarizeBy: none
+		sourceColumn: risk_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 63d476bd-cd61-41ff-b05f-03e013f751a2
+		summarizeBy: none
+		sourceColumn: predicted_at
+
+		variation Variation
+			isDefault
+			relationship: 38ec902d-68ad-4eee-9abd-aba78a670015
+			defaultHierarchy: LocalDateTable_e9a758ac-b74b-4bba-97f8-7ec410d4ed85.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column context
+		dataType: string
+		lineageTag: b7acc35c-7204-4e34-bae4-908b32086253
+		summarizeBy: none
+		sourceColumn: context
+
+		annotation SummarizationSetBy = Automatic
+
+	column probability_band =
+			SWITCH (
+			    TRUE(),
+			    'bi fact_credit_prediction'[probability_default] < 0.1, "01 | 0-10%",
+			    'bi fact_credit_prediction'[probability_default] < 0.2, "02 | 10-20%",
+			    'bi fact_credit_prediction'[probability_default] < 0.3, "03 | 20-30%",
+			    'bi fact_credit_prediction'[probability_default] < 0.4, "04 | 30-40%",
+			    'bi fact_credit_prediction'[probability_default] < 0.5, "05 | 40-50%",
+			    'bi fact_credit_prediction'[probability_default] < 0.6, "06 | 50-60%",
+			    'bi fact_credit_prediction'[probability_default] < 0.7, "07 | 60-70%",
+			    'bi fact_credit_prediction'[probability_default] < 0.8, "08 | 70-80%",
+			    'bi fact_credit_prediction'[probability_default] < 0.9, "09 | 80-90%",
+			    "10 | 90-100%"
+			)
+		dataType: string
+		lineageTag: f0e4c1dca1eb57ca98b03422e1d27f69
+		summarizeBy: none
+
+	partition 'bi fact_credit_prediction' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "smart_banking_db"),
+				    bi_fact_credit_prediction = Source{[Schema="bi",Item="fact_credit_prediction"]}[Data]
+				in
+				    bi_fact_credit_prediction
+
+	annotation PBI_ResultType = Table
+

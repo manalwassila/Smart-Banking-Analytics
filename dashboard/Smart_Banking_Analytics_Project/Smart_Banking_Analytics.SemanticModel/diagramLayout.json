@@ -1,0 +1,243 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 57.20002419435032,
+        "y": 221.27377771001758
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 412.19224946560473,
+            "y": 1045.2428237179333
+          },
+          "nodeIndex": "bi dim_client",
+          "nodeLineageTag": "c99d8024-31f1-4738-92b4-499d4271b0fe",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1530.8889282549167,
+            "y": 671.60719276833254
+          },
+          "nodeIndex": "bi dim_model",
+          "nodeLineageTag": "3b33a5fd-293d-4a7c-ad89-a6eb97ee0f5e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 125.138615868915,
+            "y": 1311.7681325027656
+          },
+          "nodeIndex": "bi fact_bureau_monthly",
+          "nodeLineageTag": "6b1ae626-74bf-43df-b4c8-e9589874d302",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 303.62718905390057
+          },
+          "nodeIndex": "bi fact_credit_application",
+          "nodeLineageTag": "68c952f6-95cf-4672-a407-5dc563fd42bd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 697.11391110442548,
+            "y": 441.65226096807851
+          },
+          "nodeIndex": "bi fact_credit_history",
+          "nodeLineageTag": "91c49280-9e18-4bf5-aaa3-826542efcec9",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 983.03447089109522,
+            "y": 671.69810524538275
+          },
+          "nodeIndex": "bi fact_credit_prediction",
+          "nodeLineageTag": "a0239985-2ad7-4d1d-bec4-bb69caba59fd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 696.93596043263483,
+            "y": 925.638523099982
+          },
+          "nodeIndex": "bi fact_model_metrics",
+          "nodeLineageTag": "d97caf75-6b1b-4b01-aa29-9becc300c070",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1245.5125294063528,
+            "y": 1025.3157404010365
+          },
+          "nodeIndex": "bi fact_prediction_explanation",
+          "nodeLineageTag": "568f8a61-818a-4853-bce5-aa1345052ba9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 958.37744021818435,
+            "y": 1357.6101828173421
+          },
+          "nodeIndex": "bi fact_repayment",
+          "nodeLineageTag": "fe6a6592-7cbf-4051-84da-3cf924259d3d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 143.13860307736599,
+            "y": -50
+          },
+          "nodeIndex": "bi v_customer_financial_profile",
+          "nodeLineageTag": "feab6be9-3cf1-49f1-9122-bb4c87d40848",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 429.05857230998157,
+            "y": 214.66598932359079
+          },
+          "nodeIndex": "bi v_default_by_credit_type",
+          "nodeLineageTag": "6183eca4-6cf2-4e6c-a39a-797102388dfc",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1764.8889282549167,
+            "y": 717.805091408671
+          },
+          "nodeIndex": "bi v_portfolio_overview",
+          "nodeLineageTag": "f3e19c70-88d5-4408-8459-761884736b24",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1269.0589938569528,
+            "y": 322.5271872115502
+          },
+          "nodeIndex": "bi v_prediction_by_credit_type",
+          "nodeLineageTag": "063a3b14-b5a7-4967-8333-e92d40b740ad",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2048.8889282549167,
+            "y": 729.805091408671
+          },
+          "nodeIndex": "bi v_repayment_monthly",
+          "nodeLineageTag": "13dd87b4-904e-44fc-a57b-ace1334483fa",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2282.8889282549167,
+            "y": 703.805091408671
+          },
+          "nodeIndex": "S6 Calibration Validation",
+          "nodeLineageTag": "739aacd96f8855dab7cf3a7ce817e0b4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2566.8889282549167,
+            "y": 703.805091408671
+          },
+          "nodeIndex": "S6 Model Comparison Validation",
+          "nodeLineageTag": "21888ac30027564fb159c93bf796fdb4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2850.8889282549167,
+            "y": 789.805091408671
+          },
+          "nodeIndex": "S6 SHAP Global",
+          "nodeLineageTag": "e2099eb179a750d383615bf0ea925156",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 53.146830000000065,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

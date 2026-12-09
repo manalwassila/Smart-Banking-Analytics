@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a4e3c8129cec54fca7f0",
+  "displayName": "05 - Explainable AI SHAP",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "085c32fd0e435b12b01b",
+    "type": "Default",
+    "parameters": []
+  }
+}

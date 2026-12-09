@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "29052aa8da6f7085b09a",
+  "position": {
+    "x": 30,
+    "y": 695,
+    "z": 3000,
+    "height": 335,
+    "width": 915,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "pieChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi fact_credit_application"
+                    }
+                  },
+                  "Property": "Statut de remboursement"
+                }
+              },
+              "queryRef": "bi fact_credit_application.Statut de remboursement",
+              "nativeQueryRef": "Statut de remboursement",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Nombre de demandes"
+                }
+              },
+              "queryRef": "bi dim_client.Nombre de demandes",
+              "nativeQueryRef": "Demandes"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "bi dim_client"
+                  }
+                },
+                "Property": "Nombre de demandes"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Répartition des remboursements observés'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

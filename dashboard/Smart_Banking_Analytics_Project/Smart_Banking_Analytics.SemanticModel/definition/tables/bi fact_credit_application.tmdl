@@ -1,0 +1,274 @@
+table 'bi fact_credit_application'
+	lineageTag: 68c952f6-95cf-4672-a407-5dc563fd42bd
+
+	column sk_id_curr
+		dataType: int64
+		formatString: 0
+		lineageTag: fcda27be-790d-4f0a-8339-c817b30d4a1e
+		summarizeBy: none
+		sourceColumn: sk_id_curr
+
+		annotation SummarizationSetBy = Automatic
+
+	column application_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f68b3ecc-d275-4d8e-b88e-82ef52c21220
+		summarizeBy: none
+		sourceColumn: application_date
+
+		variation Variation
+			isDefault
+			relationship: cc391d29-c981-40b5-a0d9-5c53e46a9c2e
+			defaultHierarchy: LocalDateTable_3ce68389-cb47-4aa1-99f8-10e5ff6e5698.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column credit_type
+		dataType: string
+		lineageTag: b0b2929e-6b40-437a-adf0-299332b19fa0
+		summarizeBy: none
+		sourceColumn: credit_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_requested_mad
+		dataType: double
+		lineageTag: ff40a9d4-11fe-4723-ba11-6dfa4ca490d2
+		summarizeBy: sum
+		sourceColumn: amount_requested_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column credit_term_months
+		dataType: int64
+		formatString: 0
+		lineageTag: a5769f65-1951-4b30-a7de-cf762db5f25d
+		summarizeBy: sum
+		sourceColumn: credit_term_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column interest_rate_annual_pct
+		dataType: double
+		lineageTag: 42d7536f-b01f-41c1-995c-3a43f5813f8c
+		summarizeBy: sum
+		sourceColumn: interest_rate_annual_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estimated_monthly_installment_mad
+		dataType: double
+		lineageTag: ad831221-1cd0-45dc-bb0b-e83e82c2cbfb
+		summarizeBy: sum
+		sourceColumn: estimated_monthly_installment_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column credit_to_annual_income
+		dataType: double
+		lineageTag: 28e81164-4bea-4d93-a6ba-ec60f0045055
+		summarizeBy: sum
+		sourceColumn: credit_to_annual_income
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_to_income_ratio
+		dataType: double
+		lineageTag: 368a828b-2bc4-45b1-8f29-d361de973a82
+		summarizeBy: sum
+		sourceColumn: payment_to_income_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column debt_to_income_ratio
+		dataType: double
+		lineageTag: 206ca0a0-c614-4ba2-9c2d-1358c98e2bab
+		summarizeBy: sum
+		sourceColumn: debt_to_income_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column target
+		dataType: int64
+		formatString: 0
+		lineageTag: d5174fad-1656-497f-82de-970a8da8a1f9
+		summarizeBy: sum
+		sourceColumn: target
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_income_mad
+		dataType: double
+		lineageTag: 07bff8ff-f14e-45c8-bda7-28106292ffae
+		summarizeBy: sum
+		sourceColumn: monthly_income_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monthly_expenses_mad
+		dataType: double
+		lineageTag: 0c8fc3fb-e759-4391-8353-37a85abd6efe
+		summarizeBy: sum
+		sourceColumn: monthly_expenses_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column existing_debt_mad
+		dataType: double
+		lineageTag: 954d448c-9974-4e8a-87a8-93d9fe5620cb
+		summarizeBy: sum
+		sourceColumn: existing_debt_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column other_monthly_payments_mad
+		dataType: double
+		lineageTag: a0ccd562-a402-4c28-8f24-a9f1dc204cf1
+		summarizeBy: sum
+		sourceColumn: other_monthly_payments_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column savings_mad
+		dataType: double
+		lineageTag: 2ba62240-ecc2-4337-b8d9-106e29544e1f
+		summarizeBy: sum
+		sourceColumn: savings_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_account_balance_mad
+		dataType: double
+		lineageTag: d33d0e2b-25d0-49ea-bd33-c48586b821ba
+		summarizeBy: sum
+		sourceColumn: avg_account_balance_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column income_source
+		dataType: string
+		lineageTag: 8d90f121-d88d-4dc0-b92f-5bfd324b8cfc
+		summarizeBy: none
+		sourceColumn: income_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_family_expenses_mad
+		dataType: double
+		lineageTag: dc4892b3-bde9-482b-9586-51318797af93
+		summarizeBy: sum
+		sourceColumn: monthly_family_expenses_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column additional_monthly_income_mad
+		dataType: double
+		lineageTag: 25fd83c2-fe5b-4b76-910f-cb9d7f4ff336
+		summarizeBy: sum
+		sourceColumn: additional_monthly_income_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column household_monthly_income_mad
+		dataType: double
+		lineageTag: f7892f0d-f347-46cd-ac2a-7c75f564b046
+		summarizeBy: sum
+		sourceColumn: household_monthly_income_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_monthly_commitments_mad
+		dataType: double
+		lineageTag: 852e2384-3858-496b-bfbc-bdbd10f5d9ca
+		summarizeBy: sum
+		sourceColumn: total_monthly_commitments_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column disposable_income_mad
+		dataType: double
+		lineageTag: 4c5f8ab1-1591-4790-a5eb-63f971c97d4b
+		summarizeBy: sum
+		sourceColumn: disposable_income_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column household_expense_ratio
+		dataType: double
+		lineageTag: fb2654cd-fc8c-4a21-92be-1c667783ef68
+		summarizeBy: sum
+		sourceColumn: household_expense_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column savings_to_monthly_income
+		dataType: double
+		lineageTag: e3129807-4dfd-4f99-9de4-fd8ffcae3b2b
+		summarizeBy: sum
+		sourceColumn: savings_to_monthly_income
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Statut de remboursement' =
+			
+			IF('bi fact_credit_application'[target] = 1,
+			    "Avec défaut",
+			    "Sans défaut"
+			)
+		lineageTag: a4a5373d-8ed6-40f0-b75d-a4a2b77a5d52
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi fact_credit_application' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "smart_banking_db"),
+				    bi_fact_credit_application = Source{[Schema="bi",Item="fact_credit_application"]}[Data]
+				in
+				    bi_fact_credit_application
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "25da111ed7765efeba56",
+  "position": {
+    "x": 30,
+    "y": 355,
+    "z": 5000,
+    "height": 260,
+    "width": 915,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.model",
+              "nativeQueryRef": "Modèle",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "version"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.version",
+              "nativeQueryRef": "Version"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "S6 Model Comparison Validation"
+                        }
+                      },
+                      "Property": "f2_default"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(S6 Model Comparison Validation.f2_default)",
+              "nativeQueryRef": "Average of f2_default"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'F2-score — référence et modèles optimisés (validation)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

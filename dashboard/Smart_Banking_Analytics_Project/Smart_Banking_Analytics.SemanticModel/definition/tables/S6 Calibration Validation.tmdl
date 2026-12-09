@@ -1,0 +1,122 @@
+table 'S6 Calibration Validation'
+	lineageTag: 739aacd96f8855dab7cf3a7ce817e0b4
+
+	column model
+		isNameInferred
+		sourceColumn: [model]
+
+	column method
+		isNameInferred
+		sourceColumn: [method]
+
+	column threshold
+		isNameInferred
+		sourceColumn: [threshold]
+
+	column accuracy
+		isNameInferred
+		sourceColumn: [accuracy]
+
+	column precision_default
+		isNameInferred
+		sourceColumn: [precision_default]
+
+	column recall_default
+		isNameInferred
+		sourceColumn: [recall_default]
+
+	column f1_default
+		isNameInferred
+		sourceColumn: [f1_default]
+
+	column f2_default
+		isNameInferred
+		sourceColumn: [f2_default]
+
+	column false_positive_rate
+		isNameInferred
+		sourceColumn: [false_positive_rate]
+
+	column false_negative_rate
+		isNameInferred
+		sourceColumn: [false_negative_rate]
+
+	column roc_auc
+		isNameInferred
+		sourceColumn: [roc_auc]
+
+	column pr_auc
+		isNameInferred
+		sourceColumn: [pr_auc]
+
+	column brier_score
+		isNameInferred
+		sourceColumn: [brier_score]
+
+	column log_loss
+		isNameInferred
+		sourceColumn: [log_loss]
+
+	column tn
+		isNameInferred
+		sourceColumn: [tn]
+
+	column fp
+		isNameInferred
+		sourceColumn: [fp]
+
+	column fn
+		isNameInferred
+		sourceColumn: [fn]
+
+	column tp
+		isNameInferred
+		sourceColumn: [tp]
+
+	column calibration_fit_rows
+		isNameInferred
+		sourceColumn: [calibration_fit_rows]
+
+	column assessment_rows
+		isNameInferred
+		sourceColumn: [assessment_rows]
+
+	partition 'S6 Calibration Validation' = calculated
+		mode: import
+		source =
+				DATATABLE(
+				"model", STRING,
+				"method", STRING,
+				"threshold", DOUBLE,
+				"accuracy", DOUBLE,
+				"precision_default", DOUBLE,
+				"recall_default", DOUBLE,
+				"f1_default", DOUBLE,
+				"f2_default", DOUBLE,
+				"false_positive_rate", DOUBLE,
+				"false_negative_rate", DOUBLE,
+				"roc_auc", DOUBLE,
+				"pr_auc", DOUBLE,
+				"brier_score", DOUBLE,
+				"log_loss", DOUBLE,
+				"tn", INTEGER,
+				"fp", INTEGER,
+				"fn", INTEGER,
+				"tp", INTEGER,
+				"calibration_fit_rows", INTEGER,
+				"assessment_rows", INTEGER,
+				{
+				{ "logistic_regression", "none", 0.5, 0.723431498079, 0.350314465409, 0.537644787645, 0.424219345011, 0.485699337286, 0.233130218912, 0.462355212355, 0.693439256066, 0.377136027954, 0.214812501525, 0.624973611858, 3398, 1033, 479, 557, 4423, 5467 },
+				{ "logistic_regression", "sigmoid", 0.5, 0.813791841961, 0.548387096774, 0.0984555984556, 0.166939443535, 0.117782909931, 0.0189573459716, 0.901544401544, 0.693439256066, 0.377136027954, 0.138818773639, 0.44351343975, 4347, 84, 934, 102, 4423, 5467 },
+				{ "logistic_regression", "isotonic", 0.5, 0.813060179257, 0.6, 0.0405405405405, 0.0759493670886, 0.0498338870432, 0.00631911532385, 0.959459459459, 0.691604930688, 0.356939799973, 0.139263596046, 0.450558391583, 4403, 28, 994, 42, 4423, 5467 },
+				{ "random_forest", "none", 0.5, 0.759282970551, 0.391304347826, 0.486486486486, 0.433734939759, 0.463917525773, 0.176935229068, 0.513513513514, 0.69592808303, 0.382795599184, 0.201419400298, 0.59454530212, 3647, 784, 532, 504, 4423, 5467 },
+				{ "random_forest", "sigmoid", 0.5, 0.81159685385, 0.515957446809, 0.0936293436293, 0.158496732026, 0.111957525392, 0.0205371248025, 0.906370656371, 0.69592808303, 0.382795599184, 0.138215545214, 0.441464056883, 4340, 91, 939, 97, 4423, 5467 },
+				{ "random_forest", "isotonic", 0.5, 0.812328516554, 0.517985611511, 0.138996138996, 0.219178082192, 0.162822252374, 0.0302414804784, 0.861003861004, 0.689312160114, 0.35208141507, 0.13902305716, 0.444065362062, 4297, 134, 892, 144, 4423, 5467 },
+				{ "xgboost", "none", 0.5, 0.665081397476, 0.30787820203, 0.614864864865, 0.410305958132, 0.512634798004, 0.323177612277, 0.385135135135, 0.698821439681, 0.384160255066, 0.240499342526, 0.681049503473, 2999, 1432, 399, 637, 4423, 5467 },
+				{ "xgboost", "sigmoid", 0.5, 0.814157673313, 0.554945054945, 0.0974903474903, 0.165845648604, 0.116736014794, 0.0182802979012, 0.90250965251, 0.698821439681, 0.384160255066, 0.137903166608, 0.440647526861, 4350, 81, 935, 101, 4423, 5467 },
+				{ "xgboost", "isotonic", 0.5, 0.813791841961, 0.5625, 0.0781853281853, 0.137288135593, 0.0944496268657, 0.0142180094787, 0.921814671815, 0.697979377482, 0.36647156144, 0.138824281041, 0.44910559231, 4368, 63, 955, 81, 4423, 5467 }
+				}
+				)
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,277 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "30cc0760a33055b3a395",
+  "position": {
+    "x": 30,
+    "y": 635,
+    "z": 7000,
+    "height": 400,
+    "width": 1860,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.model",
+              "nativeQueryRef": "Modèle"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "version"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.version",
+              "nativeQueryRef": "Version"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "accuracy"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.accuracy",
+              "nativeQueryRef": "Accuracy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "precision_default"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.precision_default",
+              "nativeQueryRef": "Précision défaut"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "recall_default"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.recall_default",
+              "nativeQueryRef": "Recall défaut"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "f1_default"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.f1_default",
+              "nativeQueryRef": "F1-score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "f2_default"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.f2_default",
+              "nativeQueryRef": "F2-score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "roc_auc"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.roc_auc",
+              "nativeQueryRef": "ROC-AUC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "pr_auc"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.pr_auc",
+              "nativeQueryRef": "PR-AUC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "brier_score"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.brier_score",
+              "nativeQueryRef": "Brier score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "tn"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.tn",
+              "nativeQueryRef": "Vrais négatifs (TN)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "fp"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.fp",
+              "nativeQueryRef": "Faux positifs (FP)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "fn"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.fn",
+              "nativeQueryRef": "Faux négatifs (FN)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Model Comparison Validation"
+                    }
+                  },
+                  "Property": "tp"
+                }
+              },
+              "queryRef": "S6 Model Comparison Validation.tp",
+              "nativeQueryRef": "Vrais positifs (TP)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AlternatingRows'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Métriques de validation et matrice de confusion'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

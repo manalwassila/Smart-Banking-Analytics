@@ -1,0 +1,15 @@
+{
+  "source_partition": "later validation segment only",
+  "error_counts": {
+    "correct": 4098,
+    "faux_positif": 858,
+    "faux_negatif": 511
+  },
+  "false_negatives_are_missed_defaults": true,
+  "group_minimum_rows": 30,
+  "caveats": [
+    "Dataset synthétique; subgroup rates are not evidence of real population bias.",
+    "Small groups under 30 rows are omitted.",
+    "Group differences are descriptive and do not establish causality."
+  ]
+}

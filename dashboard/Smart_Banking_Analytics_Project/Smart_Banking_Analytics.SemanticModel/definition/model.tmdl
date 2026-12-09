@@ -1,0 +1,47 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-MA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["bi dim_client", "bi dim_model", "bi fact_bureau_monthly", "bi fact_credit_application", "bi fact_credit_history", "bi fact_credit_prediction", "bi fact_model_metrics", "bi fact_repayment", "bi fact_prediction_explanation", "bi v_customer_financial_profile", "bi v_default_by_credit_type", "bi v_portfolio_overview", "bi v_prediction_by_credit_type", "bi v_repayment_monthly", "S6 Model Comparison Validation", "S6 Calibration Validation", "S6 SHAP Global"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'bi dim_client'
+ref table 'bi dim_model'
+ref table DateTableTemplate_a6e90747-e91a-43e2-89ed-e3749aad0381
+ref table LocalDateTable_51c09bb2-0936-478c-afe5-1ee3f8cba5a2
+ref table 'bi fact_bureau_monthly'
+ref table LocalDateTable_1a4207f9-7d46-41a4-a20e-72c7b6c7e891
+ref table 'bi fact_credit_application'
+ref table LocalDateTable_3ce68389-cb47-4aa1-99f8-10e5ff6e5698
+ref table 'bi fact_credit_history'
+ref table LocalDateTable_a2034d09-8456-4d51-abf3-06488755bc06
+ref table 'bi fact_credit_prediction'
+ref table LocalDateTable_91dd0587-860b-454c-b2e9-a4790de305c4
+ref table LocalDateTable_e9a758ac-b74b-4bba-97f8-7ec410d4ed85
+ref table 'bi fact_model_metrics'
+ref table LocalDateTable_6c1cbb0a-38b3-400d-ae0e-d96a3749dbc5
+ref table 'bi fact_repayment'
+ref table LocalDateTable_0812b7ee-cce9-492b-a25d-849dc9fb595d
+ref table LocalDateTable_91b64b31-d525-4c2f-ba36-512f0964e627
+ref table 'bi fact_prediction_explanation'
+ref table 'bi v_customer_financial_profile'
+ref table LocalDateTable_df3d6d2b-bca5-4a16-a57f-ac58e38cd147
+ref table 'bi v_default_by_credit_type'
+ref table 'bi v_portfolio_overview'
+ref table 'bi v_prediction_by_credit_type'
+ref table 'bi v_repayment_monthly'
+ref table LocalDateTable_04c696d9-a87a-4330-900f-0f6c242304d6
+ref table 'S6 Model Comparison Validation'
+ref table 'S6 Calibration Validation'
+ref table 'S6 SHAP Global'
+
+ref cultureInfo fr-FR
+

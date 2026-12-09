@@ -1,0 +1,9 @@
+table,column,references,orphan_rows,valid
+financial_profiles,SK_ID_CURR,clients.SK_ID_CURR,0,True
+credit_applications,SK_ID_CURR,clients.SK_ID_CURR,0,True
+credit_history,SK_ID_CURR,clients.SK_ID_CURR,0,True
+repayments,SK_ID_CURR,clients.SK_ID_CURR,0,True
+bureau_monthly,SK_ID_CURR,clients.SK_ID_CURR,0,True
+assets,SK_ID_CURR,clients.SK_ID_CURR,0,True
+insurance,SK_ID_CURR,clients.SK_ID_CURR,0,True
+decision_scenarios,SK_ID_CURR,clients.SK_ID_CURR,0,True

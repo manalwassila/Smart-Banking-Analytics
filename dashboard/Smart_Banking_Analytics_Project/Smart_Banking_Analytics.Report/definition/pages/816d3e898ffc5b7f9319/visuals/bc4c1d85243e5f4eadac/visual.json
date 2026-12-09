@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bc4c1d85243e5f4eadac",
+  "position": {
+    "x": 975,
+    "y": 355,
+    "z": 6000,
+    "height": 260,
+    "width": 915,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Calibration Validation"
+                    }
+                  },
+                  "Property": "method"
+                }
+              },
+              "queryRef": "S6 Calibration Validation.method",
+              "nativeQueryRef": "Calibration",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "S6 Calibration Validation"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "S6 Calibration Validation.model",
+              "nativeQueryRef": "Modèle"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "S6 Calibration Validation"
+                        }
+                      },
+                      "Property": "brier_score"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(S6 Calibration Validation.brier_score)",
+              "nativeQueryRef": "Average of brier_score"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Brier score — validation de la calibration'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

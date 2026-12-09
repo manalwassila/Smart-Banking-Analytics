@@ -1,0 +1,102 @@
+table 'bi fact_credit_history'
+	lineageTag: 91c49280-9e18-4bf5-aaa3-826542efcec9
+
+	column sk_id_bureau
+		dataType: int64
+		formatString: 0
+		lineageTag: 10b0e14d-22b8-4a5b-a093-7077497a18eb
+		summarizeBy: sum
+		sourceColumn: sk_id_bureau
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_id_curr
+		dataType: int64
+		formatString: 0
+		lineageTag: 47d106ee-de7f-4d6e-8524-50d25ef30a02
+		summarizeBy: none
+		sourceColumn: sk_id_curr
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_type
+		dataType: string
+		lineageTag: b1844648-d03b-4225-9349-e15e74e3f685
+		summarizeBy: none
+		sourceColumn: credit_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_amount_mad
+		dataType: double
+		lineageTag: f58929e0-83ef-4155-8c38-958d08c82cf0
+		summarizeBy: sum
+		sourceColumn: credit_amount_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column credit_term_months
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f2cdd35-f49e-48c7-b653-69a12d452a1a
+		summarizeBy: sum
+		sourceColumn: credit_term_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f5c1a807-b524-4a14-9672-3d4fc83501ba
+		summarizeBy: none
+		sourceColumn: credit_start_date
+
+		variation Variation
+			isDefault
+			relationship: f988347c-3008-40cf-a01f-065617afbd7b
+			defaultHierarchy: LocalDateTable_a2034d09-8456-4d51-abf3-06488755bc06.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column credit_status
+		dataType: string
+		lineageTag: ec815c81-78ad-4aad-aafd-c3c9a0a2d3f7
+		summarizeBy: none
+		sourceColumn: credit_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column overdue_days_max
+		dataType: int64
+		formatString: 0
+		lineageTag: 857f9090-aa71-4bd6-86e9-62ce0cfdad2e
+		summarizeBy: sum
+		sourceColumn: overdue_days_max
+
+		annotation SummarizationSetBy = Automatic
+
+	column outstanding_balance_mad
+		dataType: double
+		lineageTag: 93159aa7-eff5-42c5-b4de-4229ec5d619e
+		summarizeBy: sum
+		sourceColumn: outstanding_balance_mad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'bi fact_credit_history' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "smart_banking_db"),
+				    bi_fact_credit_history = Source{[Schema="bi",Item="fact_credit_history"]}[Data]
+				in
+				    bi_fact_credit_history
+
+	annotation PBI_ResultType = Table
+

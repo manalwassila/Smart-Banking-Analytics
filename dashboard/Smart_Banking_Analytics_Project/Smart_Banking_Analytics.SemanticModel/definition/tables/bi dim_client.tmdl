@@ -1,0 +1,371 @@
+table 'bi dim_client'
+	lineageTag: c99d8024-31f1-4738-92b4-499d4271b0fe
+
+	measure 'Nombre de clients' = DISTINCTCOUNT('bi dim_client'[sk_id_curr])
+		formatString: 0
+		lineageTag: 66e82878-9106-4224-b2b1-614fe41c2805
+
+	measure 'Dossiers évalués' = DISTINCTCOUNT('bi fact_credit_prediction'[sk_id_curr])
+		formatString: 0
+		lineageTag: ecc90d78-904c-4a5e-aee0-3cd215b336fb
+
+	measure 'Taux de défaut' = AVERAGE('bi fact_credit_application'[target])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 33dbb833-61b7-42ab-95cc-08222819d21a
+
+	measure 'Montant moyen des crédits' = AVERAGE('bi fact_credit_application'[amount_requested_mad])
+		lineageTag: 1818fa32-2245-4c7a-b4f5-e6859ff8dd8a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Montant total des crédits' = SUM('bi fact_credit_application'[amount_requested_mad])
+		lineageTag: b0867dd2-0d29-4083-b239-baa6ef887526
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Nombre de demandes' = COUNTROWS('bi fact_credit_application')
+		formatString: 0
+		lineageTag: 4fa25508-f782-402d-b7bf-abfd95f13d65
+
+	measure 'Revenu mensuel moyen (MAD)' = AVERAGE('bi fact_credit_application'[monthly_income_mad])
+		lineageTag: 021c472b2802515190b90dc05739843c
+
+	measure 'Defauts observes' = CALCULATE(DISTINCTCOUNT('bi fact_credit_application'[sk_id_curr]), 'bi fact_credit_application'[target] = 1)
+		lineageTag: 70234f740f6753e09993f51f2bc7e418
+
+	measure 'Couverture predictions' = DIVIDE([Dossiers évalués], [Nombre de demandes])
+		lineageTag: b14fa4fcc06559ba96986c4069a62cb9
+
+	measure 'Defauts observes parmi predictions' = CALCULATE(DISTINCTCOUNT('bi fact_credit_prediction'[sk_id_curr]), 'bi fact_credit_prediction'[observed_default] = 1)
+		lineageTag: 11c6612699cc584a966edce79ffe920e
+
+	measure 'Taux defaut observe parmi predictions' = DIVIDE([Defauts observes parmi predictions], [Dossiers évalués])
+		lineageTag: a3c3edc1c4585a5089006c09f5492c70
+
+	measure 'Dossiers predits a risque' = CALCULATE(DISTINCTCOUNT('bi fact_credit_prediction'[sk_id_curr]), 'bi fact_credit_prediction'[predicted_class] = 1)
+		lineageTag: 3e10f11bd2fd5224b6151bd92edd6de2
+
+	measure 'Taux de defaut predit' = DIVIDE([Dossiers predits a risque], [Dossiers évalués])
+		lineageTag: 575b890fdc5351889f0bd13bd503a004
+
+	measure 'Probabilite moyenne de defaut' = AVERAGE('bi fact_credit_prediction'[probability_default])
+		lineageTag: 8ec8b20369335072b10c3f00fbf5fbd6
+
+	measure Remboursements = COUNTROWS('bi fact_repayment')
+		lineageTag: 382cd3fbc1b958f89627dbbfb260cbb4
+
+	measure 'Montant rembourse (MAD)' = SUM('bi fact_repayment'[amount_paid_mad])
+		lineageTag: 62c0f6091f55526584bd49f8bc3ec253
+
+	measure 'Paiements en retard' = CALCULATE(COUNTROWS('bi fact_repayment'), 'bi fact_repayment'[is_late_payment] = TRUE())
+		lineageTag: 7f1ff71d92745cb28a6b77422da0ea37
+
+	measure 'Taux de retard' = DIVIDE([Paiements en retard], [Remboursements])
+		lineageTag: f7f976f987d55fde90a2f009ada07cdd
+
+	measure 'Paiements partiels' = CALCULATE(COUNTROWS('bi fact_repayment'), 'bi fact_repayment'[is_partial_payment] = TRUE())
+		lineageTag: 30b01976bd055ef0b9d0972774fca8b3
+
+	measure 'Faux positifs' = CALCULATE(COUNTROWS('bi fact_credit_prediction'), 'bi fact_credit_prediction'[predicted_class] = 1, 'bi fact_credit_prediction'[observed_default] = 0)
+		lineageTag: da560a1ad3225da9aec71f11be356240
+
+	measure 'Faux negatifs' = CALCULATE(COUNTROWS('bi fact_credit_prediction'), 'bi fact_credit_prediction'[predicted_class] = 0, 'bi fact_credit_prediction'[observed_default] = 1)
+		lineageTag: f32b0f2aa0eb54b2b0f5fc5799689204
+
+	measure 'Vrais negatifs' = CALCULATE(COUNTROWS('bi fact_credit_prediction'), 'bi fact_credit_prediction'[predicted_class] = 0, 'bi fact_credit_prediction'[observed_default] = 0)
+		lineageTag: a9955625e67f509c974b700a1161d3b8
+
+	measure 'Vrais positifs' = CALCULATE(COUNTROWS('bi fact_credit_prediction'), 'bi fact_credit_prediction'[predicted_class] = 1, 'bi fact_credit_prediction'[observed_default] = 1)
+		lineageTag: 70d325c3b66a5216ab76290edbc5ee63
+
+	measure 'Taux de faux positifs' = DIVIDE([Faux positifs], [Faux positifs] + [Vrais negatifs])
+		lineageTag: a22196cf077c542191b306dcb925a146
+
+	measure 'Taux de faux negatifs' = DIVIDE([Faux negatifs], [Faux negatifs] + [Vrais positifs])
+		lineageTag: d88cbe153ec45605a469c62071979d1b
+
+	measure 'Accuracy enregistre' = AVERAGE('bi fact_model_metrics'[accuracy])
+		lineageTag: 857d68e58df35a70b8a9d4c462c9f8ab
+
+	measure 'Precision defaut enregistree' = AVERAGE('bi fact_model_metrics'[precision_default])
+		lineageTag: 72ad67c1a36c5d08a6178d212d4103a3
+
+	measure 'Recall defaut enregistre' = AVERAGE('bi fact_model_metrics'[recall_default])
+		lineageTag: e9518171ce1055e5bd52010487d776eb
+
+	measure 'F1 enregistre' = AVERAGE('bi fact_model_metrics'[f1_score])
+		lineageTag: 4262a12bd62b56e3aff8615310f9964c
+
+	measure 'F2 enregistre' = AVERAGE('bi fact_model_metrics'[f2_score])
+		lineageTag: fdc45d0a1a595fda9dc5d5bdd1dec6eb
+
+	measure 'ROC AUC enregistre' = AVERAGE('bi fact_model_metrics'[roc_auc])
+		lineageTag: d4635f45e4dd5f5cb7efa16e2f20659d
+
+	measure 'PR AUC enregistre' = AVERAGE('bi fact_model_metrics'[pr_auc])
+		lineageTag: 1f1c828fa71a595db4c90ae1c0c27819
+
+	measure 'Brier enregistre' = AVERAGE('bi fact_model_metrics'[brier_score])
+		lineageTag: edf173f577c959cb93ae6be08f4bdf73
+
+	measure 'Log Loss enregistre' = AVERAGE('bi fact_model_metrics'[log_loss])
+		lineageTag: 7730b3abfa975692903605c3323c6643
+
+	measure 'Seuil du modele' = SELECTEDVALUE('bi dim_model'[classification_threshold])
+		lineageTag: c85d2d02380759aa8b1c81612cb2ec88
+
+	measure 'Version du modele' = SELECTEDVALUE('bi dim_model'[model_version], "Plusieurs versions")
+		lineageTag: a14735932ad45b61b5f258446b905413
+
+	measure 'Taux de defaut observe portefeuille' = CALCULATE([Taux de défaut], REMOVEFILTERS('bi fact_credit_prediction'))
+		formatString: 0.00%
+		lineageTag: 1b58eb37e4145c19ae3ecb8f95ef0d13
+
+	measure 'Accuracy test finale' = CALCULATE(AVERAGE('bi fact_model_metrics'[accuracy]), 'bi fact_model_metrics'[partition_name] = "test")
+		formatString: 0.00%
+		lineageTag: c772b6841bd1501f8b09685dea7bb9a9
+
+	measure 'Precision test finale' = CALCULATE(AVERAGE('bi fact_model_metrics'[precision_default]), 'bi fact_model_metrics'[partition_name] = "test")
+		formatString: 0.00%
+		lineageTag: 2b75f00be83a560a8b8fceba0aa3f7f7
+
+	measure 'Recall test final' = CALCULATE(AVERAGE('bi fact_model_metrics'[recall_default]), 'bi fact_model_metrics'[partition_name] = "test")
+		formatString: 0.00%
+		lineageTag: 1f5cd1d523be5f25953e72e641bae3c8
+
+	measure 'F1 test final' = CALCULATE(AVERAGE('bi fact_model_metrics'[f1_score]), 'bi fact_model_metrics'[partition_name] = "test")
+		formatString: 0.00%
+		lineageTag: 7e2fedad7efd5ec9b5ce1030c7beb19d
+
+	measure 'F2 test final' = CALCULATE(AVERAGE('bi fact_model_metrics'[f2_score]), 'bi fact_model_metrics'[partition_name] = "test")
+		formatString: 0.00%
+		lineageTag: 700328b6ecb858b1a5ea2f67ae4608ac
+
+	measure 'ROC AUC test final' = CALCULATE(AVERAGE('bi fact_model_metrics'[roc_auc]), 'bi fact_model_metrics'[partition_name] = "test")
+		formatString: 0.0000
+		lineageTag: 9c432818cd2b554d946382b5bb44dbeb
+
+	measure 'PR AUC test final' = CALCULATE(AVERAGE('bi fact_model_metrics'[pr_auc]), 'bi fact_model_metrics'[partition_name] = "test")
+		formatString: 0.0000
+		lineageTag: 2a1b712cdfb55fe992d7021558ec617b
+
+	measure 'Brier test final' = CALCULATE(AVERAGE('bi fact_model_metrics'[brier_score]), 'bi fact_model_metrics'[partition_name] = "test")
+		formatString: 0.0000
+		lineageTag: 2c974a3fcf355ea795b4c7830c8f40b4
+
+	measure 'SHAP moyen absolu' = AVERAGEX('bi fact_prediction_explanation', ABS('bi fact_prediction_explanation'[shap_contribution]))
+		formatString: 0.0000
+		lineageTag: ea8a4662ffe35d74ac6bb5b90ad69f08
+
+	measure 'SHAP contribution positive' = CALCULATE(SUM('bi fact_prediction_explanation'[shap_contribution]), 'bi fact_prediction_explanation'[shap_contribution] > 0)
+		formatString: 0.0000
+		lineageTag: 976ee8e7e7ae5e92bd14e12f0f56661e
+
+	measure 'SHAP contribution negative' = CALCULATE(SUM('bi fact_prediction_explanation'[shap_contribution]), 'bi fact_prediction_explanation'[shap_contribution] < 0)
+		formatString: 0.0000
+		lineageTag: b130eccfe8b1576193408845638fa598
+
+	measure 'F2 comparaison selectionnee' = SELECTEDVALUE('S6 Model Comparison Validation'[f2_default])
+		formatString: 0.00%
+		lineageTag: 5370209632695545983b167168ef0212
+
+	measure 'Seuil comparaison selectionne' = SELECTEDVALUE('S6 Model Comparison Validation'[threshold])
+		formatString: 0.000
+		lineageTag: 100d58f09c5f5a40915dc44fd3c4fc15
+
+	measure 'Dette moyenne (MAD)' = AVERAGE('bi v_customer_financial_profile'[existing_debt_mad])
+		formatString: #,##0.00
+		lineageTag: 0fda6a9288a1514c8a2dbd7b9907f7e4
+
+	measure 'Épargne moyenne (MAD)' = AVERAGE('bi v_customer_financial_profile'[savings_mad])
+		formatString: #,##0.00
+		lineageTag: 6440b0d50b085dd8bf39aeb0d7d83425
+
+	column sk_id_curr
+		dataType: int64
+		formatString: 0
+		lineageTag: 64790824-002a-4adf-b410-19cf5fe0b948
+		summarizeBy: none
+		sourceColumn: sk_id_curr
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: d7ab41be-1e3f-48c2-afab-eda83720a2c4
+		summarizeBy: sum
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 7a044ff5-337d-4520-a2cb-ef8a6f9ee98a
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column marital_status
+		dataType: string
+		lineageTag: 3dde37b6-bd05-44fd-bf0f-f7d3f731ff07
+		summarizeBy: none
+		sourceColumn: marital_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column education_level
+		dataType: string
+		lineageTag: e8501f77-b5f3-4a35-b106-03f2948d4eef
+		summarizeBy: none
+		sourceColumn: education_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: c4ea0002-64fe-4eff-82f7-d1e5a9547845
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_status
+		dataType: string
+		lineageTag: bf04c485-f919-4093-baca-f0ca63586c8d
+		summarizeBy: none
+		sourceColumn: employment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_contract
+		dataType: string
+		lineageTag: 4643ad59-0c48-4799-badb-c0fcfc01ef87
+		summarizeBy: none
+		sourceColumn: employment_contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_years
+		dataType: double
+		lineageTag: 109ef9cf-b636-470e-9d9a-6471d49f6c48
+		summarizeBy: sum
+		sourceColumn: employment_years
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column housing_status
+		dataType: string
+		lineageTag: bb79c18e-1a1a-4e7c-a896-417d719cca91
+		summarizeBy: none
+		sourceColumn: housing_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column household_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ae06103-636a-4439-8441-2b461c7bf736
+		summarizeBy: sum
+		sourceColumn: household_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependents
+		dataType: int64
+		formatString: 0
+		lineageTag: 654c1565-953c-4486-a950-271650fdb74d
+		summarizeBy: sum
+		sourceColumn: dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_tenure_years
+		dataType: double
+		lineageTag: b2d99333-d7e3-465f-808d-7ffe0cd8c6e5
+		summarizeBy: sum
+		sourceColumn: bank_tenure_years
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column account_type
+		dataType: string
+		lineageTag: 8e50bee1-6ef5-4715-b646-a27266c128c7
+		summarizeBy: none
+		sourceColumn: account_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column number_of_children
+		dataType: int64
+		formatString: 0
+		lineageTag: 483b4341-63c5-4ad7-9899-6c859c485285
+		summarizeBy: sum
+		sourceColumn: number_of_children
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependent_children
+		dataType: int64
+		formatString: 0
+		lineageTag: 8725da4e-85a1-4e15-89a3-6068d0c24a11
+		summarizeBy: sum
+		sourceColumn: dependent_children
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_dependents
+		dataType: int64
+		formatString: 0
+		lineageTag: b0358b80-e400-482a-80c2-e28b90b78f48
+		summarizeBy: sum
+		sourceColumn: other_dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_financial_dependents
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d78c536-ad3e-48d2-86d7-02664c733357
+		summarizeBy: sum
+		sourceColumn: has_financial_dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column family_responsibility_level
+		dataType: string
+		lineageTag: 6fa4c495-7ba3-4840-9ec6-ac7a7734b677
+		summarizeBy: none
+		sourceColumn: family_responsibility_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band =
+			SWITCH (
+			    TRUE(),
+			    'bi dim_client'[age] <= 25, "<=25",
+			    'bi dim_client'[age] <= 35, "26-35",
+			    'bi dim_client'[age] <= 45, "36-45",
+			    'bi dim_client'[age] <= 55, "46-55",
+			    "56+"
+			)
+		dataType: string
+		lineageTag: 1252a82a2c5555afb4733c340d95e26c
+		summarizeBy: none
+
+	partition 'bi dim_client' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "smart_banking_db"),
+				    bi_dim_client = Source{[Schema="bi",Item="dim_client"]}[Data]
+				in
+				    bi_dim_client
+
+	annotation PBI_ResultType = Table
+

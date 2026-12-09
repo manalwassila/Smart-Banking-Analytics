@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "211e8de8ec515f9fa723",
+  "position": {
+    "x": 30,
+    "y": 132,
+    "z": 2000,
+    "height": 120,
+    "width": 1860,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Taux de defaut observe portefeuille"
+                }
+              },
+              "queryRef": "bi dim_client.Taux de defaut observe portefeuille",
+              "nativeQueryRef": "Taux de defaut observe portefeuille"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Taux de defaut predit"
+                }
+              },
+              "queryRef": "bi dim_client.Taux de defaut predit",
+              "nativeQueryRef": "Taux de defaut predit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Dossiers évalués"
+                }
+              },
+              "queryRef": "bi dim_client.Dossiers évalués",
+              "nativeQueryRef": "Dossiers évalués"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bi dim_client"
+                    }
+                  },
+                  "Property": "Couverture predictions"
+                }
+              },
+              "queryRef": "bi dim_client.Couverture predictions",
+              "nativeQueryRef": "Couverture predictions"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

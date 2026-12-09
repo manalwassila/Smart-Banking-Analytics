@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "7c94e8da7e9e4652c4a1",
+  "displayName": "01 - Vue globale bancaire",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "dd92de141875a4087c93",
+    "type": "Default",
+    "parameters": []
+  }
+}

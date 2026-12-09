@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "816d3e898ffc5b7f9319",
+  "displayName": "04 - Performance Machine Learning",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "dcd28d45f93d5dde9957",
+    "type": "Default",
+    "parameters": []
+  }
+}

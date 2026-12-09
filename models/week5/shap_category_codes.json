@@ -1,0 +1,19 @@
+{
+  "CREDIT_TYPE": {
+    "Automobile": 0,
+    "Immobilier": 1,
+    "Personnel": 2,
+    "Trésorerie": 3,
+    "Équipement": 4,
+    "__MISSING__": 5,
+    "__UNKNOWN__": 6
+  },
+  "INCOME_SOURCE": {
+    "Activité indépendante": 0,
+    "Aucun": 1,
+    "Pension": 2,
+    "Salaire": 3,
+    "__MISSING__": 4,
+    "__UNKNOWN__": 5
+  }
+}

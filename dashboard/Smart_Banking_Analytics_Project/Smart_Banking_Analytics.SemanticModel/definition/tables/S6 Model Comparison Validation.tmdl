@@ -1,0 +1,109 @@
+table 'S6 Model Comparison Validation'
+	lineageTag: 21888ac30027564fb159c93bf796fdb4
+
+	column model
+		isNameInferred
+		sourceColumn: [model]
+
+	column version
+		isNameInferred
+		sourceColumn: [version]
+
+	column threshold
+		isNameInferred
+		sourceColumn: [threshold]
+
+	column accuracy
+		isNameInferred
+		sourceColumn: [accuracy]
+
+	column precision_default
+		isNameInferred
+		sourceColumn: [precision_default]
+
+	column recall_default
+		isNameInferred
+		sourceColumn: [recall_default]
+
+	column f1_default
+		isNameInferred
+		sourceColumn: [f1_default]
+
+	column f2_default
+		isNameInferred
+		sourceColumn: [f2_default]
+
+	column false_positive_rate
+		isNameInferred
+		sourceColumn: [false_positive_rate]
+
+	column false_negative_rate
+		isNameInferred
+		sourceColumn: [false_negative_rate]
+
+	column roc_auc
+		isNameInferred
+		sourceColumn: [roc_auc]
+
+	column pr_auc
+		isNameInferred
+		sourceColumn: [pr_auc]
+
+	column brier_score
+		isNameInferred
+		sourceColumn: [brier_score]
+
+	column log_loss
+		isNameInferred
+		sourceColumn: [log_loss]
+
+	column tn
+		isNameInferred
+		sourceColumn: [tn]
+
+	column fp
+		isNameInferred
+		sourceColumn: [fp]
+
+	column fn
+		isNameInferred
+		sourceColumn: [fn]
+
+	column tp
+		isNameInferred
+		sourceColumn: [tp]
+
+	partition 'S6 Model Comparison Validation' = calculated
+		mode: import
+		source =
+				DATATABLE(
+				"model", STRING,
+				"version", STRING,
+				"threshold", DOUBLE,
+				"accuracy", DOUBLE,
+				"precision_default", DOUBLE,
+				"recall_default", DOUBLE,
+				"f1_default", DOUBLE,
+				"f2_default", DOUBLE,
+				"false_positive_rate", DOUBLE,
+				"false_negative_rate", DOUBLE,
+				"roc_auc", DOUBLE,
+				"pr_auc", DOUBLE,
+				"brier_score", DOUBLE,
+				"log_loss", DOUBLE,
+				"tn", INTEGER,
+				"fp", INTEGER,
+				"fn", INTEGER,
+				"tp", INTEGER,
+				{
+				{ "logistic_regression", "baseline_week4", 0.5, 0.723065666728, 0.349874371859, 0.537644787645, 0.423896499239, 0.485529986053, 0.233581584292, 0.462355212355, 0.693435334938, 0.377153195739, 0.214814937468, 0.624962854959, 3396, 1035, 479, 557 },
+				{ "logistic_regression", "optimized_week5", 0.225, 0.749588439729, 0.379609544469, 0.506756756757, 0.434063662671, 0.474941197756, 0.193635748138, 0.493243243243, 0.693439256066, 0.377136027954, 0.138818773639, 0.44351343975, 3573, 858, 511, 525 },
+				{ "random_forest", "baseline_week4", 0.5, 0.772635814889, 0.410544511668, 0.458494208494, 0.433196534428, 0.448028673835, 0.153915594674, 0.541505791506, 0.693600240147, 0.375100360219, 0.187484401892, 0.563288105839, 3749, 682, 561, 475 },
+				{ "random_forest", "optimized_week5", 0.195, 0.747027620267, 0.374909877433, 0.501930501931, 0.429219975237, 0.470077743627, 0.195666892349, 0.498069498069, 0.69592808303, 0.382795599184, 0.138215545214, 0.441464056883, 3564, 867, 516, 520 },
+				{ "xgboost", "baseline_week4", 0.5, 0.734955185659, 0.363696369637, 0.531853281853, 0.4319874559, 0.486835129882, 0.217558113293, 0.468146718147, 0.687701556862, 0.374972127442, 0.203514620279, 0.598315092822, 3467, 964, 485, 551 },
+				{ "xgboost", "optimized_week5", 0.205, 0.748308029998, 0.377697841727, 0.506756756757, 0.432811211871, 0.474340440911, 0.195215526969, 0.493243243243, 0.698821439681, 0.384160255066, 0.137903166608, 0.440647526861, 3566, 865, 511, 525 }
+				}
+				)
+
+	annotation PBI_ResultType = Table
+

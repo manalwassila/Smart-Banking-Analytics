@@ -1,0 +1,124 @@
+{
+  "explainer": "SHAP PermutationExplainer on original features",
+  "background_rows": 30,
+  "explained_rows": 160,
+  "source_partition": "later validation segment; background from training dates",
+  "categorical_codebook": {
+    "CREDIT_TYPE": {
+      "Automobile": 0,
+      "Immobilier": 1,
+      "Personnel": 2,
+      "Trésorerie": 3,
+      "Équipement": 4,
+      "__MISSING__": 5,
+      "__UNKNOWN__": 6
+    },
+    "INCOME_SOURCE": {
+      "Activité indépendante": 0,
+      "Aucun": 1,
+      "Pension": 2,
+      "Salaire": 3,
+      "__MISSING__": 4,
+      "__UNKNOWN__": 5
+    }
+  },
+  "model": "logistic_regression",
+  "calibration": "sigmoid",
+  "threshold": 0.225,
+  "risk_bands_experimental": [
+    0.1,
+    0.3
+  ],
+  "examples": {
+    "faible": {
+      "row_index_in_validation_prediction_file": 4494,
+      "probability_default": 0.07752274672373807,
+      "observed_default": 0,
+      "predicted_default": 0,
+      "risk_level": "faible"
+    },
+    "intermediaire": {
+      "row_index_in_validation_prediction_file": 1448,
+      "probability_default": 0.19690106019837086,
+      "observed_default": 0,
+      "predicted_default": 0,
+      "risk_level": "intermédiaire"
+    },
+    "eleve": {
+      "row_index_in_validation_prediction_file": 2543,
+      "probability_default": 0.5601174525820466,
+      "observed_default": 1,
+      "predicted_default": 1,
+      "risk_level": "élevé"
+    },
+    "faux_positif": {
+      "row_index_in_validation_prediction_file": 2004,
+      "probability_default": 0.7250115463683342,
+      "observed_default": 0,
+      "predicted_default": 1,
+      "risk_level": "élevé"
+    },
+    "faux_negatif": {
+      "row_index_in_validation_prediction_file": 1652,
+      "probability_default": 0.08491707249439887,
+      "observed_default": 1,
+      "predicted_default": 0,
+      "risk_level": "faible"
+    }
+  },
+  "global_top_features": [
+    {
+      "feature": "CREDIT_TYPE",
+      "mean_absolute_shap_probability": 0.07271438323382289
+    },
+    {
+      "feature": "MONTHLY_INCOME_MAD",
+      "mean_absolute_shap_probability": 0.030473282747496146
+    },
+    {
+      "feature": "EXISTING_DEBT_MAD",
+      "mean_absolute_shap_probability": 0.024954191057941433
+    },
+    {
+      "feature": "AMOUNT_REQUESTED_MAD",
+      "mean_absolute_shap_probability": 0.019746634357393395
+    },
+    {
+      "feature": "CREDIT_TERM_MONTHS",
+      "mean_absolute_shap_probability": 0.018645992950235647
+    },
+    {
+      "feature": "OTHER_MONTHLY_PAYMENTS_MAD",
+      "mean_absolute_shap_probability": 0.018591282562741753
+    },
+    {
+      "feature": "INCOME_SOURCE",
+      "mean_absolute_shap_probability": 0.018432726293009884
+    },
+    {
+      "feature": "MONTHLY_FAMILY_EXPENSES_MAD",
+      "mean_absolute_shap_probability": 0.008044097490765036
+    },
+    {
+      "feature": "SAVINGS_MAD",
+      "mean_absolute_shap_probability": 0.0070293787995893715
+    },
+    {
+      "feature": "MONTHLY_EXPENSES_MAD",
+      "mean_absolute_shap_probability": 0.004252235881519873
+    },
+    {
+      "feature": "ADDITIONAL_MONTHLY_INCOME_MAD",
+      "mean_absolute_shap_probability": 0.0006076375681007617
+    },
+    {
+      "feature": "AVG_ACCOUNT_BALANCE_MAD",
+      "mean_absolute_shap_probability": 0.0004729663960468337
+    }
+  ],
+  "limitations": [
+    "SHAP contributions describe this fitted model, not causal effects.",
+    "The source dataset is synthetic; these explanations do not establish real banking behavior.",
+    "Permutation explanations are approximate and depend on the sampled background."
+  ]
+}

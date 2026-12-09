@@ -1,0 +1,35 @@
+table 'S6 SHAP Global'
+	lineageTag: e2099eb179a750d383615bf0ea925156
+
+	column feature
+		isNameInferred
+		sourceColumn: [feature]
+
+	column mean_absolute_shap_probability
+		isNameInferred
+		sourceColumn: [mean_absolute_shap_probability]
+
+	partition 'S6 SHAP Global' = calculated
+		mode: import
+		source =
+				DATATABLE(
+				"feature", STRING,
+				"mean_absolute_shap_probability", DOUBLE,
+				{
+				{ "CREDIT_TYPE", 0.0727143832338 },
+				{ "MONTHLY_INCOME_MAD", 0.0304732827475 },
+				{ "EXISTING_DEBT_MAD", 0.0249541910579 },
+				{ "AMOUNT_REQUESTED_MAD", 0.0197466343574 },
+				{ "CREDIT_TERM_MONTHS", 0.0186459929502 },
+				{ "OTHER_MONTHLY_PAYMENTS_MAD", 0.0185912825627 },
+				{ "INCOME_SOURCE", 0.018432726293 },
+				{ "MONTHLY_FAMILY_EXPENSES_MAD", 0.00804409749077 },
+				{ "SAVINGS_MAD", 0.00702937879959 },
+				{ "MONTHLY_EXPENSES_MAD", 0.00425223588152 },
+				{ "ADDITIONAL_MONTHLY_INCOME_MAD", 0.000607637568101 },
+				{ "AVG_ACCOUNT_BALANCE_MAD", 0.000472966396047 }
+				}
+				)
+
+	annotation PBI_ResultType = Table
+
