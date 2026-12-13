@@ -107,7 +107,8 @@ def test_week5_sql_is_additive_and_defines_expected_tables():
 
 
 def test_service_reports_when_database_is_unconfigured(monkeypatch):
-    monkeypatch.delenv("DATABASE_URL", raising=False)
+    # Keep the test deterministic when a developer has a local .env file.
+    monkeypatch.setenv("DATABASE_URL", "")
     model = joblib.load(ROOT / "models/week5/final_model.joblib")
     row = pd.read_csv(ROOT / "reports/week5/validation_predictions.csv").loc[:0, model.features]
     response = CreditRiskService().predict(row.iloc[0].to_dict(), application_id=987654321)

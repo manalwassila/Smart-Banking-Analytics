@@ -20,9 +20,10 @@ BASELINE = {
 }
 DERIVED = {
     "HOUSEHOLD_MONTHLY_INCOME_MAD": "MONTHLY_INCOME_MAD + ADDITIONAL_MONTHLY_INCOME_MAD (observed identity in the current synthetic CSV; generation source absent)",
+    "TOTAL_MONTHLY_COMMITMENTS_MAD": "MONTHLY_EXPENSES_MAD + OTHER_MONTHLY_PAYMENTS_MAD (observed identity in the current synthetic CSV; generation source absent)",
     "DISPOSABLE_INCOME_MAD": "HOUSEHOLD_MONTHLY_INCOME_MAD - TOTAL_MONTHLY_COMMITMENTS_MAD (identity verified on the current CSV)",
     "SAVINGS_TO_MONTHLY_INCOME": "SAVINGS_MAD / HOUSEHOLD_MONTHLY_INCOME_MAD (matches current CSV within 0.00005; field name is ambiguous)",
-    "HOUSEHOLD_EXPENSE_RATIO": "Formula not established. It does not match MONTHLY_EXPENSES_MAD / HOUSEHOLD_MONTHLY_INCOME_MAD in the current CSV (mean absolute difference ≈ 0.138).",
+    "HOUSEHOLD_EXPENSE_RATIO": "Observed identity in current CSV: round(TOTAL_MONTHLY_COMMITMENTS_MAD / HOUSEHOLD_MONTHLY_INCOME_MAD, 4); commitment composition and generation provenance are documented only by the current source fields, not an external generator.",
     "CREDIT_TO_ANNUAL_INCOME": "Formula not documented; denominator/annualisation convention unknown.",
     "PAYMENT_TO_INCOME_RATIO": "Formula not documented; timing of the payment value is unknown.",
     "DEBT_TO_INCOME_RATIO": "Formula not documented; denominator and debt components are unknown.",
@@ -70,9 +71,9 @@ FIELD_DESCRIPTION = {
     "MONTHLY_FAMILY_EXPENSES_MAD": "Dépenses familiales mensuelles, en MAD.",
     "ADDITIONAL_MONTHLY_INCOME_MAD": "Revenu mensuel additionnel du foyer, en MAD.",
     "HOUSEHOLD_MONTHLY_INCOME_MAD": "Revenu mensuel total du foyer, en MAD.",
-    "TOTAL_MONTHLY_COMMITMENTS_MAD": "Engagements mensuels agrégés, en MAD ; composition détaillée non documentée.",
+    "TOTAL_MONTHLY_COMMITMENTS_MAD": "Engagements mensuels totaux en MAD ; égaux aux dépenses mensuelles + autres paiements mensuels dans le CSV courant.",
     "DISPOSABLE_INCOME_MAD": "Revenu disponible après engagements, en MAD.",
-    "HOUSEHOLD_EXPENSE_RATIO": "Ratio de dépenses du foyer ; formule non établie et incohérence mesurée, voir colonne Formule.",
+    "HOUSEHOLD_EXPENSE_RATIO": "Part des engagements mensuels totaux dans le revenu mensuel du foyer ; ratio observé et vérifié sur le CSV courant, sans date de validité source.",
     "SAVINGS_TO_MONTHLY_INCOME": "Ratio épargne/revenu ; formule observée, nom à clarifier.",
     "CREDIT_START_DATE": "Date de début du crédit ; à filtrer selon la date de la demande et les règles métier.",
     "DUE_DATE": "Date d'échéance d'un remboursement ; événement pouvant être postérieur à la demande.",
@@ -166,7 +167,12 @@ def _availability(name: str, table: str) -> tuple[str, str]:
             return "À l'intake selon la sémantique du champ", "Feature du baseline"
         return "Moment de calcul non établi (potentiellement après intake/décision)", "Exclu du baseline jusqu'à validation métier"
     if table == "financial_profiles":
-        return "Snapshot supposé fourni à l'intake ; aucune date as-of dans le CSV", "Feature du baseline sous cette hypothèse documentée"
+        usage = (
+            "Feature du baseline sous l'hypothèse de snapshot à l'intake"
+            if name in BASELINE
+            else "Exclu du baseline; disponibilité temporelle non démontrée"
+        )
+        return "Snapshot supposé fourni à l'intake ; aucune date as-of dans le CSV", usage
     if table == "decision_scenarios":
         return "Sortie de scénario après analyse", "Exclu des features"
     if table in {"repayments", "bureau_monthly", "credit_history"}:

@@ -30,7 +30,7 @@ La sortie est une proposition `FINANCEMENT_COMPLET_A_ETUDIER`, `FINANCEMENT_PART
 6. IA explicable : explication SHAP locale et importance globale issue du rapport réel.
 7. Calculs financiers : formules, valeurs et hypothèses.
 8. What-if : modifie des features et relance les trois modèles et SHAP.
-9. Rapports : fiches conservées uniquement en mémoire, impression navigateur vers PDF.
+9. Rapports : fiches conservées en mémoire et, si la connexion PostgreSQL et la migration additive sont disponibles, dans `public.web_analysis_history`; impression navigateur vers PDF.
 
 ## Démarrage sous Windows
 
@@ -52,9 +52,10 @@ Ouvrir `http://127.0.0.1:8000`. Pour fermer le serveur, `Ctrl+C`. Le port peut �
 - `GET /api/clients?q=...` (25 lignes maximum)
 - `GET /api/shap/global`
 - `GET /api/repayments`
+- `GET /api/history` (PostgreSQL si disponible, sinon rapports de la session courante)
 - `POST /api/analyze` et `POST /api/scenarios` avec `features`, `financial_context`, `client_id` optionnel, `explain`.
 
-Les analyses restent en mémoire tant que le processus existe. Aucune écriture PostgreSQL ou sur disque, aucune authentification, aucun chiffrement de transport ni protection multi-utilisateur : le service doit rester local et ne doit jamais être publié sur un réseau, utilisé avec de vraies données client ou considéré comme système de production. L'installation de FastAPI n'a pas été possible dans l'environnement de développement sans réseau; aucun nouveau paquet n'est nécessaire.
+Les analyses restent en mémoire tant que le processus existe. L'API peut également enregistrer le résumé du rapport et ses contributions SHAP dans `public.web_analysis_history` si `DATABASE_URL` et la migration `database/week7_web_history.sql` sont configurées. La réponse distingue `persisted`, `not_configured` et `unavailable`; l'échec d'écriture ne transforme pas une analyse en succès de persistance. Sans base disponible, l'interface signale le mode mémoire uniquement. Aucune authentification, chiffrement de transport ni protection multi-utilisateur : le service doit rester local et ne jamais être publié sur un réseau, utilisé avec de vraies données client ou considéré comme système de production. Aucun paquet supplémentaire n'est requis.
 
 ## Limites
 
@@ -63,8 +64,8 @@ Les analyses restent en mémoire tant que le processus existe. Aucune écriture 
 - SHAP est celui de l'implémentation existante (PermutationExplainer), approximatif et non causal.
 - Les niveaux risque et seuils financiers sont expérimentaux.
 - Les remboursements historiques sont descriptifs et sont postérieurs à l'octroi; ils ne sont pas envoyés au scoring.
-- La fiche PDF utilise la fonction d'impression du navigateur; aucun PDF signé ou archivage durable n'est produit.
-- L'API locale ne stocke pas l'historique dans PostgreSQL; seules les données d'analyse synthétique en mémoire de la session sont conservées.
+- La fiche PDF utilise la fonction d'impression du navigateur; aucun PDF signé n'est produit.
+- L’historique PostgreSQL a été testé sur PostgreSQL 18.4 : une analyse et un scénario du client synthétique 100001 ont été persistés et retrouvés après redémarrage le 12 décembre 2026.
 
 ## Tests
 

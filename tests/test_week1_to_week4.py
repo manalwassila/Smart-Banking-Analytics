@@ -56,6 +56,8 @@ def test_data_dictionary_covers_every_source_column() -> None:
     assert count == expected == len(rows)
     assert all(row["description"] and row["type_sql"] != "Type non trouvé dans le schéma de référence" for row in rows)
     assert all(row["usage_baseline"] for row in rows)
+    expense_ratio = next(row for row in rows if row["variable"] == "HOUSEHOLD_EXPENSE_RATIO")
+    assert expense_ratio["usage_baseline"].startswith("Exclu du baseline")
 
 
 def test_quality_audit_writes_reports_without_touching_source_data() -> None:
@@ -66,6 +68,26 @@ def test_quality_audit_writes_reports_without_touching_source_data() -> None:
         assert all(link["orphan_rows"] == 0 for link in report["relationships"])
         assert (Path(temp) / "data_audit.json").is_file()
         assert (Path(temp) / "target_distribution.png").is_file()
+
+
+def test_household_expense_ratio_matches_total_commitments_over_household_income() -> None:
+    profiles = pd.read_csv(RAW / "financial_profiles.csv")
+    expected = (profiles["TOTAL_MONTHLY_COMMITMENTS_MAD"] /
+                profiles["HOUSEHOLD_MONTHLY_INCOME_MAD"]).round(4)
+    assert expected.equals(profiles["HOUSEHOLD_EXPENSE_RATIO"])
+    assert np.array_equal(
+        profiles["TOTAL_MONTHLY_COMMITMENTS_MAD"],
+        profiles["MONTHLY_EXPENSES_MAD"] + profiles["OTHER_MONTHLY_PAYMENTS_MAD"],
+    )
+    assert "HOUSEHOLD_EXPENSE_RATIO" not in BASELINE_FEATURES
+
+    with tempfile.TemporaryDirectory() as temp:
+        report = audit(RAW, Path(temp))
+    check = report["formula_checks"][
+        "household_expense_ratio_vs_commitments_over_household_income"
+    ]
+    assert check["validated_as_formula"] is True
+    assert check["within_1e-4"] == 50_000
 
 
 def test_preparation_pipeline_runs_to_temporary_output() -> None:

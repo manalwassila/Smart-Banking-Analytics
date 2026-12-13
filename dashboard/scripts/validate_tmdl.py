@@ -59,8 +59,16 @@ try {
                 if ([string]::IsNullOrWhiteSpace([string]$column.SourceColumn)) {
                     $metadataFailures.Add("CalculatedTableColumn '$($table.Name)'.'$($column.Name)' is missing sourceColumn")
                 }
-                if ($table.Name -like 'S6 *' -and [string]$column.SourceColumn -cne [string]$column.Name) {
-                    $metadataFailures.Add("CalculatedTableColumn '$($table.Name)'.'$($column.Name)' maps to '$($column.SourceColumn)'")
+                if ($table.Name -like 'S6 *') {
+                    # TMDL uses bracketed sourceColumn identifiers (for example
+                    # [accuracy]); TOM exposes that serialized form unchanged.
+                    $sourceName = [string]$column.SourceColumn
+                    if ($sourceName.StartsWith('[') -and $sourceName.EndsWith(']')) {
+                        $sourceName = $sourceName.Substring(1, $sourceName.Length - 2)
+                    }
+                    if ($sourceName -cne [string]$column.Name) {
+                        $metadataFailures.Add("CalculatedTableColumn '$($table.Name)'.'$($column.Name)' maps to invalid sourceColumn '$([string]$column.SourceColumn)'")
+                    }
                 }
             }
             if ($kind -notin @('DataColumn', 'CalculatedColumn', 'CalculatedTableColumn')) {
@@ -80,7 +88,11 @@ try {
             throw "Table '$name' must have exactly one CalculatedPartitionSource partition"
         }
         foreach ($column in $table.Columns) {
-            if ([string]$column.SourceColumn -cne [string]$column.Name) {
+            $sourceName = [string]$column.SourceColumn
+            if ($sourceName.StartsWith('[') -and $sourceName.EndsWith(']')) {
+                $sourceName = $sourceName.Substring(1, $sourceName.Length - 2)
+            }
+            if ($sourceName -cne [string]$column.Name) {
                 throw "Calculated table column '$name'.'$($column.Name)' has mismatched sourceColumn '$($column.SourceColumn)'"
             }
         }

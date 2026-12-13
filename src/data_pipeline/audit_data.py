@@ -124,12 +124,25 @@ def audit(raw_dir: Path = RAW, reports_dir: Path = REPORTS) -> dict[str, Any]:
     formulas = {
         "household_income_identity": (profiles["HOUSEHOLD_MONTHLY_INCOME_MAD"],
                                       profiles["MONTHLY_INCOME_MAD"] + profiles["ADDITIONAL_MONTHLY_INCOME_MAD"]),
+        "total_monthly_commitments_identity": (
+            profiles["TOTAL_MONTHLY_COMMITMENTS_MAD"],
+            profiles["MONTHLY_EXPENSES_MAD"] + profiles["OTHER_MONTHLY_PAYMENTS_MAD"],
+        ),
         "disposable_income_identity": (profiles["DISPOSABLE_INCOME_MAD"],
                                        profiles["HOUSEHOLD_MONTHLY_INCOME_MAD"] - profiles["TOTAL_MONTHLY_COMMITMENTS_MAD"]),
         "savings_ratio_vs_household_income": (profiles["SAVINGS_TO_MONTHLY_INCOME"],
                                               profiles["SAVINGS_MAD"] / profiles["HOUSEHOLD_MONTHLY_INCOME_MAD"].replace(0, np.nan)),
-        "expense_ratio_vs_monthly_expenses_over_household_income": (profiles["HOUSEHOLD_EXPENSE_RATIO"],
-                                                                    profiles["MONTHLY_EXPENSES_MAD"] / profiles["HOUSEHOLD_MONTHLY_INCOME_MAD"].replace(0, np.nan)),
+        # The stored field is the share of household income consumed by total
+        # monthly commitments, not by MONTHLY_EXPENSES_MAD alone. The source
+        # values have NUMERIC(12,4) precision, so compare to that rounding.
+        "household_expense_ratio_vs_commitments_over_household_income": (
+            profiles["HOUSEHOLD_EXPENSE_RATIO"],
+            np.round(
+                profiles["TOTAL_MONTHLY_COMMITMENTS_MAD"]
+                / profiles["HOUSEHOLD_MONTHLY_INCOME_MAD"].replace(0, np.nan),
+                4,
+            ),
+        ),
     }
     for name, (actual, candidate) in formulas.items():
         difference = (actual - candidate).abs().replace([np.inf, -np.inf], np.nan).dropna()
@@ -158,7 +171,7 @@ def audit(raw_dir: Path = RAW, reports_dir: Path = REPORTS) -> dict[str, Any]:
         "availability_assumptions": [
             "Le profil financier est supposé fourni pour la demande; les CSV ne contiennent pas de date as-of.",
             "Seuls les champs listés dans src/ml/train_model.py sont admis dans le baseline.",
-            "Taux, mensualité estimée, ratios non documentés, TARGET_LABEL, scénarios, remboursements, bureau et historique sont exclus.",
+            "Taux, mensualité estimée et ratios absents de l'allowlist du modèle, TARGET_LABEL, scénarios, remboursements, bureau et historique sont exclus.",
         ],
         "outlier_policy": "Détection et rapport uniquement; pas de suppression automatique.",
     }

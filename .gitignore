@@ -25,3 +25,6 @@ dashboard/backups/
 
 # Power BI Desktop cache and machine-local settings
 **/.pbi/
+
+# Local audit snapshots; never publish these working backups
+reports/audit_backups/

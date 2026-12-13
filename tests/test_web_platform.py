@@ -2,7 +2,11 @@
 from __future__ import annotations
 
 import json
+from http.server import ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
 import pandas as pd
 import pytest
@@ -87,4 +91,74 @@ def test_synthetic_client_response_does_not_expose_target():
     assert "TARGET_LABEL" not in result["features"]
     assert "TARGET" not in result["profile"]
     assert len(result["features"]) == 12
+
+
+def test_history_storage_is_explicitly_session_only_without_database(monkeypatch):
+    from src.web.storage import load_history, persist_analysis
+
+    # An empty override prevents loading a developer's local .env during tests.
+    monkeypatch.setenv("DATABASE_URL", "")
+    result = {"analysis_id": "00000000-0000-0000-0000-000000000001", "client_id": None}
+    assert persist_analysis(result, "analysis") == {
+        "stored": False, "status": "not_configured", "reason": "DATABASE_URL absent"
+    }
+    assert load_history()["status"] == "not_configured"
+
+
+def test_malformed_database_url_degrades_without_exposing_configuration(monkeypatch):
+    from src.web.storage import load_history, persist_analysis
+
+    monkeypatch.setenv("DATABASE_URL", "not-a-valid-database-url")
+    result = {"analysis_id": "00000000-0000-0000-0000-000000000002", "client_id": None}
+    persisted = persist_analysis(result, "analysis")
+    history = load_history()
+    assert persisted["status"] == "unavailable"
+    assert "not-a-valid-database-url" not in str(persisted)
+    assert history["status"] == "unavailable"
+    assert "not-a-valid-database-url" not in str(history)
+
+
+def test_local_http_flow_searches_scores_and_lists_session_history(monkeypatch):
+    from src.web.app import Handler, _reports
+
+    monkeypatch.setenv("DATABASE_URL", "")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        with urlopen(base + "/api/health", timeout=20) as response:
+            health = json.load(response)
+        assert health["status"] == "ok"
+        assert set(health["loaded_models"]) == {"logistic_regression", "random_forest", "xgboost"}
+        assert health["postgresql_storage"] == "not_configured"
+
+        with urlopen(base + "/api/clients?q=100001", timeout=20) as response:
+            clients = json.load(response)["clients"]
+        client = next(item for item in clients if item["client_id"] == 100001)
+        assert "TARGET" not in client["features"]
+
+        payload = {"client_id": client["client_id"], "features": sample_features(),
+                   "financial_context": {"annual_rate_pct": 0}, "explain": False}
+        request = Request(base + "/api/analyze", data=json.dumps(payload).encode(),
+                          headers={"Content-Type": "application/json"}, method="POST")
+        with urlopen(request, timeout=120) as response:
+            analysis = json.load(response)
+        assert {item["model"] for item in analysis["models"]} == {
+            "logistic_regression", "random_forest", "xgboost"
+        }
+        assert analysis["persistence"]["status"] == "not_configured"
+
+        with urlopen(base + "/api/reports/" + analysis["analysis_id"], timeout=20) as response:
+            report = json.load(response)
+        assert report["analysis_id"] == analysis["analysis_id"]
+        with urlopen(base + "/api/history", timeout=20) as response:
+            history = json.load(response)
+        assert history["session_only"] is True
+        assert analysis["analysis_id"] in {item["analysis_id"] for item in history["reports"]}
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+        _reports.clear()
 

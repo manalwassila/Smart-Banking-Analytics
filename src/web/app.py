@@ -21,6 +21,7 @@ import pandas as pd
 
 from src.ml.prediction_service import CreditRiskService
 from src.web.finance import DemoPolicy, calculate_finances
+from src.web.storage import load_history, load_report, persist_analysis
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB_DIR = ROOT / "web"
@@ -213,7 +214,8 @@ class Handler(BaseHTTPRequestHandler):
             if path.path == "/styles.css": return self._send(200, (WEB_DIR / "styles.css").read_bytes(), "text/css; charset=utf-8")
             if path.path == "/api/health":
                 bundle = model_bundle()
-                return self._send(200, {"status":"ok", "postgresql": "non utilisé par cette application",
+                history_status = load_history(limit=1)
+                return self._send(200, {"status":"ok", "postgresql_storage": history_status["status"],
                     "loaded_models": sorted(bundle["optimized"].keys()),
                     "final_model": bundle["final"].model.model_name,
                     "shap_background_exists": bundle["final"].background_path.is_file()})
@@ -226,6 +228,16 @@ class Handler(BaseHTTPRequestHandler):
                     "income_sources": sorted(profiles["INCOME_SOURCE"].dropna().astype(str).unique().tolist())})
             if path.path == "/api/shap/global": return self._send(200, shap_global())
             if path.path == "/api/repayments": return self._send(200, repayments_summary())
+            if path.path == "/api/history":
+                history = load_history()
+                if history["persistent"]:
+                    reports_by_id = {item["analysis_id"]: item for item in history["reports"]}
+                    reports_by_id.update(_reports)
+                    history["reports"] = sorted(reports_by_id.values(), key=lambda item: item["created_at"], reverse=True)[:100]
+                else:
+                    history["reports"] = sorted(_reports.values(), key=lambda item: item["created_at"], reverse=True)
+                    history["session_only"] = True
+                return self._send(200, history)
             if path.path == "/api/clients":
                 params = parse_qs(path.query); query = (params.get("q") or [""])[0].strip().lower()
                 data = client_frame()
@@ -239,7 +251,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, {"clients": values, "total_returned": len(values), "limit":25, "target_excluded":True})
             if path.path.startswith("/api/reports/"):
                 key = path.path.rsplit("/",1)[-1]
-                return self._send(200, _reports[key]) if key in _reports else self._send(404,{"error":"Rapport absent de la session."})
+                report = _reports.get(key) or load_report(key)
+                return self._send(200, report) if report else self._send(404,{"error":"Rapport absent de l'historique."})
             return self._send(404, {"error":"Route inconnue."})
         except Exception as exc:
             return self._send(500, {"error": "Échec de lecture", "type": type(exc).__name__})
@@ -250,6 +263,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             payload = self._body()
             result = run_analysis(payload)
+            analysis_type = "scenario" if urlparse(self.path).path == "/api/scenarios" else "analysis"
+            result["persistence"] = persist_analysis(result, analysis_type)
             with _lock: _reports[result["analysis_id"]] = result
             return self._send(200, result)
         except (ValueError, KeyError, TypeError) as exc:

@@ -24,9 +24,9 @@ Les résultats d'entraînement réellement obtenus sont résumés dans [l'évalu
 - `src/ml/train_model.py` : Logistic Regression, Random Forest et XGBoost dans des pipelines scikit-learn.
 - `models/` : pipelines sérialisés par joblib.
 - `reports/` : contrôles, métriques, configuration et graphiques générés.
-- `tests/` : tests unitaires et d'intégration locale des semaines 1 à 4.
+- `tests/` : tests unitaires, intégration web, contrats PBIP et validations semaines 1 à 5.
 
-Les feature sets excluent la cible, ses libellés, les identifiants, le taux et la mensualité estimée de disponibilité incertaine, les ratios dont la formule n'est pas établie, les scénarios de décision et les événements d'historique non agrégés as-of. Les champs bruts du profil financier sont inclus sous l'hypothèse déclarée ci-dessus. Les transformations sont ajustées dans chaque pipeline à partir du train uniquement.
+Les feature sets excluent la cible, ses libellés, les identifiants, le taux et la mensualité estimée de disponibilité incertaine, les ratios dont la disponibilité/formule n'est pas justifiée, les scénarios de décision et les événements d'historique non agrégés as-of. `HOUSEHOLD_EXPENSE_RATIO` est documenté comme engagements mensuels totaux / revenu du foyer, arrondi à quatre décimales; il est exclu des features des modèles semaine 5. Les champs bruts du profil financier sont inclus sous l'hypothèse déclarée ci-dessus. Les transformations sont ajustées dans chaque pipeline à partir du train uniquement.
 
 Les sorties pré-enregistrées dans les notebooks sont historiques ; les contrôles/reports courants sont générés par `audit_data.py` et `train_model.py`.
 
@@ -111,9 +111,9 @@ Voir [les limites, la définition temporelle et les critères](docs/project_char
 
 ## Semaine 6 — Business Intelligence et Power BI
 
-La couche analytique additive PostgreSQL et son modèle sémantique sont décrits dans [`dashboard/`](dashboard/README.md). Les vues `bi` séparent le fait demande, les prédictions par partition, les métriques, remboursements, historiques et contributions SHAP afin de préserver leur granularité. Les mesures DAX, requêtes Power Query, thème, spécification des six pages et procédure de création Desktop y sont documentés. Les prédictions stockées couvrent 15 492 dossiers parmi 50 000; la base ne contient pour l'instant les métriques ML que pour le modèle final, tandis que les comparaisons des trois modèles sont conservées dans `reports/week5/`.
+La couche analytique PostgreSQL expose 14 vues `bi`; son modèle sémantique PBIP contient six pages et 53 visualisations. Les prédictions stockées couvrent 15 492 dossiers parmi 50 000; les métriques comparatives des modèles sont aussi documentées dans `reports/week5/`. L’utilisateur a actualisé manuellement le PBIP dans Power BI Desktop. L’assistant n’a pas inspecté visuellement les pages après cette actualisation.
 
-Power BI Desktop doit être installé localement pour créer le PBIX/PBIP, établir les relations, appliquer le thème et valider les interactions. PostgreSQL doit être joignable sur l'hôte/port configuré. Voir [`dashboard/guide/pages_power_bi.md`](dashboard/guide/pages_power_bi.md).
+Le PBIP existant se trouve dans `dashboard/Smart_Banking_Analytics_Project/Smart_Banking_Analytics.pbip`; le PBIX original reste préservé. PostgreSQL doit être joignable sur l’hôte/port configuré. Voir [`dashboard/guide/pages_power_bi.md`](dashboard/guide/pages_power_bi.md) et le rapport final pour les réserves sur la validation visuelle.
 # Application locale de démonstration
 
 Une interface web locale est disponible pour explorer les profils synthétiques, lancer les trois modèles semaine 5 existants, consulter l'explication SHAP du modèle final et simuler des calculs financiers transparents. Elle utilise le serveur HTTP standard Python et n'ajoute aucune dépendance.
@@ -123,4 +123,37 @@ Une interface web locale est disponible pour explorer les profils synthétiques,
 python -m src.web.app
 ```
 
-Puis ouvrir <http://127.0.0.1:8000>. L'architecture, le contrat des variables, les formules financières, les limites, les routes API et les tests sont détaillés dans [docs/web_platform.md](docs/web_platform.md). Cette application est une démonstration académique locale sur des données synthétiques : elle ne prend aucune décision bancaire, n'écrit pas dans PostgreSQL et ne doit pas recevoir de données réelles.
+Puis ouvrir <http://127.0.0.1:8000>. L'architecture, le contrat des variables, les formules financières, les limites, les routes API et les tests sont détaillés dans [docs/web_platform.md](docs/web_platform.md). Cette application est une démonstration académique locale sur des données synthétiques : elle ne prend aucune décision bancaire. La persistance des résumés PostgreSQL est facultative; la configuration est décrite ci-dessous. N'envoyez jamais de données réelles à cette application.
+
+## Historique web facultatif dans PostgreSQL
+
+Par défaut, sans `DATABASE_URL`, les rapports restent en mémoire pendant la session. Pour activer leur historique après vérification de la base, copiez `.env.example` vers `.env`, configurez l'URL locale sans la publier, puis appliquez la migration additive :
+
+```powershell
+$env:PGHOST = '127.0.0.1'
+$env:PGPORT = '5433'
+$env:PGDATABASE = 'smart_banking_db'
+$env:PGUSER = 'postgres'
+psql -W --set ON_ERROR_STOP=on --file database/week7_web_history.sql
+```
+
+`psql -W` demande le mot de passe sans l'écrire dans la commande. Dans la base locale vérifiée pour ce projet, la migration a déjà été appliquée : ne pas la réexécuter. Sur une nouvelle base seulement, elle crée uniquement `public.web_analysis_history` et ses index avec `CREATE ... IF NOT EXISTS`; elle ne supprime ni ne remplace de table existante. L'API indique l'état dans `GET /api/health`. Une erreur SQL n'est jamais présentée comme une persistance réussie.
+
+Les captures authentiques de l'application sont dans `docs/screenshots/`. Voir [FINAL_PROJECT_AUDIT.md](FINAL_PROJECT_AUDIT.md), [PROJECT_STATUS.md](PROJECT_STATUS.md), [TEST_REPORT.md](TEST_REPORT.md) et [ARCHITECTURE.md](ARCHITECTURE.md) pour les résultats et limites de cet audit.
+
+
+## Clôture technique et démonstration de soutenance
+
+La clôture technique est fondée sur les vérifications consignées dans [le rapport final](FINAL_PROJECT_REPORT.md). PostgreSQL 18.4 fonctionne sur `127.0.0.1:5433`; 50 000 clients/demandes, 15 492 prédictions et 14 vues `bi` sont présents. La persistance de l’analyse et de la simulation après redémarrage a été vérifiée. L’utilisateur a actualisé le PBIP manuellement; l’assistant n’a pas inspecté visuellement chaque page après cette actualisation.
+
+Pour la démonstration locale, depuis PowerShell à la racine :
+
+```powershell
+.\.venv\Scripts\python.exe -m src.web.app
+```
+
+Ouvrir `http://127.0.0.1:8000`, choisir **Clients**, rechercher `100001`, puis sélectionner **Demande de crédit** et **Charger** le dossier. Cliquer **Analyser avec les modèles réels**; présenter les trois scores dans **Prédictions ML**, les calculs dans **Calculs financiers**, puis les contributions individuelles et globales dans **IA explicable**.
+
+Pour le scénario reproductible documenté, ouvrir **Simulation what-if** et saisir un financement de 3 501 MAD sur 84 mois; utiliser 8 % annuel, 600 MAD de revenu mensuel, 500 MAD de dépenses et 200 MAD de paiements mensuels existants, avec le revenu additionnel source conservé. Cliquer **Recalculer scénario**. Enfin ouvrir **Rapports**, sélectionner la fiche du scénario et cliquer **Imprimer / PDF**. Les propositions sont expérimentales et requièrent une validation humaine.
+
+Captures PNG disponibles, 1536 × 816 : scoring, SHAP, indicateurs financiers, simulation et fiche imprimable sous `reports/week7/screenshots/` et `docs/screenshots/`. La suite finale a été confirmée par l’utilisateur : 43 tests réussis, 3 warnings, 20,15 s. Aucun commit/push n’a été réalisé.

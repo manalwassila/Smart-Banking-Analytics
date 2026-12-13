@@ -27,6 +27,8 @@ Dataset **entièrement synthétique** destiné au PFA Smart Banking Analytics. I
 
 Toutes les tables sont reliées par `SK_ID_CURR`.
 
+Dans le CSV courant, `HOUSEHOLD_EXPENSE_RATIO` vérifie l'identité `round(TOTAL_MONTHLY_COMMITMENTS_MAD / HOUSEHOLD_MONTHLY_INCOME_MAD, 4)`. Les engagements mensuels totaux sont égaux à `MONTHLY_EXPENSES_MAD + OTHER_MONTHLY_PAYMENTS_MAD`. Le champ représente donc la part des engagements mensuels dans le revenu du foyer, et non les seules dépenses mensuelles. Cette vérification décrit les fichiers présents; aucun générateur externe ni provenance supplémentaire n'est documenté.
+
 ## Enrichissements ajoutés
 ### Famille
 `NUMBER_OF_CHILDREN`, `DEPENDENT_CHILDREN`, `OTHER_DEPENDENTS`, `HAS_FINANCIAL_DEPENDENTS`, `FAMILY_RESPONSIBILITY_LEVEL`.

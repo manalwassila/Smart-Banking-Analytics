@@ -116,6 +116,15 @@ def test_chart_value_fields_are_measures_or_explicit_aggregations():
         generator.chart_value_projection("bi fact_repayment", "is_late_payment")
 
 
+def test_calculated_table_numeric_column_type_comes_from_datatable_schema():
+    from dashboard.scripts import build_pbip_dashboards as generator
+
+    projection = generator.chart_value_projection("S6 Model Comparison Validation", "f2_default")
+    assert projection["field"]["Aggregation"]["Function"] == 1
+    with pytest.raises(ValueError, match="Champ Y non agrégable ou absent"):
+        generator.chart_value_projection("S6 Model Comparison Validation", "model")
+
+
 def test_visual_container_objects_are_nested_and_generator_preserves_settings():
     from dashboard.scripts import build_pbip_dashboards as generator
 

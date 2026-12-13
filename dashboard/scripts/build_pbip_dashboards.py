@@ -456,12 +456,25 @@ def chart_value_projection(entity: str, prop: str) -> dict:
     if ("measure", prop) in declarations:
         return projection(entity, prop, "Measure")
     if ("column", prop) in declarations:
+        # TMDL columns in calculated DATATABLEs may inherit their types from
+        # the partition expression instead of declaring dataType on the column.
+        # Keep indentation matching line based: `\s` also consumes newlines.
         column = re.search(
-            rf"(?ms)^\s+column\s+(?:'{re.escape(prop)}'|{re.escape(prop)})\s*\n(?P<body>.*?)(?=^\s+(?:column|measure|partition)\s|\Z)",
+            rf"(?ms)^[ \t]+column[ \t]+(?:'{re.escape(prop)}'|{re.escape(prop)})[ \t]*\n(?P<body>.*?)(?=^[ \t]+(?:column|measure|partition)[ \t]|\Z)",
             text,
         )
-        data_type = re.search(r"(?m)^\s+dataType:\s*(\w+)", column.group("body")) if column else None
-        if data_type and data_type.group(1).lower() in {"double", "int64", "decimal"}:
+        data_type = re.search(r"(?m)^[ \t]+dataType:[ \t]*(\w+)", column.group("body")) if column else None
+        type_name = data_type.group(1).lower() if data_type else None
+        if type_name is None:
+            # Read the declared DATATABLE schema, never infer numeric semantics
+            # from a sample value. This remains valid when columns are inferred
+            # as CalculatedTableColumn objects by Analysis Services.
+            declared_type = re.search(
+                rf'(?i)"{re.escape(prop)}"[ \t]*,[ \t]*(boolean|currency|datetime|double|integer|string)',
+                text,
+            )
+            type_name = declared_type.group(1).lower() if declared_type else None
+        if type_name in {"double", "int64", "integer", "decimal", "currency"}:
             return aggregation(entity, prop, function=1)
     raise ValueError(f"Champ Y non agrégable ou absent du modèle: {entity}.{prop}")
 

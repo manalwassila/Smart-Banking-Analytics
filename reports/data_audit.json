@@ -311,12 +311,19 @@
       "max_absolute_difference": 5.0000000000105516e-05,
       "validated_as_formula": true
     },
-    "expense_ratio_vs_monthly_expenses_over_household_income": {
+    "household_expense_ratio_vs_commitments_over_household_income": {
       "rows_compared": 50000,
-      "within_1e-4": 20,
-      "mean_absolute_difference": 0.13791165759261148,
-      "max_absolute_difference": 0.7899338677354708,
-      "validated_as_formula": false
+      "within_1e-4": 50000,
+      "mean_absolute_difference": 0.0,
+      "max_absolute_difference": 0.0,
+      "validated_as_formula": true
+    },
+    "total_monthly_commitments_identity": {
+      "rows_compared": 50000,
+      "within_1e-4": 50000,
+      "mean_absolute_difference": 0.0,
+      "max_absolute_difference": 0.0,
+      "validated_as_formula": true
     }
   },
   "outliers": [
@@ -941,7 +948,7 @@
   "availability_assumptions": [
     "Le profil financier est supposé fourni pour la demande; les CSV ne contiennent pas de date as-of.",
     "Seuls les champs listés dans src/ml/train_model.py sont admis dans le baseline.",
-    "Taux, mensualité estimée, ratios non documentés, TARGET_LABEL, scénarios, remboursements, bureau et historique sont exclus."
+    "Taux, mensualité estimée et ratios absents de l'allowlist du modèle, TARGET_LABEL, scénarios, remboursements, bureau et historique sont exclus."
   ],
   "outlier_policy": "Détection et rapport uniquement; pas de suppression automatique."
 }
