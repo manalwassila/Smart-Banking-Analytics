@@ -1,0 +1,17 @@
+{
+  "candidate": "A_logistic_plain",
+  "feature_set": "A",
+  "model": "logistic",
+  "class_weight": false,
+  "params": {
+    "model__C": 10.0
+  },
+  "threshold": 0.21999999999999992,
+  "calibration": "sigmoid",
+  "cv_pr_auc": 0.3642407492687854,
+  "trials_per_candidate": 3,
+  "random_state": 42,
+  "selection_population": "later 55% of historical validation",
+  "fpr_cap": 0.2,
+  "validated_improvement": false
+}

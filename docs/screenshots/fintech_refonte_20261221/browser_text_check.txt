@@ -1,0 +1,145 @@
+Smart Banking
+ANALYTICS
+AR
+Analyste risque
+Espace de travail · Démo
+⌄
+Accueil
+Portefeuille
+Clients
+Évaluer un client
+Facteurs SHAP
+Historique des évaluations
+Reporting
+Performances du modèle
+Aide et informations
+ Environnement de démonstration
+Jeu UCI · Taiwan
+☰
+Tableau de bord
+ Espace de démonstration
+AR
+
+SMART BANKING ANALYTICS
+
+Tableau de bord
+
+Une lecture synthétique du portefeuille de cartes de crédit.
+
+Vue du portefeuille
+
+Situation observée dans le jeu de données UCI.
+
+↻ Actualiser
+Clients du portefeuille
+30 000
+Profils UCI
+Défauts observés
+6 636
+Cible du mois suivant
+Taux de défaut observé
+22,12 %
+Dans le jeu de référence
+Sans défaut observé
+23 364
+Cible du mois suivant
+Limite moyenne
+167 484 TWD
+Par client
+Défaut observé le mois suivant
+
+Répartition des clients · effectif et part
+
+01
+30 000
+clients
+Défaut le mois suivant
+6 636 · 22,12 %
+Sans défaut le mois suivant
+23 364 · 77,88 %
+Factures et remboursements moyens
+
+Six périodes documentées · montants en TWD
+
+02
+51k
+26k
+0k
+2005-04
+2005-05
+2005-06
+2005-07
+2005-08
+2005-09
+Montant moyen facturé
+Montant moyen remboursé
+Comportements de paiement
+
+Statut moyen déclaré par période
+
+03
+2005-04
+-0,29
+2005-05
+-0,27
+2005-06
+-0,22
+2005-07
+-0,17
+2005-08
+-0,13
+2005-09
+-0,02
+Accès rapides
+
+Actions courantes de l’analyste
+
+♙
+Consulter un client
+Rechercher dans le portefeuille
+→
+⌁
+Évaluer un risque
+Ouvrir un dossier d’analyse
+→
+▤
+Voir les indicateurs
+Accéder au reporting métier
+→
+↺
+Historique récent
+Consulter les évaluations enregistrées
+→
+Défaut observé par tranche d’âge
+
+Taux descriptif et effectif du segment · aucune causalité inférée
+
+Explorer →
+18–28 ans
+23,51 % · 8 013 clients
+29–38 ans
+20,10 % · 11 889 clients
+39–48 ans
+22,47 % · 6 966 clients
+49–59 ans
+25,10 % · 2 793 clients
+60–69 ans
+28,34 % · 314 clients
+70–79 ans
+28,00 % · 25 clients
+Répartition des limites de crédit
+
+Effectifs par intervalle · montants en TWD
+
+≤ 50 000 TWD
+7 676
+50 001–100 000 TWD
+4 822
+100 001–200 000 TWD
+7 880
+200 001–500 000 TWD
+9 416
+> 500 000 TWD
+206
+SMART BANKING ANALYTICS
+Source : UCI Default of Credit Card Clients · Taiwan

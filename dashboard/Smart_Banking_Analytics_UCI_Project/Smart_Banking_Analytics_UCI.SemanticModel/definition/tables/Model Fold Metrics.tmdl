@@ -1,0 +1,219 @@
+table 'Model Fold Metrics'
+	lineageTag: 71e0d20e-c2f0-4cfd-bb27-1a969cb86966
+
+	column Accuracy
+		dataType: double
+		lineageTag: c0db7eec-4bf2-4f1c-8cb2-43e8ecdb391c
+		summarizeBy: sum
+		sourceColumn: accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Recall
+		dataType: double
+		lineageTag: 890ba79d-48a4-4c02-8102-3d03add358da
+		summarizeBy: sum
+		sourceColumn: recall
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Brier
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 22bbdef8-4791-4788-ba18-6f03ee86278d
+		summarizeBy: sum
+		sourceColumn: brier
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_inner_threshold
+		dataType: double
+		lineageTag: 5b324ce2-68fc-417d-b9c9-b19b5de33f27
+		summarizeBy: sum
+		sourceColumn: median_inner_threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tn_at_05
+		dataType: int64
+		lineageTag: 81267a9d-c622-47ea-b78f-9587afba8361
+		summarizeBy: sum
+		sourceColumn: tn_at_05
+
+	column fp_at_05
+		dataType: int64
+		lineageTag: d487d53d-1d2f-45f6-9545-dcd34ab5d4fb
+		summarizeBy: sum
+		sourceColumn: fp_at_05
+
+	column fn_at_05
+		dataType: int64
+		lineageTag: b60609d2-a87f-4ea7-bfe9-3db18fa35a77
+		summarizeBy: sum
+		sourceColumn: fn_at_05
+
+	column tp_at_05
+		dataType: int64
+		lineageTag: fe38ceb7-e951-4f37-bebb-3ee29f75db24
+		summarizeBy: sum
+		sourceColumn: tp_at_05
+
+	column 'Identifiant modèle'
+		dataType: string
+		lineageTag: ab547065-e5fc-4422-b5bd-15bfa1f3b41d
+		summarizeBy: none
+		sourceColumn: model_key
+
+	column 'Code de calibration'
+		dataType: string
+		lineageTag: 00bfdb48-c487-406a-9cb1-ee07de5b46c8
+		summarizeBy: none
+		sourceColumn: method
+
+	column 'Partition d’évaluation'
+		dataType: string
+		lineageTag: d4339c3a-bf6e-4f64-b3f7-99817174f9e2
+		summarizeBy: none
+		sourceColumn: partition_name
+
+	column Précision
+		dataType: double
+		lineageTag: 430d0671-1dd5-4384-be2c-7c9fe00cee6b
+		summarizeBy: sum
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column F1-score
+		dataType: double
+		lineageTag: 3d4e6b8e-b6bc-4f29-a67e-5a0fe8995340
+		summarizeBy: sum
+		sourceColumn: f1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column F2-score
+		dataType: double
+		lineageTag: 4b0e9bc0-be05-49b5-aaf4-3784b1fb0c45
+		summarizeBy: sum
+		sourceColumn: f2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Spécificité
+		dataType: double
+		lineageTag: 8a72b08b-d8de-4266-9cb6-d425b43e9fef
+		summarizeBy: sum
+		sourceColumn: specificity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Taux de faux positifs'
+		dataType: double
+		lineageTag: 83629c32-da3b-4b6e-aff1-6462a6bd4330
+		summarizeBy: sum
+		sourceColumn: fpr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ROC-AUC
+		dataType: double
+		formatString: 0.0000
+		lineageTag: a0ec231e-bdf7-4bd2-9bdc-4f9d3f56807e
+		summarizeBy: sum
+		sourceColumn: roc_auc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average Precision'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 7e9de17d-40b0-497d-92d9-3d7c5319bcfe
+		summarizeBy: sum
+		sourceColumn: average_precision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Log Loss'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 55651e92-d568-401f-943b-0a0901dff10d
+		summarizeBy: sum
+		sourceColumn: log_loss
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seuil retenu'
+		dataType: double
+		lineageTag: 5c8eae94-a7e0-41a7-a31f-6513d811bbc2
+		summarizeBy: sum
+		sourceColumn: selected_threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Vrais négatifs'
+		dataType: int64
+		lineageTag: 33976b40-7a20-4b33-9b23-2fe0307baba9
+		summarizeBy: sum
+		sourceColumn: tn
+
+	column 'Faux positifs'
+		dataType: int64
+		lineageTag: 6717a91e-7707-41c6-bce7-8be5f9f617dc
+		summarizeBy: sum
+		sourceColumn: fp
+
+	column 'Faux négatifs'
+		dataType: int64
+		lineageTag: fd4d713e-2e2f-4276-881d-fcb7e0cef67e
+		summarizeBy: sum
+		sourceColumn: fn
+
+	column 'Vrais positifs'
+		dataType: int64
+		lineageTag: 067a04c6-3ae3-488f-b3c8-d827e13e6069
+		summarizeBy: sum
+		sourceColumn: tp
+
+	column 'Base du seuil'
+		dataType: string
+		lineageTag: d184d52a-abc5-4cf9-a319-57f62c8eb258
+		summarizeBy: none
+		sourceColumn: threshold_basis
+
+	column 'Méthode de calibration'
+		dataType: string
+		lineageTag: ba91fdb6-2e0b-4ae1-acb9-845e73e62a84
+		summarizeBy: none
+		sourceColumn: method_label
+
+	partition 'Model Fold Metrics' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_model_metric_folds"]}[Data],
+				    Étape1 = Table.AddColumn(Data, "method_label", each if Text.EndsWith([model_key], "-raw") then "Sans calibration" else if Text.EndsWith([model_key], "-sigmoid") then "Sigmoïde" else if Text.EndsWith([model_key], "-isotonic") then "Isotonique" else "Méthode : " & Text.From([method]), type text)
+				in
+				    Étape1
+
+	annotation PBI_ResultType = Table
+

@@ -1,5 +1,21 @@
 # Smart Banking Analytics — Analyse du risque de crédit
 
+## État courant du projet — parcours UCI expérimental
+
+Le dépôt conserve deux parcours isolés : le prototype synthétique historique (racine `/`) et le parcours expérimental UCI Taiwan (`/uci`). Le dataset UCI contient 30 000 clients et six périodes mensuelles; le candidat Random Forest B utilise 67 features. Il n'a pas été activé comme modèle métier et le périmètre attend encore la validation de l'encadrant. Les probabilités UCI affichées sont brutes, non calibrées; le seuil exploratoire ne constitue pas une politique de décision.
+
+Dernière vérification navigateur (15 décembre 2026) : après redémarrage du serveur par l'utilisateur, l'historique UCI affiche les analyses persistées et le détail d'une analyse s'ouvre; PostgreSQL répond aux requêtes servies par l'application. La capture corrigée est `docs/screenshots/uci_07_history.jpg`. La suite complète a été exécutée manuellement par l'utilisateur avec `.venv\Scripts\python.exe -m pytest -q` : **69 passed, 7 warnings in 37.49s**, sans échec ni test ignoré. Ce résultat est rapporté de l'exécution locale confirmée par l'utilisateur et n'a pas été relancé ici. Le rapport [de vérification finale](docs/FINAL_HANDOFF_UCI.md) précise les niveaux de preuve et les limites.
+
+Lancement local du parcours UCI : configurez `UCI_DEMO_ENABLED=1` dans votre `.env` privé, assurez-vous que PostgreSQL est disponible, puis lancez `\.venv\Scripts\python.exe -m src.web.app` et ouvrez `http://127.0.0.1:8000/uci`. Ne rendez pas le serveur accessible depuis un réseau public. Le [guide de démonstration](docs/uci_web_demo.md) décrit le parcours et les limites. L'inspection visuelle Power BI a couvert les huit pages; les avertissements de tables incomplètes et un écart entre KPI et rapport RF-B sont documentés dans [la préparation de publication](docs/RELEASE_PREPARATION.md).
+
+Pour préparer la soutenance, suivre le [guide de démonstration UCI](docs/uci_web_demo.md) et utiliser les captures de `docs/screenshots/uci_*.jpg`; `uci_07_history_before_restart.jpg` est uniquement une trace diagnostique et ne doit pas être présentée.
+
+### Attribution du dataset UCI
+
+Le parcours UCI utilise le dataset **Default of Credit Card Clients** du dépôt UCI Machine Learning Repository, décrit comme 30 000 instances et 23 variables, sous licence **CC BY 4.0**. Toute redistribution du jeu ou de ses dérivés doit conserver l'attribution et respecter les termes de cette licence : [fiche officielle UCI](https://archive.ics.uci.edu/dataset/350/default). Les données décrivent des clients de cartes de crédit à Taïwan; elles ne sont ni des données marocaines ni représentatives, à elles seules, d'une population bancaire générale.
+
+Les sections ci-dessous décrivent principalement la version synthétique historique; leurs volumes et résultats ne décrivent pas UCI. Les artefacts et schémas UCI restent séparés sous `data/`, `models/uci_taiwan/`, `database/uci_taiwan*` et `dashboard/Smart_Banking_Analytics_UCI_Project/`.
+
 Prototype pédagogique de classification du défaut sur des données marocaines entièrement synthétiques. Le projet ne prend pas de décision de crédit et ne démontre pas une performance bancaire réelle.
 
 ## Dataset, périmètre et limite de provenance
@@ -131,7 +147,7 @@ Par défaut, sans `DATABASE_URL`, les rapports restent en mémoire pendant la se
 
 ```powershell
 $env:PGHOST = '127.0.0.1'
-$env:PGPORT = '5433'
+$env:PGPORT = '5432'
 $env:PGDATABASE = 'smart_banking_db'
 $env:PGUSER = 'postgres'
 psql -W --set ON_ERROR_STOP=on --file database/week7_web_history.sql
@@ -144,7 +160,7 @@ Les captures authentiques de l'application sont dans `docs/screenshots/`. Voir [
 
 ## Clôture technique et démonstration de soutenance
 
-La clôture technique est fondée sur les vérifications consignées dans [le rapport final](FINAL_PROJECT_REPORT.md). PostgreSQL 18.4 fonctionne sur `127.0.0.1:5433`; 50 000 clients/demandes, 15 492 prédictions et 14 vues `bi` sont présents. La persistance de l’analyse et de la simulation après redémarrage a été vérifiée. L’utilisateur a actualisé le PBIP manuellement; l’assistant n’a pas inspecté visuellement chaque page après cette actualisation.
+La clôture technique antérieure indiquait le port 5433. Le diagnostic confirme PostgreSQL 18.4 sur `127.0.0.1:5432`; le port 5433 ne répond pas. Le service Windows `postgresql-x64-18` est actif. Le bilan de recette du 21 décembre, les résultats exacts RF-B, les tests, figures et vérifications manuelles sont consignés dans [le rapport final de recette](docs/FINAL_REHEARSAL_2026-12-21.md) et [l’index des figures](rapport_figures/final/FIGURES_INDEX.md). Les 14 vues synthétiques `bi` et les 18 vues UCI sont interrogeables et non vides. La validation structurelle des PBIP passe, mais leur actualisation et leur inspection visuelle restent à réaliser dans Power BI Desktop.
 
 Pour la démonstration locale, depuis PowerShell à la racine :
 

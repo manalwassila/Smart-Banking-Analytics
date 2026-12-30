@@ -1,0 +1,10 @@
+{
+  "development_rows": 24000,
+  "historical_holdout_rows_excluded": 6000,
+  "groups": "exact profiles from source predictors, no ID/target",
+  "outer_folds": 3,
+  "inner_folds": 3,
+  "threshold_objective": "maximize F1 with internal FPR <= 0.20",
+  "maximum_trial_seconds": 180,
+  "holdout_metrics_opened": false
+}

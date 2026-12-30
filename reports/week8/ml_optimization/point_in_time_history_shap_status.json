@@ -1,0 +1,6 @@
+{
+  "available": true,
+  "method": "LinearExplainer",
+  "rows_explained": 350,
+  "output": "raw Logistic model output before sigmoid calibration; no causal interpretation"
+}

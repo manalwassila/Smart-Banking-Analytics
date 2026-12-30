@@ -1,0 +1,49 @@
+table 'Model Registry'
+	lineageTag: 016fc27a-d99b-4f05-b617-b3e5fcdb27aa
+
+	column Calibration
+		dataType: string
+		lineageTag: eda432ac-6696-4600-864c-896f67506d86
+		summarizeBy: none
+		sourceColumn: calibration
+
+	column 'Identifiant modèle'
+		dataType: string
+		lineageTag: 9701c170-636f-4ec9-8eb2-9b9fe1f944f0
+		summarizeBy: none
+		sourceColumn: model_key
+
+	column 'Empreinte SHA-256 du modèle'
+		dataType: string
+		lineageTag: de788d9e-7a09-49c6-aed0-b470d4ab5a86
+		summarizeBy: none
+		sourceColumn: artifact_sha256
+
+	column 'Date de création'
+		dataType: dateTime
+		lineageTag: fb12c0e8-7e4a-4c70-bd8d-a4de6dc681bd
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 5311036c-17ff-49d8-8e6a-915e714e4a5b
+			defaultHierarchy: LocalDateTable_1186cf0d-fd68-4e0e-9358-92b51139ec8f.'Hiérarchie de dates'
+
+	column 'Méthode d’évaluation'
+		dataType: string
+		lineageTag: 1b396f10-207c-487e-8e79-de005b18c7cf
+		summarizeBy: none
+		sourceColumn: evaluation_method
+
+	partition 'Model Registry' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_model_registry_bi"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,39 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-MA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Client Profile","Monthly History","OOF Predictions","Model Metrics","Model Registry","SHAP Global","SHAP Top 20","Portfolio Summary","Default Distribution","Credit Limit Profile","Monthly History Summary","Financial Period Summary","Risk Profiles","Prediction Errors","Payment Status Distribution","Model Comparison Summary","Model Fold Metrics","Data Quality Summary","Historique des analyses"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Client Profile'
+ref table 'Monthly History'
+ref table 'OOF Predictions'
+ref table 'Model Metrics'
+ref table 'Model Registry'
+ref table 'SHAP Global'
+ref table 'SHAP Top 20'
+ref table 'Portfolio Summary'
+ref table 'Default Distribution'
+ref table 'Credit Limit Profile'
+ref table 'Monthly History Summary'
+ref table 'Financial Period Summary'
+ref table 'Risk Profiles'
+ref table 'Prediction Errors'
+ref table 'Payment Status Distribution'
+ref table 'Model Comparison Summary'
+ref table 'Model Fold Metrics'
+ref table 'Data Quality Summary'
+ref table 'Key Measures'
+ref table 'Historique des analyses'
+ref table DateTableTemplate_27c29c00-8232-4417-ae3d-fe5eaa7f8b70
+ref table LocalDateTable_1186cf0d-fd68-4e0e-9358-92b51139ec8f
+ref table LocalDateTable_f446dc39-f7d0-4f04-9c30-33e7d1ddc2e7
+

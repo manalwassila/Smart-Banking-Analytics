@@ -1,0 +1,8 @@
+# Install after requirements.txt for model optimization and resampling campaigns.
+# These are not required to run the web application or score with existing artifacts.
+-r requirements.txt
+
+catboost>=1.2,<2
+lightgbm>=4.0,<5
+optuna>=4.0,<6
+imbalanced-learn>=0.14,<0.15

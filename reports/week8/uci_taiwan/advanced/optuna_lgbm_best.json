@@ -1,0 +1,17 @@
+{
+  "completed_trials": 10,
+  "best_value": 0.5618964847477922,
+  "best_params": {
+    "num_leaves": 18,
+    "max_depth": -1,
+    "learning_rate": 0.05024714947919857,
+    "n_estimators": 200,
+    "min_child_samples": 20,
+    "reg_alpha": 0.0038588286047547974,
+    "reg_lambda": 3.2206371147270527,
+    "colsample_bytree": 0.7904518810911719,
+    "subsample": 0.7302392916074203
+  },
+  "study_db": "C:\\Users\\hibaa\\smart-banking-analytics\\reports\\week8\\uci_taiwan\\advanced\\optuna_lightgbm_tpe.db",
+  "use_test": false
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_pool_mi_top8": [
+    "latest_positive_delay_months",
+    "positive_delay_month_count",
+    "PAY_0",
+    "max_positive_delay_months",
+    "any_delay_indicator",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4"
+  ],
+  "selected_features": [
+    "PAY_0",
+    "positive_delay_month_count",
+    "PAY_4",
+    "any_delay_indicator"
+  ],
+  "selection_method": "forward sequential selection with LogisticRegression, grouped 3-fold AP",
+  "note": "Scores are selection diagnostics on development folds, not independent performance estimates.",
+  "use_test": false
+}

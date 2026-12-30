@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c307908f8fa55f719351",
+  "position": {
+    "x": 260,
+    "y": 575,
+    "z": 2,
+    "height": 350,
+    "width": 790,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Client Profile"
+                    }
+                  },
+                  "Property": "Identifiant client"
+                }
+              },
+              "queryRef": "Client Profile.Identifiant client",
+              "nativeQueryRef": "Identifiant client",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Client Profile"
+                    }
+                  },
+                  "Property": "Défaut le mois suivant"
+                }
+              },
+              "queryRef": "Client Profile.Défaut le mois suivant",
+              "nativeQueryRef": "Défaut le mois suivant",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Client Profile"
+                    }
+                  },
+                  "Property": "Mois avec retard"
+                }
+              },
+              "queryRef": "Client Profile.Mois avec retard",
+              "nativeQueryRef": "Mois avec retard",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Client Profile"
+                    }
+                  },
+                  "Property": "Retard maximal (mois)"
+                }
+              },
+              "queryRef": "Client Profile.Retard maximal (mois)",
+              "nativeQueryRef": "Retard maximal (mois)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Profils clients'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

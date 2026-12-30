@@ -1,0 +1,41 @@
+table 'SHAP Top 20'
+	lineageTag: 2dc35602-41bc-4728-968f-bacf49ec01bc
+
+	column 'Rang SHAP'
+		dataType: int64
+		lineageTag: e849547b-86ec-45c0-a4d1-aa3f3f8b2231
+		summarizeBy: sum
+		sourceColumn: shap_rank
+
+	column Variable
+		dataType: string
+		lineageTag: db952200-0d6f-45d0-a1cd-759435764c7d
+		summarizeBy: none
+		sourceColumn: feature_name
+
+	column 'Importance SHAP moyenne'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 814a860b-52bc-4bd1-86cf-92c88b1accbe
+		summarizeBy: sum
+		sourceColumn: mean_abs_shap
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portée des contributions'
+		dataType: string
+		lineageTag: 3207383a-160f-4caf-9403-1350e0342931
+		summarizeBy: none
+		sourceColumn: output_scope
+
+	partition 'SHAP Top 20' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_shap_global_top20"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "4370c93efdda5208a162",
+  "displayName": "08 Qualité et gouvernance",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "ccd5eca781de5df494dd",
+    "type": "Default",
+    "parameters": []
+  }
+}

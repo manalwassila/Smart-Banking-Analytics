@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "method": "stratified random; no calendar dates exist",
+  "train_rows": 18000,
+  "calibration_rows": 3000,
+  "threshold_validation_rows": 3000,
+  "locked_test_rows": 6000,
+  "test_used_for_selection": false,
+  "train_positive_rate": 0.2212222222222222,
+  "calibration_positive_rate": 0.22133333333333333,
+  "threshold_positive_rate": 0.221,
+  "test_positive_rate": 0.22116666666666668,
+  "no_id_feature": true
+}

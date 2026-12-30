@@ -1,0 +1,69 @@
+table 'Monthly History Summary'
+	lineageTag: 9cabefb9-2712-49e1-96e4-f9dcd07c16f0
+
+	column 'Ordre du mois'
+		dataType: int64
+		lineageTag: 7a4cc86a-a5b1-4942-9b58-c976b6d07d02
+		summarizeBy: none
+		sourceColumn: month_index
+
+	column Période
+		dataType: string
+		lineageTag: 748fabcd-8202-4e2e-a1ca-258abbed8411
+		summarizeBy: none
+		sourceColumn: period_label
+		sortByColumn: 'Ordre chronologique'
+
+	column 'Mois clients'
+		dataType: int64
+		lineageTag: f15bf881-da3d-4617-a7e6-7b0783bf8f5e
+		summarizeBy: sum
+		sourceColumn: client_months
+
+	column 'Statut moyen de paiement'
+		dataType: double
+		lineageTag: a5bfe605-40b6-4e91-8a72-2ddd40170296
+		summarizeBy: sum
+		sourceColumn: mean_payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Montant moyen facturé (TWD)'
+		dataType: double
+		formatString: #,##0 "TWD"
+		lineageTag: b8633539-7bc5-4ea8-9bca-5778e9384fc9
+		summarizeBy: sum
+		sourceColumn: mean_bill_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Montant moyen remboursé (TWD)'
+		dataType: double
+		formatString: #,##0 "TWD"
+		lineageTag: 00e4651f-7606-428e-b9b6-0e2cdcf8915a
+		summarizeBy: sum
+		sourceColumn: mean_payment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordre chronologique'
+		dataType: int64
+		isHidden
+		lineageTag: dd117a2b-3bba-44f0-8be6-f27e06714f9a
+		summarizeBy: none
+		sourceColumn: chronological_month
+
+	partition 'Monthly History Summary' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_monthly_payment_history"]}[Data],
+				    Étape1 = Table.AddColumn(Data, "chronological_month", each [month_index], Int64.Type)
+				in
+				    Étape1
+
+	annotation PBI_ResultType = Table
+

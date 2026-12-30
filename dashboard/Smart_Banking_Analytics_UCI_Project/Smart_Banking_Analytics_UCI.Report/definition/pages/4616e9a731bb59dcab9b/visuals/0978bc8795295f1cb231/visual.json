@@ -1,0 +1,331 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0978bc8795295f1cb231",
+  "position": {
+    "x": 260,
+    "y": 130,
+    "z": 0,
+    "height": 250,
+    "width": 1620,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Identifiant modèle"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Identifiant modèle",
+              "nativeQueryRef": "Identifiant modèle",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Méthode de calibration"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Méthode de calibration",
+              "nativeQueryRef": "Méthode de calibration",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Accuracy"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Accuracy",
+              "nativeQueryRef": "Accuracy",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Précision"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Précision",
+              "nativeQueryRef": "Précision",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Recall"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Recall",
+              "nativeQueryRef": "Recall",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "F1-score"
+                }
+              },
+              "queryRef": "Model Comparison Summary.F1-score",
+              "nativeQueryRef": "F1-score",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "F2-score"
+                }
+              },
+              "queryRef": "Model Comparison Summary.F2-score",
+              "nativeQueryRef": "F2-score",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Spécificité"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Spécificité",
+              "nativeQueryRef": "Spécificité",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Taux de faux positifs"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Taux de faux positifs",
+              "nativeQueryRef": "Taux de faux positifs",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "ROC-AUC"
+                }
+              },
+              "queryRef": "Model Comparison Summary.ROC-AUC",
+              "nativeQueryRef": "ROC-AUC",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Average Precision"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Average Precision",
+              "nativeQueryRef": "Average Precision",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Brier"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Brier",
+              "nativeQueryRef": "Brier",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Log Loss"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Log Loss",
+              "nativeQueryRef": "Log Loss",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Seuil retenu"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Seuil retenu",
+              "nativeQueryRef": "Seuil retenu",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Base du seuil"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Base du seuil",
+              "nativeQueryRef": "Base du seuil",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Vrais négatifs"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Vrais négatifs",
+              "nativeQueryRef": "Vrais négatifs",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Faux positifs"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Faux positifs",
+              "nativeQueryRef": "Faux positifs",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Faux négatifs"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Faux négatifs",
+              "nativeQueryRef": "Faux négatifs",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Comparison Summary"
+                    }
+                  },
+                  "Property": "Vrais positifs"
+                }
+              },
+              "queryRef": "Model Comparison Summary.Vrais positifs",
+              "nativeQueryRef": "Vrais positifs",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Comparaison OOF des modèles'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

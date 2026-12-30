@@ -1,0 +1,3 @@
+feature_group,candidate,cv_pr_auc,validation_f2
+Baseline A,A,0.3642407492687854,0.476319106789123
+Ratios financiers dérivés,B,0.3733874882391593,0.4745182784080677

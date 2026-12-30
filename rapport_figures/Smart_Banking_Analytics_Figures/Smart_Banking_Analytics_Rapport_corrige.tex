@@ -1,0 +1,1172 @@
+% !TeX program = xelatex
+% Rapport PFA - Smart Banking Analytics, version révisée le 22 décembre 2026. Compiler deux fois avec XeLaTeX.
+% Version compacte : trois annexes, couverture redessinée, figures gérées depuis figures/.
+% IMPORTANT : figures/uci_scoring_form.png est la capture réelle du formulaire « Évaluer un client ». Elle est fournie avec ce source.
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}}
+\IfFileExists{french.ldf}{\usepackage[english,french]{babel}}{\usepackage[english]{babel}\babelprovide[import,main]{french}}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}\renewcommand{\listtablename}{Liste des tableaux}}
+\usepackage[a4paper,top=2.25cm,bottom=2.3cm,left=2.6cm,right=2.4cm,headheight=25pt,headsep=12pt,footskip=26pt]{geometry}
+\usepackage{setspace,ragged2e,graphicx,xcolor,booktabs,tabularx,longtable,array,multirow}
+\usepackage{amsmath,amssymb,caption,titlesec,fancyhdr,float,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,matrix}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{emsigreen}{HTML}{17634D}
+\definecolor{banknavy}{HTML}{143632}
+\definecolor{bankgold}{HTML}{B79152}
+\definecolor{bankmuted}{HTML}{536761}
+\definecolor{bankline}{HTML}{B9CDC4}
+\definecolor{notered}{HTML}{A9232B}
+\definecolor{ink}{HTML}{203A35}
+\definecolor{pale}{HTML}{EEF3ED}
+\definecolor{bluepale}{HTML}{EAF1F7}
+\definecolor{warm}{HTML}{F7EEE3}
+\setstretch{1.06}
+\setlength{\parindent}{0.6cm}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1} % Sommaire allégé : chapitres et sections
+% Chapitres : ouverture éditoriale compacte, sans feuille de séparation.
+\titleformat{\chapter}[display]{\normalfont\color{banknavy}}
+  {\color{emsigreen}\sffamily\bfseries\large CHAPITRE \thechapter\quad\textcolor{bankgold}{\rule{2.1cm}{1.2pt}}}
+  {9pt}{\bfseries\fontsize{24}{29}\selectfont\raggedright}
+  [\vspace{3pt}\color{bankline}\rule{\linewidth}{0.65pt}]
+\titleformat{name=\chapter,numberless}[hang]{\normalfont\bfseries\fontsize{16}{19}\selectfont\color{ink}}{}{0pt}{}
+\titleformat{\section}{\normalfont\bfseries\fontsize{14}{17}\selectfont}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{12}{14}\selectfont}{\thesubsection}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{13pt}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=centering}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{equation}{chapter}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.8em}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.12}
+% En-tête et pied de page communs à toutes les pages intérieures.
+\newcommand{\reportpagestyle}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\sffamily\bfseries\color{emsigreen} SMART BANKING ANALYTICS}%
+  \fancyhead[R]{\small\sffamily\color{bankmuted}\nouppercase{\leftmark}}%
+  \fancyfoot[L]{\footnotesize\sffamily\color{bankmuted} EMSI Casablanca\enspace|\enspace IA \& Data}%
+  \fancyfoot[C]{\footnotesize\sffamily\color{bankmuted} Rapport PFA}%
+  \fancyfoot[R]{\small\sffamily\bfseries\color{emsigreen}\thepage}%
+  \renewcommand{\headrulewidth}{0.6pt}%
+  \renewcommand{\footrulewidth}{0.5pt}%
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{bankline}\leaders\hrule height\headrulewidth\hfill}}%
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{bankline}\leaders\hrule height\footrulewidth\hfill}}%
+}
+\fancypagestyle{fancy}{\reportpagestyle}
+\fancypagestyle{plain}{\reportpagestyle}
+\pagestyle{fancy}
+\renewcommand{\chaptermark}[1]{\markboth{Chapitre \thechapter}{} }
+\newcommand{\chapteropening}[4]{%
+  \chapter{#3}\markboth{Chapitre \thechapter\enspace|\enspace #2}{}%
+  \thispagestyle{fancy}} % L'introduction existante suit immédiatement le titre.
+\newcommand{\frontchapter}[1]{\chapter*{#1}\markboth{#1}{}\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\unnumchapter}[1]{\chapter*{#1}\markboth{#1}{}\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\projectname}{Smart Banking Analytics}
+\newcommand{\studentone}{Hiba AYATALLAH}
+\newcommand{\studenttwo}{Manal WASSILA}
+\newcommand{\supervisor}{Pr Adil CHERGUI}
+\newcommand{\academicyear}{2026--2027} % Année déduite de la date et du niveau; à confirmer.
+\newcommand{\auditdate}{22 décembre 2026}
+\newcommand{\revisiondate}{22 décembre 2026}
+% Les figures flottent à proximité de leur texte pour éviter les grands blancs.
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.62}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setlength{\textfloatsep}{11pt plus 3pt minus 3pt}
+\setlength{\floatsep}{9pt plus 3pt minus 2pt}
+\setlength{\intextsep}{10pt plus 3pt minus 2pt}
+\newlength{\captureheight}
+\newlength{\capturetrim}
+\newcommand{\legacycapture}[1]{%
+  % Les trois PNG historiques ont une barre de navigateur en haut (environ 9,8 %).
+  % Calcul relatif à la hauteur native : indépendant de la résolution et du DPI.
+  \settoheight{\captureheight}{\includegraphics{figures/#1}}%
+  \setlength{\capturetrim}{0.098\captureheight}%
+  \includegraphics[trim=0 0 0 \capturetrim,clip,width=\linewidth,height=.48\textheight,keepaspectratio]{figures/#1}}
+\expandafter\def\csname cropped@week7_shap_global_importance.png\endcsname{1}
+\expandafter\def\csname cropped@week7_scoring_three_models.png\endcsname{1}
+\expandafter\def\csname cropped@week7_scenario_simulation.png\endcsname{1}
+\newcommand{\figslot}[4]{% fichier, légende, label, provenance
+  \begin{figure}[!htbp]\centering
+  \IfFileExists{figures/#1}{%
+    \ifcsname cropped@#1\endcsname\legacycapture{#1}\else%
+      \includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{figures/#1}\fi%
+  }{\PackageWarning{SmartBanking}{Illustration #1 absente}%
+    \fcolorbox{bankline}{pale}{\parbox[c][2.4cm][c]{.88\linewidth}{\centering\small Illustration indisponible\\\texttt{\detokenize{#1}}}}}
+  \caption{#2}\label{#3}\end{figure}}
+\tikzset{block/.style={draw=ink,rounded corners=2pt,fill=pale,align=center,minimum height=10mm,text width=30mm,font=\small},data/.style={block,fill=bluepale},model/.style={block,fill=warm},arrow/.style={-{Latex[length=2mm]},thick,draw=ink}}
+\lstset{basicstyle=\ttfamily\small,numbers=left,numberstyle=\tiny,breaklines=true,frame=single,captionpos=b,showstringspaces=false}
+\hypersetup{pdftitle={Smart Banking Analytics - Rapport PFA},pdfauthor={Hiba Ayatallah et Manal Wassila}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[banknavy] (current page.north west) rectangle ([yshift=-.70cm]current page.north east);
+  \fill[bankgold] ([yshift=-.70cm]current page.north west) rectangle ([yshift=-.81cm]current page.north east);
+  \fill[banknavy] (current page.south west) rectangle ([yshift=.85cm]current page.south east);
+  \fill[emsigreen] (current page.south east) -- ([xshift=-4.2cm]current page.south east) -- ([yshift=3.3cm]current page.south east) -- cycle;
+  \draw[bankgold,line width=1.3pt] ([xshift=1.2cm,yshift=-1.15cm]current page.north west) -- ([xshift=1.2cm,yshift=1.4cm]current page.south west);
+\end{tikzpicture}
+\centering
+\vspace*{.2cm}
+% Logo officiel fourni par les étudiantes : grande zone dédiée sur la couverture.
+\IfFileExists{figures/logo-emsi.png}{%
+  \includegraphics[width=7cm,height=3.5cm,keepaspectratio]{figures/logo-emsi.png}%
+}{\IfFileExists{logo-emsi.png}{\includegraphics[width=7cm,height=3.5cm,keepaspectratio]{logo-emsi.png}}{%
+  {\color{emsigreen}\sffamily\bfseries\fontsize{38}{42}\selectfont EMSI}}}\par
+\vspace{.35cm}
+{\sffamily\bfseries\large\color{banknavy} École Marocaine des Sciences de l'Ingénieur\par}
+\vspace{.12cm}
+{\small\color{bankmuted} Casablanca --- 5\textsuperscript{e} année du cycle d'ingénieur\par}
+{\small Filière : Génie Intelligence Artificielle et Data\par}
+\vfill
+{\sffamily\bfseries\large\color{emsigreen} PROJET DE FIN D'ANNÉE\par}
+\vspace{.4cm}
+{\color{bankgold}\rule{3cm}{1.5pt}\par}
+\vspace{.55cm}
+{\color{banknavy}\bfseries\fontsize{34}{38}\selectfont Smart Banking Analytics\par}
+\vspace{.5cm}
+{\color{bankmuted}\fontsize{16}{21}\selectfont Plateforme décisionnelle et prédictive du risque de crédit fondée sur la Data Science, le Machine Learning et l'IA explicable\par}
+\vspace{.6cm}
+{\color{bankline}\rule{.74\linewidth}{.7pt}\par}
+\vfill
+\noindent\begin{minipage}[t]{.46\textwidth}\raggedright
+{\sffamily\bfseries\small\color{emsigreen} RÉALISÉ PAR\par}
+\vspace{.25cm}
+{\large\bfseries\studentone\par\studenttwo\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.46\textwidth}\raggedleft
+{\sffamily\bfseries\small\color{emsigreen} ENCADRANT ACADÉMIQUE\par}
+\vspace{.25cm}
+{\large\bfseries\supervisor\par}
+\end{minipage}\par
+\vfill
+{\color{bankline}\rule{\linewidth}{.65pt}\par}
+\vspace{.2cm}
+{\sffamily\bfseries\color{banknavy} Année universitaire \academicyear\par}
+\vspace{.3cm}
+\end{titlepage}
+\pagenumbering{Roman}
+\frontchapter{Remerciements}
+\noindent Nous tenons à remercier notre encadrant académique, le Pr Adil CHERGUI, pour son accompagnement pédagogique et ses orientations tout au long du projet Smart Banking Analytics. Nous remercions également l'équipe pédagogique de l'École Marocaine des Sciences de l'Ingénieur pour la formation et les connaissances qui ont contribué à la réalisation de ce travail.
+
+Enfin, nous remercions nos proches pour leur soutien pendant cette période de travail.
+\frontchapter{Résumé}
+\noindent La maîtrise du risque de crédit constitue un enjeu majeur pour les institutions financières. L'exploitation de données hétérogènes et l'utilisation de modèles prédictifs peuvent contribuer à mieux identifier les dossiers susceptibles de présenter un défaut de remboursement, sous réserve de la qualité des données et de la validité des estimations. Le projet Smart Banking Analytics vise à concevoir un prototype académique d'aide à l'analyse du risque de crédit, réunissant préparation des données, intelligence artificielle explicable et analyse décisionnelle. La démarche associe audit et transformation des données, construction de variables, comparaison de modèles de classification, analyse des seuils et des probabilités, puis intégration dans une application web et des tableaux de bord.
+
+
+Deux parcours indépendants sont étudiés : un scénario bancaire marocain fondé sur des données synthétiques et le jeu public \textit{Default of Credit Card Clients} de Taïwan, qui contient 30\,000 observations. Sur le test historique synthétique, la régression logistique calibrée obtient une exactitude de 75,06\,\%, une ROC-AUC de 0,7033 et un rappel de 52,07\,\% au seuil de 0,225. Sur les 24\,000 observations UCI de développement, la Random Forest régularisée RF-B atteint, en validation imbriquée groupée, un rappel de 63,23\,\% pour un taux de faux positifs de 19,76\,\% lorsque le rappel est privilégié. Une sélection du seuil privilégiant le F1 porte l'exactitude à 79,30\,\%, la précision à 53,14\,\% et le F1 à 54,80\,\%, au prix d'un rappel de 56,73\,\%. Les campagnes d'optimisation, d'ensembles et d'experts spécialisés ne démontrent pas d'amélioration globale robuste justifiant le remplacement du candidat RF-B.
+
+Le prototype intègre PostgreSQL, deux rapports Power BI, des services de scoring et des explications SHAP. La recette du 20 décembre a confirmé l'accès aux données et aux routes, et les derniers contrôles du 22 décembre rapportent 80 tests réussis et 8 ignorés. Les résultats décrivent des évaluations propres à chaque population, sans validation externe indépendante ni prétention à une décision bancaire opérationnelle.
+\noindent\textbf{Mots-clés :} Business Intelligence, Data Engineering, IA explicable, Machine Learning, risque de crédit, scoring bancaire.
+\frontchapter{Abstract}
+\begin{otherlanguage}{english}
+Credit risk management is a major challenge for financial institutions. Heterogeneous data and predictive models can help identify borrowers who may default, provided that data quality and the validity of model estimates are adequately assessed. Smart Banking Analytics is an academic prototype for credit risk analysis that combines data preparation, explainable artificial intelligence and business intelligence. Its workflow covers data auditing and transformation, feature engineering, classifier comparison, threshold and probability analysis, and integration into a web application and analytical dashboards.
+
+
+Two independent tracks are considered: a fictional Moroccan banking scenario based on synthetic data and the public Taiwanese Default of Credit Card Clients dataset containing 30,000 records. On the historical synthetic test set, calibrated logistic regression achieved 75.06\% accuracy, 0.7033 ROC-AUC and 52.07\% recall at a threshold of 0.225. On 24,000 UCI development records, the regularized RF-B random forest achieved 63.23\% recall at a 19.76\% false positive rate under nested grouped validation when recall was prioritized. With threshold selection prioritizing F1, accuracy reached 79.30\%, precision 53.14\% and F1 54.80\%, while recall was 56.73\%. Further optimization, ensemble and specialist-model experiments did not demonstrate a robust overall improvement sufficient to replace RF-B. The prototype integrates PostgreSQL, two Power BI reports, scoring services and SHAP explanations. The December 20 acceptance checks confirmed data and route availability, and the December 22 test run reported 80 passed and eight skipped tests. Findings are specific to their evaluation populations and do not establish independent external validation or readiness for operational lending decisions.
+\noindent\textbf{Keywords:} business intelligence, credit risk, credit scoring, data engineering, explainable AI, machine learning.
+\end{otherlanguage}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Table des matières}{\small\setstretch{1}\setlength{\parskip}{0pt}\tableofcontents}\markboth{Table des matières}{}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Liste des figures}{\small\setstretch{1}\setlength{\parskip}{0pt}\listoffigures}\markboth{Liste des figures}{}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Liste des tableaux}{\small\setstretch{1}\setlength{\parskip}{0pt}\listoftables}\markboth{Liste des tableaux}{}
+\frontchapter{Liste des abréviations}
+\noindent\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\textbf{Sigle}&\textbf{Signification}\\\midrule
+AI / IA & Artificial Intelligence / Intelligence artificielle\\
+AP & Average Precision\\
+API & Application Programming Interface\\
+BI & Business Intelligence\\
+CSV & Comma-Separated Values\\
+DAX & Data Analysis Expressions\\
+DDL & Data Definition Language\\
+EDA & Exploratory Data Analysis\\
+ETL & Extract, Transform, Load\\
+FPR & False Positive Rate\\
+IQR & Interquartile Range\\
+KPI & Key Performance Indicator\\
+ML & Machine Learning\\
+OOF & Out-of-Fold\\
+PBIP & Power BI Project\\
+PBIR & Power BI Enhanced Report Format\\
+PFA & Projet de Fin d'Année\\
+PIT & Point-in-Time\\
+PR-AUC & Aire sous la courbe précision-rappel\\
+ROC-AUC & Aire sous la courbe ROC\\
+SHAP & SHapley Additive exPlanations\\
+SQL & Structured Query Language\\
+TMDL & Tabular Model Definition Language\\
+TWD & Nouveau dollar taïwanais\\
+UCI & UCI Machine Learning Repository (University of California, Irvine)\\
+XAI & Explainable Artificial Intelligence\\\bottomrule
+\end{tabularx}
+\clearpage\pagenumbering{arabic}
+\unnumchapter{Introduction générale}
+\noindent L'évolution des systèmes d'information financiers et la disponibilité croissante de données ouvrent de nouvelles possibilités pour l'analyse du risque de crédit. L'intelligence artificielle appliquée aux données tabulaires permet d'explorer des relations entre comportements de remboursement, caractéristiques financières et défauts observés. En parallèle, l'informatique décisionnelle facilite la synthèse des indicateurs du portefeuille et la consultation des résultats. Ces technologies ne se substituent cependant ni à l'expertise bancaire ni à la validation rigoureuse des modèles.
+
+Dans le cadre de ce projet, la problématique consiste à transformer des informations bancaires hétérogènes en données exploitables, à construire des modèles capables de distinguer des dossiers présentant des niveaux de risque différents, et à rendre les résultats compréhensibles. Les difficultés concernent notamment le déséquilibre des classes, le risque de fuite d'information, le choix du seuil de classification et la nécessité de séparer les populations étudiées. Les résultats doivent également être exposés sans confondre un score expérimental et une probabilité de défaut validée.
+
+Notre motivation est de mettre en pratique les connaissances acquises en Génie IA-Data au moyen d'un projet transversal. Smart Banking Analytics réunit le traitement et la qualité des données, l'analyse exploratoire, la modélisation statistique, l'intelligence artificielle explicable, la persistance relationnelle et la restitution décisionnelle. Le développement web est un moyen d'intégrer ces composantes plutôt que la finalité scientifique principale. Le périmètre reste celui d'un prototype académique local.
+
+Le rapport comporte six chapitres. Le premier définit le cadrage et les exigences du projet. Le deuxième étudie les approches d'évaluation du risque de crédit et situe les méthodes retenues dans leur contexte scientifique. Le troisième expose l'architecture et la méthodologie de conception. Le quatrième décrit la chaîne de données et l'architecture décisionnelle. Le cinquième analyse les modèles, les protocoles et les résultats expérimentaux. Le sixième présente l'intégration web, Power BI, les tests et la démonstration. Une conclusion générale synthétise les apports et les perspectives. L'état technique décrit est arrêté au \auditdate ; la rédaction tient compte des recommandations pédagogiques du 17 décembre et des bilans de finalisation jusqu'au \revisiondate. Trois annexes regroupent le dictionnaire de données, les résultats expérimentaux complémentaires et la traçabilité technique des modèles. Les résultats sont associés à leurs protocoles et dates d'évaluation.
+
+\chapteropening{Cadrage du projet}{Cadrage}{Cadrage du projet Smart Banking Analytics}{Dans le prolongement de l'introduction générale, ce chapitre définit la problématique bancaire, les objectifs, les exigences et la démarche de travail. Il fixe le périmètre qui guidera ensuite l'étude des approches existantes.}
+\section{Introduction}
+\noindent Ce chapitre traduit le besoin d'analyse du risque de crédit en objectifs et exigences mesurables. Il précise le périmètre du prototype académique et la progression des travaux ; les choix techniques sont justifiés au chapitre~3.
+\section{Contexte et problématique}
+\noindent Les données exploitées par une analyse de crédit peuvent être dispersées dans plusieurs fichiers et présenter des niveaux de granularité différents. Les opérations de jointure, de préparation et de calcul d'indicateurs doivent préserver la cohérence des informations et éviter les fuites. La difficulté consiste ensuite à comparer des modèles sur des données distinctes et à présenter les résultats de manière intelligible.
+
+La question directrice de ce PFA est la suivante : \textit{comment concevoir une chaîne analytique et prédictive permettant d'exploiter des données bancaires, d'évaluer expérimentalement le risque de défaut et de restituer des résultats explicables et décisionnels, en assurant la qualité, la traçabilité et la cohérence des évaluations ?}
+\section{Objectifs}
+\subsection{Objectif général}
+\noindent Concevoir un prototype local d'aide à l'analyse du risque de crédit articulant une chaîne de traitement des données, des modèles de classification, un dispositif d'explicabilité et une restitution web et Power BI.
+\subsection{Objectifs spécifiques}
+\begin{itemize}
+\item Auditer les sources, contrôler la qualité des données et formaliser les transformations.
+\item Construire des représentations tabulaires adaptées à la prédiction et à l'analyse décisionnelle.
+\item Comparer plusieurs modèles, justifier le choix du seuil et analyser la calibration.
+\item Étudier les erreurs et les contributions des variables à l'aide de SHAP.
+\item Mettre à disposition des services de scoring et des indicateurs de portefeuille.
+\item Documenter les protocoles, les résultats et les vérifications techniques.
+\end{itemize}
+\section{Spécifications des besoins}
+\subsection{Besoins fonctionnels}
+\begin{table}[!htbp]\centering\caption{Besoins fonctionnels du prototype}\label{tab:besoins}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Réf. & Besoin & Critère de démonstration\\\midrule
+BF01 & Importer et préparer les sources & Contrôles et sorties de traitement documentés\\
+BF02 & Consulter les dossiers clients & Liste et profil accessibles dans leur parcours\\
+BF03 & Estimer le risque & Résultat associé à un modèle et un seuil identifiés\\
+BF04 & Expliquer le score & Contributions SHAP interprétables\\
+BF05 & Comparer les modèles & Métriques présentées sur des ensembles identifiés\\
+BF06 & Simuler un scénario synthétique & Résultat de simulation affiché sans confusion avec un défaut observé\\
+BF07 & Consulter les évaluations & Historique consultable selon le parcours\\
+BF08 & Analyser le portefeuille & Indicateurs et tableaux de bord cohérents\\\bottomrule
+\end{tabularx}\end{table}
+Le tableau~\ref{tab:besoins} décrit les besoins et non une certification de leur fonctionnement courant.
+\subsection{Besoins non fonctionnels}
+\begin{table}[!htbp]\centering\caption{Exigences de qualité et état de preuve}\label{tab:nonfunc}
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}YY@{}}\toprule
+Exigence & Attendu & État au 22 décembre\\\midrule
+Intégrité & Clés, types, références et contrôles & ETL et contrôles de données vérifiés\\
+Reproductibilité & Dépendances, protocoles et artefacts traçables & Artefacts et versions relevés ; manifestes à consolider\\
+Explicabilité & Résultats et contributions interprétables & SHAP documenté\\
+Séparation des données & Aucun mélange des populations & Deux services et deux rapports vérifiés\\
+Sécurité & Protection des accès et des données & Pas de validation de sécurité de production\\
+Performance & Temps de réponse et qualité prédictive mesurés & Métriques ML disponibles, latence non établie\\\bottomrule
+\end{tabularx}\end{table}
+Les exigences du tableau~\ref{tab:nonfunc} distinguent les qualités recherchées des qualités effectivement mesurées.
+\section{Approche méthodologique et planification}
+\noindent Le travail suit une démarche itérative orientée données, depuis la compréhension des sources jusqu'à la restitution. Cette organisation est rapprochée de la logique CRISP-DM à des fins de présentation ; les documents disponibles ne permettent pas d'affirmer que toutes les phases d'une méthode formelle ont été suivies à la lettre.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[node distance=7mm and 7mm]
+\node[block] (a) {Compréhension\newline métier};
+\node[data,right=of a] (b) {Audit et\newline préparation};
+\node[model,right=of b] (c) {Modélisation\newline et évaluation};
+\node[block,below=of c] (d) {Intégration\newline et BI};
+\node[block,left=of d] (e) {Validation\newline et amélioration};
+\draw[arrow] (a)--(b);\draw[arrow] (b)--(c);\draw[arrow] (c)--(d);\draw[arrow] (d)--(e);\draw[arrow,dashed] (e.west)-| (a.south);
+\end{tikzpicture}\caption{Démarche itérative du projet, synthèse des activités documentées}\label{fig:method}\end{figure}
+La figure~\ref{fig:method} montre que l'évaluation peut conduire à réexaminer les données et les choix de modélisation. Les jalons ci-dessous sont issus des traces disponibles et ne constituent pas un calendrier exhaustif.
+\begin{table}[!htbp]\centering\caption{Jalons d'avancement documentés}\label{tab:jalons}
+\begin{tabularx}{\linewidth}{@{}L{3cm}YY@{}}\toprule
+Période & Activités attestées par les rapports & Preuve\\\midrule
+Semaines initiales & Cadrage, audit, données et préparation & Rapports et notebooks historiques\\
+Semaine 5 & Modèles synthétiques et évaluation & \path{reports/week5/}\\
+Semaines 6--7 & BI, intégration, scoring, simulation et captures & \path{reports/week7/}, documentation historique\\
+12 décembre & Audit et rapport de clôture historique & \path{FINAL_PROJECT_AUDIT.md}\\
+Semaine 8 & Parcours UCI, expériences avancées, BI & \path{reports/week8/}\\
+Semaine 9 & Optimisation imbriquée, seuils et ensembles & \path{reports/week9/}\\
+Semaine 10 & Expériences ciblées et experts spécialisés & \path{reports/week10/}\\
+20--22 décembre & Recette technique, refontes BI et web & Rapports de finalisation et de recette\\\bottomrule
+\end{tabularx}\end{table}
+Le tableau~\ref{tab:jalons} situe les résultats dans le temps. Le planning détaillé et les dates de chaque tâche pourront être ajoutés à partir de l'historique réel.
+\section{Conclusion}
+\noindent Le cadrage fixe une finalité analytique et expérimentale, et non une automatisation de décisions de crédit réelles. Le chapitre suivant étudie les méthodes de scoring, de classification et de pilotage qui répondent à ce besoin.
+
+\chapteropening{État de l'art bancaire}{Approches de scoring}{Étude des approches intelligentes d'évaluation du risque de crédit}{Le cadrage précédent a établi les objectifs du projet. Ce chapitre situe ces objectifs par rapport aux méthodes traditionnelles et prédictives d'évaluation du risque, puis présente les concepts qui orientent la conception de la solution.}
+\section{Introduction}
+\noindent L'étude porte sur les méthodes d'évaluation du risque de crédit, leurs critères de comparaison et leur articulation avec l'explicabilité et le pilotage décisionnel. Elle constitue une revue conceptuelle adaptée au périmètre académique de Smart Banking Analytics.
+\section{Enjeux de l'évaluation du risque de défaut bancaire}
+\noindent Le risque de crédit correspond à la possibilité qu'un emprunteur ne respecte pas ses obligations de remboursement. Son analyse peut mobiliser les revenus, les engagements financiers, les antécédents de crédit et les comportements de paiement. La définition de l'événement à prédire doit être propre à la population, à la période et au jeu de données étudié.
+
+Dans notre projet, la tâche est formulée comme une classification binaire : un dossier est associé à une classe de défaut ou de non-défaut. Le parcours synthétique représente un scénario marocain fictif. Le parcours UCI porte sur le défaut de paiement d'une carte de crédit à Taïwan le mois suivant. Ces deux cibles ne doivent pas être considérées comme parfaitement équivalentes.
+\section{Méthodes d’évaluation de la solvabilité}
+\subsection{Scoring traditionnel fondé sur des règles}
+\noindent Une approche par règles associe les caractéristiques d'un dossier à des conditions explicites. Elle facilite la justification des critères mais dépend fortement de la pertinence des seuils et peut être peu adaptée aux interactions complexes. Elle constitue une référence conceptuelle, et non un système externe audité dans le cadre de ce PFA.
+\subsection{Apprentissage automatique appliqué au défaut de paiement}
+\noindent La régression logistique fournit une base de comparaison interprétable. Les ensembles d'arbres, tels que Random Forest \cite{breiman} et XGBoost \cite{xgboost}, peuvent représenter des relations non linéaires et des interactions entre variables. Leur intérêt doit être évalué à protocole identique, plutôt que supposé à partir de leur complexité.
+\begin{table}[!htbp]\centering\caption{Comparaison conceptuelle des approches de scoring}\label{tab:etatart}
+\begin{tabularx}{\linewidth}{@{}L{3.0cm}YYY@{}}\toprule
+Approche & Atout principal & Point de vigilance & Rôle dans le projet\\\midrule
+Règles & Transparence des critères & Seuils rigides & Référence conceptuelle\\
+Régression logistique & Simplicité et lecture du modèle & Relations complexes moins directes & Modèle historique de référence\\
+Random Forest & Interactions non linéaires & Explication moins immédiate & Candidat comparatif\\
+XGBoost & Flexibilité du boosting & Réglage et validation nécessaires & Candidat comparatif\\\bottomrule
+\end{tabularx}\end{table}
+Le tableau~\ref{tab:etatart} résume les compromis qui motivent la comparaison. Aucun résultat de benchmark commercial n'est revendiqué.
+\section{Fiabilité des systèmes prédictifs bancaires}
+\subsection{Qualité des données de crédit et déséquilibre des classes}
+\noindent Des valeurs manquantes, des incohérences entre tables et des variables calculées après l'événement cible peuvent compromettre la validité d'une prédiction. Le déséquilibre entre défauts et non-défauts implique également qu'une bonne exactitude globale ne garantit pas la détection des défauts. Les courbes précision-rappel constituent un complément utile aux courbes ROC lorsque les classes sont déséquilibrées \cite{saito}.
+\subsection{Calibration des scores et arbitrage du risque}
+\noindent La discrimination mesure la capacité à ordonner les observations selon leur risque. Les méthodes de calibration ont notamment été étudiées par Niculescu-Mizil et Caruana \cite{niculescu}. La calibration mesure la cohérence des probabilités prédites avec les fréquences observées. Le seuil de classification transforme ensuite une estimation continue en classe prédite. Ces trois aspects sont différents : modifier un seuil ne transforme pas automatiquement un score en probabilité bien calibrée.
+\subsection{Transparence des scores par l’IA explicable}
+\noindent SHAP attribue des contributions aux variables pour expliquer une sortie du modèle \cite{shap}. Une explication globale aide à étudier les facteurs utilisés dans les prédictions, tandis qu'une explication locale décrit un dossier particulier. Ces contributions ne constituent pas une preuve de causalité, de conformité ou d'équité.
+\section{Pilotage décisionnel du portefeuille bancaire}
+\noindent La BI rend accessibles les agrégations et répartitions du portefeuille à partir de tables et de vues analytiques. Elle complète le ML : un tableau de bord répond à des questions descriptives sur les données observées, alors que le modèle prédictif estime un risque individuel. Leur articulation impose de distinguer indicateurs observés et prédictions.
+\section{Conclusion}
+\noindent L'étude de l'existant met en évidence la complémentarité des méthodes statistiques, des modèles d'apprentissage et de la restitution décisionnelle. Le chapitre suivant traduit ces principes et les exigences du cadrage en une architecture Data, ML et BI.
+
+\chapteropening{Architecture et méthodologie}{Conception}{Conception et méthodologie de la solution}{Après le cadrage et l'étude des approches de scoring, ce chapitre transforme les exigences et les principes retenus en une architecture technique. Il justifie les technologies et définit les flux Data, ML et BI ainsi que les modalités d'intégration.}
+\section{Introduction}
+\noindent Ce chapitre présente l'organisation logique des composants et des flux. Les schémas constituent une synthèse de la documentation et des fichiers mentionnés par l'audit ; ils ne certifient pas un déploiement courant.
+\section{Architecture générale}
+\noindent L'architecture distingue le parcours synthétique du parcours UCI. Chacun possède ses traitements, ses données préparées et ses artefacts de modélisation. PostgreSQL et Power BI constituent la chaîne décisionnelle, tandis que les services de scoring alimentent l'application web. La figure~\ref{fig:arch} représente cette organisation.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[node distance=5mm and 7mm,block/.append style={text width=28mm,minimum height=12mm}]
+\node[data] (s) {CSV\newline synthétiques};
+\node[data,right=of s] (u) {Dataset\newline UCI Taiwan};
+\node[block,below=of s] (es) {Préparation\newline Python};
+\node[block,below=of u] (eu) {ETL UCI\newline Python};
+\node[model,left=of es] (ms) {ML synthétique\newline Scikit-learn / XGBoost};
+\node[model,right=of eu] (mu) {ML UCI\newline Scikit-learn / boosting};
+\node[data,below=12mm of $(es.south)!0.5!(eu.south)$] (pg) {PostgreSQL\newline tables et vues};
+\node[block,below=of pg] (bi) {Power BI\newline DAX};
+\node[block,below=of ms] (as) {Service scoring\newline API / SHAP};
+\node[block,below=of mu] (au) {Service UCI\newline API / SHAP};
+\node[block,below=of bi] (web) {Interface web\newline HTML / CSS / JS};
+\draw[arrow] (s)--(es);\draw[arrow] (u)--(eu);
+\draw[arrow] (es)--(ms);\draw[arrow] (eu)--(mu);
+\draw[arrow] (es.south)--(pg.north west);\draw[arrow] (eu.south)--(pg.north east);
+\draw[arrow] (pg)--(bi);\draw[arrow] (ms)--(as);\draw[arrow] (mu)--(au);
+\draw[arrow] (as.south)|-(web.west);\draw[arrow] (au.south)|-(web.east);
+\end{tikzpicture}\caption{Pipeline technologique global des deux parcours Data, ML et BI}\label{fig:arch}\end{figure}
+La figure suit deux branches indépendantes depuis les sources jusqu'aux traitements Python. La branche décisionnelle alimente les tables et vues PostgreSQL, puis les mesures DAX et les tableaux de bord Power BI. La branche prédictive produit des artefacts de classification et des services d'inférence dont les sorties et contributions SHAP sont restituées par l'interface web. Cette organisation évite de mélanger les populations et facilite la maintenance des traitements. Le lien entre les artefacts UCI et le service indique leur relation fonctionnelle ; l'identité du modèle chargé doit être vérifiée séparément du classement expérimental.
+\section{Choix technologiques et justification}
+\noindent Les outils sont retenus en fonction de la nature tabulaire des données, de la séparation des deux parcours, de la reproductibilité des expériences et du besoin de restitution métier. Le choix porte sur une chaîne locale cohérente plutôt que sur une multiplication des infrastructures.
+\begin{table}[!htbp]\centering\caption{Justification des technologies de traitement et de modélisation}\label{tab:tech}
+\begin{tabularx}{\linewidth}{@{}L{3.0cm}YY@{}}\toprule
+Technologie & Usage & Justification dans Smart Banking Analytics\\\midrule
+Python & ETL, analyses, entraînement, inférence et API & Un langage commun facilite la réutilisation des transformations et le rapprochement des résultats.\\
+Pandas / NumPy & Manipulation tabulaire et calcul numérique & Adaptés aux jointures, agrégations, contrôles et variables financières sur les volumes étudiés.\\
+Scikit-learn & Classification, pipelines, validation, métriques et calibration & Interfaces homogènes pour comparer les candidats et ajuster les transformations dans les plis.\\
+XGBoost / LightGBM / CatBoost & Expérimentation de modèles de boosting & Modélisation de relations non linéaires et interactions dans les données tabulaires.\\
+Optuna & Recherche d’hyperparamètres & Études persistantes, budget d’essais explicite et ajustements dans les plis internes.\\
+SHAP & Explication globale et locale & Attribution des contributions à la sortie du modèle pour faciliter la lecture des scores.\\
+Matplotlib / Seaborn & Représentations des résultats & Visualisation des distributions, matrices et courbes d'évaluation.\\\bottomrule
+\end{tabularx}\end{table}
+Le tableau~\ref{tab:tech} explique le rôle de l'écosystème scientifique Python. L'utilisation de modèles tabulaires est cohérente avec des variables structurées ; une architecture de Deep Learning n'est pas nécessaire pour établir des références de classification sur ces données.
+\begin{table}[!htbp]\centering\caption{Justification des technologies de stockage, restitution et validation}\label{tab:tech-bi}
+\begin{tabularx}{\linewidth}{@{}L{3.0cm}YY@{}}\toprule
+Technologie & Usage & Justification dans Smart Banking Analytics\\\midrule
+PostgreSQL / SQL & Tables relationnelles, contrôles, vues & Les contraintes, jointures et agrégations répondent aux besoins de cohérence et de traçabilité des données bancaires.\\
+Power BI / DAX / Power Query & Modèle sémantique, mesures, rapports & Les filtres et indicateurs permettent une lecture interactive du portefeuille, distincte du scoring individuel.\\
+API Python & Service de prédiction & Sépare l'inférence et les règles de traitement de la couche de présentation.\\
+HTML, CSS, JavaScript & Interface locale & Restituent les résultats sans introduire un framework supplémentaire non nécessaire au prototype.\\
+pytest & Vérifications automatisées & Permet de formaliser les comportements attendus et de détecter des régressions.\\
+Git & Versionnement & Associe les changements du code et de la documentation à des versions identifiables.\\\bottomrule
+\end{tabularx}\end{table}
+Le tableau~\ref{tab:tech-bi} complète la chaîne scientifique par les composants de restitution et de validation. PostgreSQL répond à un besoin relationnel que de simples fichiers plats ne couvrent pas à eux seuls ; Power BI est adapté à la construction d'indicateurs interactifs. Les versions relevées le 19 décembre figurent en annexe~C. SQLAlchemy et psycopg assurent les échanges avec PostgreSQL ; Joblib enregistre les artefacts ML. Les dépendances expérimentales doivent être intégrées au manifeste de recherche pour garantir une réinstallation reproductible.
+\section{Conception de la chaîne Data}
+\subsection{Acquisition, transformation et stockage}
+\noindent La première étape consiste à identifier les sources et à vérifier leur structure. Les données synthétiques sont réparties en neuf fichiers CSV. Le parcours UCI dispose de ses propres fichiers préparés et d'un ETL spécifique. Les traitements doivent préserver les identifiants de rapprochement nécessaires aux jointures sans les transformer en variables prédictives par défaut.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[node distance=6mm,block/.append style={text width=25mm}]
+\node[data] (a) {Sources};
+\node[block,right=of a] (b) {Audit / nettoyage\newline Python};
+\node[block,right=of b] (c) {Transformation\newline Python};
+\node[data,below=of c] (d) {Tables\newline PostgreSQL};
+\node[block,left=of d] (e) {Vues SQL};
+\node[block,left=of e] (f) {Power BI\newline DAX};
+\draw[arrow] (a)--(b);\draw[arrow] (b)--(c);\draw[arrow] (c)--(d);\draw[arrow] (d)--(e);\draw[arrow] (e)--(f);
+\end{tikzpicture}\caption{Flux décisionnel logique : des sources à la restitution}\label{fig:etl}\end{figure}
+La figure~\ref{fig:etl} décrit le passage des sources brutes aux données analytiques : les contrôles de structure précèdent la transformation des variables et l'agrégation au grain retenu. Les données sont ensuite chargées dans PostgreSQL et exposées sous forme de vues SQL. Power BI exploite ces vues pour calculer et visualiser les indicateurs ; les mesures DAX ne remplacent pas les contrôles de cohérence réalisés en amont. Les relations physiques sont décrites par les DDL et doivent être rapprochées de l'instance utilisée.
+\subsection{Granularité et modèle conceptuel}
+\noindent La conception analytique doit identifier le grain de chaque objet : client, demande, historique de crédit, remboursement ou observation mensuelle. Une jointure entre grains différents peut multiplier artificiellement les lignes. Il est donc nécessaire d'agréger les informations au grain du dossier avant de calculer des variables ou des KPI, et de distinguer une table de faits d'une dimension descriptive lorsque le schéma le permet.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[block/.append style={text width=30mm,minimum height=10mm,font=\footnotesize}]
+\node[data] (c) at (0,0) {clients\\50\,000};
+\node[block] (p) at (-4,2) {financial profiles};
+\node[block] (a) at (0,2) {credit applications};
+\node[block] (as) at (4,2) {assets};
+\node[block] (ins) at (-4,0) {insurance};
+\node[block] (ds) at (4,0) {decision scenarios};
+\node[block] (h) at (-4,-2) {credit history};
+\node[block] (r) at (0,-2) {repayments};
+\node[block] (b) at (4,-2) {bureau monthly};
+\foreach \x in {p,a,as,ins,ds}{\draw[ink] (c)--node[pos=.65,fill=white,font=\tiny]{0..1} (\x);}
+\foreach \x in {h,r,b}{\draw[ink] (c)--node[pos=.65,fill=white,font=\tiny]{0..n} (\x);}
+\end{tikzpicture}
+\caption{Organisation relationnelle simplifiée du parcours synthétique, autour de la table clients}\label{fig:mcd}\end{figure}
+La figure~\ref{fig:mcd} synthétise les relations client décrites dans l'audit du schéma \path{database/schema.sql} : cinq relations optionnelles au plus un et trois relations à plusieurs enregistrements. Il s'agit d'une représentation logique, sans prétention à reproduire toutes les clés ou dépendances du DDL. UCI possède un schéma séparé : profils, cibles, historique mensuel, variables préparées, registre des modèles, prédictions, métriques et historique d'évaluations. Les granularités restent distinctes.
+\section{Conception de la chaîne Machine Learning}
+\subsection{Formulation de la tâche}
+\noindent Soit $x$ le vecteur des variables autorisées et $y\in\{0,1\}$ la cible propre au parcours. Le modèle produit un score $s(x)$ et, selon la méthode de calibration, une estimation $\hat p(x)$. Pour un seuil $\tau$, la règle de classification est :
+\begin{equation}\label{eq:seuil}
+\hat y=\begin{cases}1 & \text{si } s(x)\geq\tau,\\0 & \text{sinon.}\end{cases}
+\end{equation}
+L'équation~\ref{eq:seuil} représente une classe prédite, pas une décision d'octroi de crédit.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[node distance=5mm and 9mm,block/.append style={text width=43mm,minimum height=10mm,font=\footnotesize}]
+\node[data] (src) {Données et cible propres au parcours};
+\node[block,below=of src] (split) {Audit et séparation des ensembles};
+\node[block,below left=8mm and 3mm of split] (dev) {Développement : apprentissage et validation / OOF};
+\node[data,below right=8mm and 3mm of split] (test) {Test réservé à l'évaluation};
+\node[block,below=of dev] (prep) {Prétraitement et variables ajustés dans les plis};
+\node[model,below=of prep] (fit) {Apprentissage des candidats et réglage des hyperparamètres};
+\node[model,below=of fit] (select) {Comparaison, calibration si retenue, choix du seuil};
+\node[block,below=of select] (freeze) {Configuration retenue et artefact figé};
+\node[block,right=9mm of freeze] (eval) {Évaluation sur test et rapport de métriques};
+\node[model,below=of freeze] (service) {Artefact sélectionné pour l'intégration : service ML / SHAP};
+\draw[arrow] (src)--(split);\draw[arrow] (split)--(dev);\draw[arrow] (split)--(test);
+\draw[arrow] (dev)--(prep);\draw[arrow] (prep)--(fit);\draw[arrow] (fit)--(select);\draw[arrow] (select)--(freeze);
+\draw[arrow] (freeze)--(eval);\draw[arrow] (test.south)--(eval.north);
+\draw[arrow,dashed] (freeze)--(service);
+\end{tikzpicture}\caption{Conception de la chaîne ML : développement, sélection, évaluation et intégration}\label{fig:mlpipe}\end{figure}
+La figure~\ref{fig:mlpipe} distingue le chemin de développement du chemin de test. Les candidats et les paramètres sont choisis sur le développement ; les transformations apprises sont ajustées à l'intérieur des plis. La branche de test sert à mesurer la configuration figée, sans boucle de retour vers le réglage. La flèche en pointillés vers le service signifie qu'une sélection d'artefact pour l'intégration est une décision distincte de la comparaison expérimentale. Il s'agit d'un schéma méthodologique de référence : le parcours synthétique possède un test historique déjà consulté, tandis que les expériences UCI documentent des évaluations OOF et un test verrouillé distinct.
+\subsection{Entrées, sorties et responsabilités des étapes}
+\begin{table}[!htbp]\centering\caption{Conception détaillée des étapes de la chaîne ML}\label{tab:ml-design}
+\small\begin{tabularx}{\linewidth}{@{}L{2.7cm}YY@{}}\toprule
+Étape & Entrées et traitements & Sortie attendue\\\midrule
+Définition du problème & Variables disponibles avant la date cible ; définition binaire du défaut & Jeu prédictif propre au parcours\\
+Séparation & Identifiants, dates ou groupes selon le protocole & Ensembles et règles de validation traçables\\
+Préparation & Encodage, transformations et sélection dans le périmètre autorisé & Matrice de variables compatible avec les candidats\\
+Apprentissage & Données d'apprentissage et configurations des modèles & Candidats entraînés et prédictions de validation\\
+Sélection & ROC-AUC, AP ou PR-AUC, F2, calibration et seuil selon le protocole & Configuration retenue et critère explicite\\
+Évaluation & Configuration figée et observations de test & Métriques, courbes et matrice de confusion\\
+Intégration & Artefact compatible, liste et ordre des variables, seuil et échelle de sortie & Service de scoring et restitution SHAP\\\bottomrule
+\end{tabularx}\end{table}
+Le tableau~\ref{tab:ml-design} précise les contrats logiques entre les étapes. Les détails des séparations et des critères réellement appliqués sont présentés au chapitre~5 ; les contrats du modèle servi doivent être rapprochés de ses artefacts.
+\subsection{Prévention des fuites d'information}
+\noindent Les transformations apprises doivent être ajustées uniquement sur les données d'apprentissage du pli concerné. Les identifiants, la cible, ses dérivés et les informations indisponibles à la date de prédiction doivent être exclus du modèle. Des profils identiques présents dans plusieurs ensembles peuvent conduire à une estimation excessivement favorable ; la validation groupée permet de traiter ce risque lorsque les groupes sont correctement définis.
+\subsection{Stratégie d'évaluation}
+\noindent La comparaison des candidats doit porter sur les mêmes observations et les mêmes règles de mesure. La ROC-AUC, les métriques précision-rappel, le rappel au seuil et les mesures de calibration donnent des informations complémentaires. La procédure doit également conserver les configurations et résultats par dataset, split et modèle afin de permettre un audit.
+\section{Représentations de conception et organisation fonctionnelle}
+\noindent La conception initiale ne comprenait pas de diagrammes UML. Le projet privilégie les flux de données, les transformations, les protocoles d'apprentissage et la restitution décisionnelle, décrits par les schémas d'architecture, pipelines et représentations relationnelles. Ces figures de synthèse ne sont pas des livrables UML ; cette approche correspond au périmètre Data et IA du projet.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[node distance=5mm and 6mm,block/.append style={text width=36mm,font=\small}]
+\node[block] (a) {Sélection du parcours};
+\node[block,below left=7mm and 2mm of a] (b) {Portefeuille et indicateurs};
+\node[block,below right=7mm and 2mm of a] (c) {Consultation du dossier};
+\node[model,below=of c] (d) {Scoring et explication};
+\node[block,below=of b] (e) {Simulation synthétique};
+\node[block,below=of d] (f) {Historique des évaluations};
+\draw[arrow] (a)--(b);\draw[arrow] (a)--(c);\draw[arrow] (c)--(d);\draw[arrow] (d)--(f);\draw[arrow] (d)--(e);
+\end{tikzpicture}\caption{Flux fonctionnels de consultation et d'analyse du risque}\label{fig:usecases}\end{figure}
+La figure~\ref{fig:usecases} relie la consultation du portefeuille ou du dossier au scoring, à l'explication et à l'historique. La simulation What-if reste propre au parcours synthétique.
+\section{Conclusion}
+\noindent L'architecture articule une chaîne décisionnelle et une chaîne prédictive autour de deux populations distinctes. Les chapitres suivants détaillent leur réalisation et les résultats disponibles.
+
+\chapteropening{Data Engineering}{Data Engineering}{Data Engineering et architecture décisionnelle}{Après la conception de la solution, ce chapitre décrit la mise en œuvre de la chaîne de données : acquisition, contrôle qualité, préparation, analyse exploratoire, construction de variables et structuration des données pour l'analyse.}
+\section{Introduction}
+\noindent La qualité des modèles et des tableaux de bord dépend des données qui les alimentent. Ce chapitre présente les sources, les contrôles, les transformations et la structuration analytique du projet. Il distingue systématiquement les résultats historiques synthétiques et les travaux UCI.
+\section{Acquisition et description des données}
+\subsection{Nature et terminologie des données initiales}
+\noindent Dans le domaine de la Data Science, l'expression \textit{données synthétiques} (\textit{synthetic data}) désigne des données produites artificiellement pour représenter certaines caractéristiques d'un phénomène réel ou fictif. Le participe \textit{synthétisées} qualifie plutôt le résultat d'un processus de synthèse, de production ou d'agrégation. Une base regroupant des données réelles agrégées ne devient pas nécessairement synthétique. Nous retenons donc l'adjectif \textit{synthétique} pour caractériser la nature artificielle du scénario bancaire marocain initial, et non pour affirmer que nous avons synthétisé nous-mêmes les données.
+
+La documentation du projet présente cette première source comme fictive. Sa méthode de génération et celle de la variable cible ne sont pas établies dans les éléments disponibles ; c'est pourquoi nous parlons de données \textit{présentées comme synthétiques}. Le jeu UCI, en revanche, est un ensemble public d'observations historiques de clients de cartes de crédit, distinct du premier parcours.
+\subsection{Parcours synthétique marocain}
+\noindent Le premier parcours repose sur neuf fichiers CSV décrivant un environnement bancaire fictif. L'audit historique du 12 décembre rapporte 1\,282\,500 lignes au total. Cette somme correspond à plusieurs grains de données et ne représente donc pas un nombre de clients indépendants.
+\begin{table}[!htbp]\centering\caption{Inventaire des données synthétiques selon l'audit du 12 décembre}\label{tab:raw}
+\begin{tabularx}{\linewidth}{@{}YrY@{}}\toprule
+Objet & Lignes & Grain indicatif\\\midrule
+Clients & 50\,000 & Client\\
+Profils financiers & 50\,000 & Profil\\
+Demandes & 50\,000 & Demande de crédit\\
+Historiques de crédit & 82\,500 & Historique de crédit\\
+Remboursements & 600\,000 & Remboursement\\
+Observations mensuelles bureau & 300\,000 & Observation mensuelle\\
+Actifs & 50\,000 & Enregistrement d'actifs\\
+Assurances & 50\,000 & Enregistrement d'assurance\\
+Scénarios de décision & 50\,000 & Scénario\\\midrule
+Total & 1\,282\,500 & Plusieurs grains\\\bottomrule
+\end{tabularx}\end{table}
+Le tableau~\ref{tab:raw} reprend les effectifs historiques. Les grains correspondent aux objets relationnels décrits au chapitre~3. La méthode de génération et la représentativité des données synthétiques n'ont pas été établies par l'audit. Il ne s'agit pas de données bancaires marocaines réelles.
+\subsection{Évolution du choix du jeu de données}
+\noindent Nous avons commencé par le jeu décrit dans le dépôt comme entièrement synthétique, conçu pour représenter un scénario pédagogique de risque de crédit au Maroc. Ce choix nous a permis de construire un premier parcours complet et contrôlé : préparation de neuf fichiers CSV de grains différents, création de variables financières, structuration relationnelle et comparaison de modèles. Le dépôt ne contient toutefois ni générateur ni documentation permettant d'établir comment les observations ou la cible \texttt{TARGET} ont été produites. Nous ne pouvons donc pas vérifier indépendamment la provenance du signal associé à cette cible.
+
+Les expériences de la semaine~5 ont établi une première référence avec la régression logistique, Random Forest et XGBoost, puis une calibration et une sélection de seuil. Les résultats disponibles indiquaient un signal prédictif modéré ; le test historique avait en outre déjà été consulté et ne pouvait pas être présenté comme une validation indépendante. Par ailleurs, la disponibilité au moment de la demande de certaines informations d'historique et de remboursement n'était pas établie. Nous avons donc conservé ces variables hors du baseline plutôt que de supposer qu'elles étaient exemptes de fuite temporelle.
+
+Nous avons ensuite ajouté le jeu public \textit{Default of Credit Card Clients} de l'UCI Machine Learning Repository, dont la cible et les variables sont décrites par la source officielle \cite{uci}. Ses observations historiques de clients de cartes de crédit à Taïwan et ses six périodes mensuelles documentées offrent un cadre plus traçable pour étudier le défaut de paiement. Cette transition répond à des limites de provenance et de temporalité du premier jeu, et non à une comparaison directe des performances entre deux populations différentes. Les travaux initiaux ont été conservés : la plateforme maintient deux parcours indépendants, avec leurs données, traitements et évaluations propres.
+
+\subsection{Parcours UCI Taiwan}
+\noindent Le jeu public \textit{Default of Credit Card Clients}, publié dans le dépôt UCI, contient 30\,000 observations et 23 variables explicatives selon sa fiche officielle \cite{uci}. Les travaux de Yeh et Lien \cite{yeh2009} traitent de la comparaison des approches de prédiction du défaut des titulaires de cartes de crédit à Taïwan. Il décrit des clients de cartes de crédit à Taïwan et le défaut de paiement du mois suivant. La source compte 25 colonnes : identifiant, 23 prédicteurs et cible. Les six mois documentés vont d’avril à septembre 2005 ; les montants sont exprimés en TWD. Le pipeline produit 30\,000 profils, 30\,000 cibles, 67 variables prédictives et 180\,000 lignes client-période.
+\begin{table}[!htbp]\centering\caption{Familles de variables de la source UCI publique}\label{tab:uci-vars}
+\begin{tabularx}{\linewidth}{@{}L{4cm}Yr@{}}\toprule
+Famille & Description & Nombre\\\midrule
+Limite de crédit & Montant de crédit accordé & 1\\
+Démographie & Âge, sexe, éducation, situation matrimoniale & 4\\
+Statuts de paiement & Historique de remboursement sur six mois & 6\\
+Montants facturés & Six observations mensuelles & 6\\
+Montants payés & Six observations mensuelles & 6\\\midrule
+Total explicatif brut & Hors identifiant et cible & 23\\\bottomrule
+\end{tabularx}\end{table}
+Le tableau~\ref{tab:uci-vars} décrit les familles du dataset public, non la liste définitive des variables retenues par un modèle. Les informations démographiques nécessitent une analyse spécifique de leur usage et des risques de biais. Le dictionnaire de l’annexe~A précise la correspondance des variables brutes et des 44 variables dérivées utilisées par RF-B.
+\subsection{Comparaison des sources et représentativité}
+\begin{table}[!htbp]\centering\caption{Distinction entre les deux périmètres de données}\label{tab:sources}
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}YY@{}}\toprule
+Critère & Synthétique & UCI Taiwan\\\midrule
+Nature & Scénario fictif & Jeu public historique\\
+Contexte & Maroc simulé & Cartes de crédit à Taïwan\\
+Effectif principal & 50\,000 dossiers historiques & 30\,000 observations de la source publique\\
+Cible & \texttt{TARGET} & Défaut le mois suivant\\
+Finalité & Prototype initial & Extension expérimentale\\
+Documentation de la source & Génération de la cible à documenter & Fiche publique et cible définie pour Taïwan\\\bottomrule
+\end{tabularx}\end{table}
+Le tableau~\ref{tab:sources} justifie la conservation de deux pipelines. Les distributions, les variables et la définition de la cible ne permettent pas de comparer directement les performances comme si elles provenaient d'une population commune.
+\section{Audit et qualité des données}
+\subsection{Contrôles de structure et de cohérence}
+\noindent Les contrôles historiques comprennent l'analyse des clés, des doublons, des références orphelines, des valeurs manquantes et des valeurs extrêmes. L'objectif est de repérer les anomalies susceptibles de compromettre les jointures ou le calcul d'indicateurs. Un contrôle de clé étrangère doit notamment vérifier que chaque enregistrement dépendant correspond à une clé existante dans la table référencée.
+\begin{table}[!htbp]\centering\caption{Contrôles de qualité et risques associés}\label{tab:quality}
+\begin{tabularx}{\linewidth}{@{}L{3.1cm}YY@{}}\toprule
+Dimension & Contrôle & Risque évité\\\midrule
+Complétude & Détection des valeurs manquantes & Entrées inexploitables\\
+Unicité & Vérification des clés et profils & Double comptage, fuite entre plis\\
+Cohérence & Vérification des relations et ratios & Agrégations incohérentes\\
+Validité & Contrôle des types et domaines & Interprétations incorrectes\\
+Temporalité & Disponibilité des variables à la date du score & Fuite d'information future\\\bottomrule
+\end{tabularx}\end{table}
+Les principes du tableau~\ref{tab:quality} reprennent les contrôles documentés et les risques à contrôler dans le parcours UCI. L'audit UCI retrouve zéro cellule manquante et 30\,000 identifiants uniques. Il relève 35 lignes dupliquées après exclusion de l'identifiant mais avec la cible, et 52 groupes de profils répétés lorsque seuls les 23 prédicteurs sont considérés (56 lignes excédentaires). Dans 21 groupes, les cibles divergent. Le regroupement de profils identiques dans la validation évite leur dispersion entre les plis. Les catégories d'études 0, 5 et 6 restent des codes distincts non documentés, et les codes rares ne sont pas arbitrairement recodés. Les contrôles du 20 décembre confirment la présence des données et vues dans PostgreSQL.
+\subsection{Traitement des valeurs extrêmes}
+\noindent L'audit synthétique indique l'usage de l'écart interquartile pour repérer les observations atypiques. Les bornes usuelles de signalement sont :
+\begin{equation}
+IQR=Q_3-Q_1,\qquad B_{\min}=Q_1-1{,}5IQR,\quad B_{\max}=Q_3+1{,}5IQR.
+\end{equation}
+Une observation en dehors de ces bornes n'est pas automatiquement erronée. Dans un domaine financier, une valeur extrême peut correspondre à un profil effectivement atypique. Le rapport historique précise que les observations signalées n'ont pas été supprimées automatiquement.
+\section{Analyse exploratoire des données}
+\subsection{Distribution de la cible synthétique}
+\noindent Le parcours synthétique compte, d'après l'audit historique, 9\,438 défauts et 40\,562 non-défauts sur 50\,000 dossiers. La prévalence de défaut est donc de 18,876\,\%. La figure~\ref{fig:target} matérialise le déséquilibre à partir des effectifs rapportés, sans relire les CSV.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,width=0.78\linewidth,height=6cm,ymin=0,ymax=48000,bar width=28pt,symbolic x coords={Non-défaut,Défaut},xtick=data,ylabel={Nombre de dossiers},scaled y ticks=false,yticklabel style={/pgf/number format/fixed,/pgf/number format/1000 sep={\,}},nodes near coords,nodes near coords style={font=\small,/pgf/number format/1000 sep={\,}},grid=major,grid style={gray!20}]
+\addplot[fill=emsigreen!75,draw=emsigreen] coordinates {(Non-défaut,40562) (Défaut,9438)};
+\end{axis}\end{tikzpicture}\caption{Distribution historique de la cible synthétique}\label{fig:target}\end{figure}
+Une règle constante prédisant uniquement la classe majoritaire donnerait une exactitude de 81,124\,\% sur l'ensemble des 50\,000 dossiers. Cette valeur descriptive n'est pas une baseline calculée sur le test final. Elle illustre pourquoi l'exactitude seule ne convient pas comme critère de sélection.
+
+\subsection{Analyse exploratoire du parcours UCI}
+\noindent L'audit de la source recense 6\,636 défauts et 23\,364 non-défauts parmi 30\,000 clients : un taux de défaut de 22,12\,\%. Une prédiction constante de la classe majoritaire atteint mécaniquement 77,88\,\% d'accuracy, mais ne détecte aucun défaut. La limite moyenne de crédit est de 167\,484 TWD, sa médiane de 140\,000 TWD ; l'âge moyen est de 35,49 ans. Les montants présentent une forte asymétrie, notamment les paiements.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,width=.94\linewidth,height=6.8cm,ymin=0,ymax=80,bar width=18pt,xtick={0,1,2,3,4,5,6},xlabel={Nombre de mois avec retard positif},ylabel={Taux de défaut (\%)},nodes near coords,nodes near coords style={font=\scriptsize},grid=major,grid style={gray!20}]
+\addplot[fill=emsigreen!70,draw=emsigreen] coordinates {(0,11.5)(1,30.0)(2,39.9)(3,50.3)(4,58.0)(5,59.9)(6,69.7)};
+\end{axis}
+\end{tikzpicture}\caption{Taux de défaut par nombre de mois avec retard positif, développement UCI ($n=24\,000$)}\label{fig:eda}\end{figure}
+La figure~\ref{fig:eda}, construite à partir des taux rapportés dans l'audit des données, montre l'association entre répétition des retards et défaut ultérieur. Pourtant 1\,830 défauts sont observés parmi les 15\,896 profils sans retard positif : l'absence de retard ne suffit pas à identifier les clients sans défaut. Les taux par catégorie restent descriptifs, particulièrement pour les très petits groupes. Les corrélations de Spearman entre certains relevés successifs atteignent environ 0,90--0,91 ; les agrégats de retards présentent eux aussi une redondance marquée. Les analyses de Mutual Information privilégient les statuts de paiement récents ; elles ne prouvent ni causalité ni équité du modèle.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.93\linewidth,height=6.2cm,xtick={1,2,3,4,5,6},xticklabels={Avr.,Mai,Juin,Juil.,Août,Sept.},ymin=0,ymax=60000,ylabel={Montant moyen (TWD)},legend style={at={(.5,-.2)},anchor=north,legend columns=2,font=\small},grid=major,grid style={gray!20}]
+\addplot[thick,mark=*,emsigreen] coordinates {(1,38872)(2,40311)(3,43263)(4,47013)(5,49179)(6,51223)};
+\addplot[thick,mark=square*,bankgold] coordinates {(1,5216)(2,4799)(3,4826)(4,5226)(5,5921)(6,5664)};
+\legend{Factures,Paiements}
+\end{axis}
+\end{tikzpicture}\caption{Évolution des montants moyens observés, avril--septembre 2005, population UCI complète}\label{fig:uci-month}\end{figure}
+Les moyennes de la figure~\ref{fig:uci-month} sont celles de la synthèse numérique UCI, arrondies à l'unité TWD. L'indice 1 du fichier correspond à septembre, l'indice 6 à avril. Facturation et paiement ne représentent pas nécessairement la même échéance contractuelle ; leur écart n'est pas un montant d'impayés calculé.
+\section{Feature engineering et préparation finale}
+\subsection{Variables financières du parcours synthétique}
+\noindent Le rapport antérieur décrit une liste autorisée de douze variables et l'exclusion de \texttt{TARGET}, \texttt{TARGET\_LABEL}, des identifiants et des dates du jeu prédictif. Une correction a été apportée à l'interprétation du ratio \texttt{HOUSEHOLD\_EXPENSE\_RATIO}, défini comme le rapport entre les engagements mensuels totaux et le revenu mensuel du ménage :
+\begin{equation}
+R_{\mathrm{charges}}=\frac{\text{Engagements mensuels totaux}}{\text{Revenu mensuel du ménage}}.
+\end{equation}
+Les imputations et la liste exacte des variables sont définies dans le pipeline et le contrat de l'artefact ; aucune modification n'est appliquée à cette liste lors de l'inférence. Le ratio ne doit pas être renommé en ratio de dettes si son numérateur couvre un périmètre différent.
+
+\subsection{Variables temporelles du parcours UCI}
+\noindent RF-B exploite 23 prédicteurs bruts et 44 variables déterministes calculées pour chaque profil : ratios de facturation et de paiement, statistiques sur les six mois, indicateurs de retards et variations mensuelles. Pour la limite $L$, les factures $B_i$, les paiements $P_i$ et les statuts $d_i$, on obtient notamment :
+\begin{align}
+r_i^{(B)} &= B_i/L, & r_i^{(P)} &= P_i/L,\\
+n_{\mathrm{retard}} &= \sum_{i=1}^{6}\mathbf{1}(d_i>0), & d_{\max} &= \max(0,d_1,\ldots,d_6),\\
+\Delta B_i &= B_i-B_{i+1}, & R &= \frac{\sum_{i=1}^6 P_i}{\sum_{i=1}^6 B_i}.
+\end{align}
+Les dénominateurs de valeur absolue inférieure ou égale à 1 sont traités comme manquants ; le prétraitement ajusté sur l'apprentissage procède à l'imputation. Les ratios décrivent les indices du dataset et ne constituent pas des taux contractuels de remboursement. L'identifiant et la cible sont exclus. Les codes catégoriels sont traités comme catégories, sans inventer la signification des valeurs non documentées.
+
+Une campagne complémentaire a testé 21 variables temporelles supplémentaires. Face à RF-B, RF-C améliore l'AP de 0,00056 en moyenne, avec un intervalle apparié à 95\,\% de $[-0,00155;0,00281]$. Le gain n'est pas robuste ; les nouvelles variables ne remplacent donc pas la liste de 67 du service RF-B. Le jeu fournit six périodes mensuelles mais pas de date individuelle de demande permettant un test prospectif par calendrier.
+\section{Pipeline ETL et PostgreSQL}
+\subsection{Implémentation de la chaîne}
+\noindent La chaîne historique s'appuie sur les fichiers sources, les traitements Python, un schéma PostgreSQL et des vues analytiques SQL. Le parcours UCI ajoute un ETL distinct dans \path{src/data_pipeline/uci_taiwan_etl.py}, un import dans \path{src/data_pipeline/import_uci_postgres.py} et des DDL propres à ce périmètre.
+\begin{table}[!htbp]\centering\caption{Fichiers de la chaîne décisionnelle et responsabilités}\label{tab:etl-files}
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+Fichier ou répertoire & Responsabilité\\\midrule
+\path{data/raw/} & Sources synthétiques\\
+\path{data/processed/uci_taiwan/} & Données préparées du parcours UCI\\
+\path{database/schema.sql} & Schéma relationnel historique\\
+\path{dashboard/sql/bi_analytics.sql} & Vues BI historiques\\
+\path{database/uci_taiwan_schema.sql} & Schéma UCI déclaré\\
+\path{database/uci_taiwan_bi.sql} & Vues analytiques UCI déclarées\\
+\path{database/week8_pit_candidate.sql} & Candidat de traitement point-in-time\\
+\path{src/data_pipeline/uci_taiwan_etl.py} & ETL UCI\\
+\path{src/data_pipeline/import_uci_postgres.py} & Chargement PostgreSQL UCI\\\bottomrule
+\end{tabularx}\end{table}
+Le tableau~\ref{tab:etl-files} établit la traçabilité des composants. La recette du 20 décembre a confirmé les données et les vues accessibles en base ; le brouillon PIT reste un candidat documentaire et n'est pas présenté comme une migration exécutée.
+\subsection{Stockage et restitution analytique}
+\noindent La recette du 20 décembre confirme PostgreSQL 18.4 sur le port 5432 : 50\,000 clients et demandes synthétiques, 30\,000 clients UCI, 72\,000 prédictions OOF UCI stockées, 14 vues \texttt{bi} et 18 vues analytiques UCI interrogées et alimentées. Le modèle sémantique Power BI peut contenir davantage de tables et de relations que la couche SQL physique, notamment pour les besoins de restitution.
+
+Le calcul des KPI doit expliciter le grain, le filtre, la période et le dénominateur. Par exemple, un taux de défaut observé est défini par :
+\begin{equation}
+T_{\mathrm{défaut}}=\frac{\text{Nombre de dossiers en défaut observé}}{\text{Nombre de dossiers avec cible observée}}.
+\end{equation}
+Ce taux ne doit pas être confondu avec la moyenne des scores, le taux de classes prédites positives ou une mesure de défaut future sur une autre population.
+\section{Conclusion}
+\noindent Le volet Data constitue le socle du projet : la préparation, les contrôles, la granularité et les transformations conditionnent la qualité des analyses. Les deux parcours offrent des périmètres complémentaires, mais leur séparation et leur traçabilité doivent être maintenues. Le chapitre suivant expose les modèles et leurs résultats.
+
+\chapteropening{Machine Learning et IA explicable}{Intelligence artificielle}{Modèles de classification du risque de crédit : expérimentation et évaluation}{Les données préparées au chapitre précédent constituent le socle des expérimentations. Ce chapitre présente les modèles de risque, leurs protocoles de validation, leurs résultats, la calibration et les explications SHAP.}
+\section{Introduction}
+\noindent Ce chapitre constitue le cœur prédictif du projet. Il présente les familles de modèles, le protocole de validation, les métriques, les résultats synthétiques, les expérimentations UCI et l'explicabilité. Les résultats sont attribués à leur population et leur ensemble d'évaluation.
+\section{Modèles de classification testés et justification des choix}
+\subsection{Régression logistique}
+\noindent La régression logistique estime une probabilité à partir d'une combinaison linéaire des variables. Pour un vecteur $x$, elle peut s'écrire :
+\begin{equation}
+\hat p(x)=\sigma(\beta_0+\beta^{\mathsf T}x),\qquad \sigma(z)=\frac{1}{1+e^{-z}}.
+\end{equation}
+Elle constitue un modèle de référence pour comparer la discrimination, la calibration et l'interprétabilité. Le parcours synthétique historique retient une régression logistique suivie d'une calibration Sigmoid. L'artefact final utilise douze variables autorisées et un seuil de 0,225.
+\subsection{Random Forest}
+\noindent Une forêt aléatoire combine plusieurs arbres entraînés avec des mécanismes de randomisation \cite{breiman}. Dans le cas d'une classification binaire, le score de l'ensemble peut être représenté par une moyenne de sorties d'arbres :
+\begin{equation}
+\hat p(x)=\frac{1}{M}\sum_{m=1}^{M}\hat p_m(x).
+\end{equation}
+Le nombre d'arbres, la profondeur et les règles de taille minimale des feuilles constituent des paramètres de régularisation importants. Des forêts régularisées sont étudiées dans le parcours UCI. Le fait qu'une forêt présente le meilleur résultat sur une comparaison donnée ne garantit pas une supériorité statistiquement établie ni une meilleure calibration.
+\subsection{XGBoost}
+\noindent XGBoost est une méthode de boosting d'arbres qui construit progressivement un ensemble de fonctions pour optimiser un objectif pénalisé \cite{xgboost}. De manière simplifiée, l'objectif associe une perte prédictive et une régularisation des arbres :
+\begin{equation}
+\mathcal L=\sum_{i=1}^{n}\ell(y_i,\hat y_i)+\sum_{k}\Omega(f_k).
+\end{equation}
+Sa flexibilité permet de représenter des interactions, mais nécessite une comparaison rigoureuse des configurations. Le parcours historique contient un artefact XGBoost calibré. Il est également testé sur UCI en validation groupée et dans les campagnes Optuna des semaines 9 et 10.
+\subsection{LightGBM}
+\noindent LightGBM appartient également à la famille du gradient boosting sur arbres \cite{lightgbm}. Son apprentissage par histogrammes et sa stratégie de croissance des arbres en font un candidat pertinent pour les données tabulaires. Son intérêt ici est de confronter une autre implémentation du boosting aux forêts aléatoires et aux modèles de référence, avec une attention particulière à la régularisation et aux métriques précision-rappel. Les résultats de suivi UCI indiquent sa présence dans la comparaison OOF groupée. Son hyperparamétrage exact doit être rapproché des rapports d'expérience ; sa présence parmi les candidats ne signifie pas qu'il est chargé par le service web.
+
+\subsection{CatBoost, ExtraTrees et HistGradientBoosting}
+\noindent CatBoost constitue une autre famille de boosting, particulièrement intéressante pour les données mixtes \cite{catboost}. ExtraTrees renforce la randomisation des arbres ; HistGradientBoosting utilise des histogrammes pour accélérer les mises à jour. Ces deux dernières familles ont été comparées dans la campagne UCI initiale de semaine 8 ; CatBoost a également participé aux optimisations des semaines 9 et 10.
+\begin{table}[!htbp]\centering\caption{Familles de classification effectivement étudiées}\label{tab:model-choice}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}YY@{}}\toprule
+Famille & Motivation & Périmètre\\\midrule
+Régression logistique & Référence statistique et calibration & Synthétique et UCI\\
+Random Forest & Interactions et régularisation & Synthétique et UCI\\
+XGBoost & Boosting régularisé & Synthétique et UCI\\
+LightGBM et CatBoost & Boosting, comparaison de paramétrages & UCI\\
+ExtraTrees et HistGradientBoosting & Arbres randomisés ou boosting par histogrammes & UCI, semaine 8\\\bottomrule
+\end{tabularx}\end{table}
+\section{Protocoles expérimentaux et validation}
+\subsection{Parcours synthétique}
+\noindent La séparation chronologique historique, rapportée dans les échanges de suivi précédents, comprend 30\,085 dossiers d'apprentissage, 9\,890 de validation et 10\,025 de test. Les résultats sont enregistrés dans les rapports de semaine 5. Le test final avait déjà été consulté lors d'une phase antérieure ; ses résultats doivent donc être considérés comme historiques et non comme une validation externe indépendante.
+\begin{table}[!htbp]\centering\caption{Répartition historique des ensembles synthétiques}\label{tab:split}
+\begin{tabular}{lrr}\toprule
+Ensemble & Effectif & Part approximative\\\midrule
+Apprentissage & 30\,085 & 60,17\,\%\\
+Validation & 9\,890 & 19,78\,\%\\
+Test historique & 10\,025 & 20,05\,\%\\\midrule
+Total & 50\,000 & 100\,\%\\\bottomrule
+\end{tabular}\end{table}
+Le tableau~\ref{tab:split} présente les effectifs rapportés antérieurement. Ils décrivent la séparation historique et non un nouveau découpage.
+
+\subsection{Parcours UCI et validation groupée}
+\noindent Le développement contient 24\,000 profils (18\,691 sans défaut et 5\,309 avec défaut) et le holdout historique 6\,000 profils. Ce dernier avait déjà été consulté avant les campagnes récentes ; il est exclu de leurs réglages et ne constitue pas un test indépendant vierge. Les semaines 9 et 10 utilisent trois plis externes et trois plis internes groupés. Le groupe est défini par le profil constitué des 23 prédicteurs bruts, sans identifiant ni cible. Les prédictions OOF couvrent chaque observation du développement exactement une fois par candidat.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[node distance=6mm and 7mm,block/.append style={text width=38mm,font=\small}]
+\node[data] (a) {24\,000 profils\\groupes identiques};
+\node[block,below=of a] (b) {3 plis externes};
+\node[block,below left=8mm and 2mm of b] (c) {Apprentissage externe};
+\node[data,below right=8mm and 2mm of b] (d) {Évaluation externe};
+\node[model,below=of c] (e) {3 plis internes\\réglages, seuil};
+\node[model,below=of e] (f) {Réentraînement et seuil gelé};
+\node[block,right=of f] (g) {Prédictions OOF et métriques};
+\draw[arrow] (a)--(b);\draw[arrow] (b)--(c);\draw[arrow] (b)--(d);\draw[arrow] (c)--(e);\draw[arrow] (e)--(f);\draw[arrow] (f)--(g);\draw[arrow] (d)--(g);
+\end{tikzpicture}\caption{Principe de validation imbriquée groupée utilisé en semaines 9 et 10}\label{fig:nested}\end{figure}
+La sélection des hyperparamètres, des transformations apprises et du seuil s'effectue à partir des données internes. Le pli externe mesure la performance de la configuration ainsi choisie, sans retouche du seuil après observation de ses résultats. Les comparaisons répétées sur les mêmes données de développement ne remplacent pas une validation indépendante.
+\subsection{Optimisation et sélection}
+\noindent Les campagnes UCI explorent la régularisation, le rééchantillonnage, la calibration et différentes familles de variables. GridSearchCV et RandomizedSearchCV de scikit-learn \cite{sklearn}, ainsi qu'Optuna \cite{optuna}, ont été utilisés lors des expériences avancées ; la première campagne RandomizedSearchCV interrompue n'a pas fourni d'essais terminés. La semaine 9 vise d'abord le rappel sous contrainte de FPR inférieur ou égal à 20\,\%, puis le F1 sous cette même contrainte. La semaine 10 compare des modèles globaux et des experts par segment. Les seuils sont propres aux architectures et aux plis. La contrainte interne ne garantit pas mathématiquement sa satisfaction en externe : les dépassements sont rapportés sans correction rétroactive.
+\section{Métriques d'évaluation}
+\noindent Pour la classe positive « défaut », on définit les vrais positifs (TP), les vrais négatifs (TN), les faux positifs (FP) et les faux négatifs (FN). Les métriques au seuil s'écrivent :
+\begin{align}
+\mathrm{Accuracy}&=\frac{TP+TN}{TP+TN+FP+FN},\\
+\mathrm{Precision}&=\frac{TP}{TP+FP},\\
+\mathrm{Recall}&=\frac{TP}{TP+FN},\\
+\mathrm{FPR}&=\frac{FP}{FP+TN},\\
+F_{\beta}&=(1+\beta^2)\frac{\mathrm{Precision}\times\mathrm{Recall}}{\beta^2\mathrm{Precision}+\mathrm{Recall}}.
+\end{align}
+Le score $F_2$ accorde davantage de poids au rappel qu'à la précision. Le choix de ce critère dans le parcours synthétique historique traduit un objectif expérimental de meilleure détection des défauts, et non une estimation validée des coûts bancaires.
+
+La ROC-AUC mesure la discrimination à travers les seuils. L'Average Precision (AP) résume la courbe précision-rappel à partir des variations du rappel ; elle ne doit pas être assimilée sans vérification à une PR-AUC calculée par une autre méthode d'intégration. Le score de Brier mesure l'erreur quadratique des estimations probabilistes :
+\begin{equation}
+\mathrm{Brier}=\frac1n\sum_{i=1}^{n}(\hat p_i-y_i)^2.
+\end{equation}
+Une valeur plus faible est préférable à périmètre comparable. L'évaluation de la calibration doit aussi examiner la concordance entre probabilités prédites et fréquences observées.
+\section{Résultats du parcours synthétique}
+\subsection{Comparaison sur la validation historique}
+\noindent Les résultats du tableau~\ref{tab:val} proviennent de l'audit et des fichiers de semaine 5 cités dans celui-ci. Les trois modèles sont associés à une calibration Sigmoid, avec des seuils propres à chaque candidat. Les mesures sont présentées en décimales afin de conserver la précision des résultats rapportés.
+\begin{table}[!htbp]\centering\caption{Comparaison des modèles calibrés sur la validation synthétique}\label{tab:val}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}\toprule
+Modèle & Seuil & Accuracy & Précision & Recall & F1 & F2\\\midrule
+\textbf{Logistic Regression} & 0,225 & 0,7496 & 0,3796 & 0,5068 & 0,4341 & 0,4749\\
+XGBoost & 0,205 & 0,7483 & 0,3777 & 0,5068 & 0,4328 & 0,4743\\
+Random Forest & 0,195 & 0,7470 & 0,3749 & 0,5019 & 0,4292 & 0,4701\\\bottomrule
+\end{tabular}\end{table}
+\begin{table}[!htbp]\centering\caption{Discrimination et calibration sur la même validation synthétique}\label{tab:val2}
+\begin{tabular}{lrrr}\toprule
+Modèle & ROC-AUC & AP & Brier\\\midrule
+Logistic Regression & 0,6934 & 0,3771 & 0,1388\\
+XGBoost & 0,6988 & 0,3842 & 0,1379\\
+Random Forest & 0,6959 & 0,3828 & 0,1382\\\bottomrule
+\end{tabular}\end{table}
+XGBoost obtient les valeurs de ROC-AUC et AP les plus élevées de cette validation. La régression logistique est retenue historiquement au regard du $F_2$ au seuil sélectionné. Son avance sur XGBoost est faible : 0,0006 en $F_2$. Les tableaux~\ref{tab:val} et~\ref{tab:val2} n'établissent donc pas une supériorité générale du modèle logistique.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=8pt,width=0.90\linewidth,height=6.3cm,ymin=0,ymax=0.85,symbolic x coords={Logistique,XGBoost,Forêt},xtick=data,ylabel={Valeur de la métrique},legend style={at={(0.5,-0.16)},anchor=north,legend columns=3,font=\small},grid=major,grid style={gray!20}]
+\addplot[fill=emsigreen!80,draw=emsigreen] coordinates {(Logistique,0.6934) (XGBoost,0.6988) (Forêt,0.6959)};
+\addplot[fill=blue!40,draw=blue!60!black] coordinates {(Logistique,0.3771) (XGBoost,0.3842) (Forêt,0.3828)};
+\addplot[fill=orange!55,draw=orange!80!black] coordinates {(Logistique,0.4749) (XGBoost,0.4743) (Forêt,0.4701)};
+\legend{ROC-AUC,AP,F2}
+\end{axis}\end{tikzpicture}\caption{Comparaison graphique des métriques sur la validation synthétique}\label{fig:compare}\end{figure}
+La figure~\ref{fig:compare} est reconstruite à partir des métriques fournies dans l'audit ; elle ne représente pas des courbes d'apprentissage.
+\subsection{Évaluation du modèle historique retenu}
+\noindent La régression logistique calibrée au seuil de 0,225 obtient les résultats suivants sur le test historique de 10\,025 dossiers.
+\begin{table}[!htbp]\centering\caption{Résultats du test historique synthétique}\label{tab:test}
+\begin{tabular}{lrlr}\toprule
+Métrique & Valeur & Métrique & Valeur\\\midrule
+Accuracy & 0,7506 & Précision défaut & 0,3809\\
+Recall défaut & 0,5207 & F1 & 0,4400\\
+F2 & 0,4851 & ROC-AUC & 0,7033\\
+AP & 0,3675 & Brier & 0,1380\\\bottomrule
+\end{tabular}\end{table}
+La ROC-AUC de 0,7033 traduit une capacité de discrimination supérieure au classement aléatoire et constitue une référence expérimentale pour la première phase. Le rappel de 52,07\,\% signifie qu'environ la moitié des défauts observés sont détectés au seuil choisi. La précision de 38,09\,\% montre qu'une proportion importante des dossiers signalés n'est pas en défaut observé. Les valeurs du tableau~\ref{tab:test} ne doivent pas être assimilées à une validation de production.
+\subsection{Matrice de confusion et analyse des erreurs}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small]
+\node[font=\bfseries] at (2.4,1.2) {Classe prédite};
+\node at (1.2,0.55) {Non-défaut};\node at (3.6,0.55) {Défaut};
+\node[rotate=90,font=\bfseries] at (-2.85,-1.2) {Classe réelle};
+\node[anchor=east] at (-0.15,-0.6) {Non-défaut};\node[anchor=east] at (-0.15,-1.8) {Défaut};
+\fill[emsigreen!24] (0,0) rectangle (2.4,-1.2);\fill[orange!22] (2.4,0) rectangle (4.8,-1.2);
+\fill[orange!22] (0,-1.2) rectangle (2.4,-2.4);\fill[emsigreen!24] (2.4,-1.2) rectangle (4.8,-2.4);
+\draw[ink] (0,0) grid[xstep=2.4,ystep=1.2] (4.8,-2.4);
+\node[align=center] at (1.2,-0.6) {\large\bfseries 6\,543\\TN};\node[align=center] at (3.6,-0.6) {\large\bfseries 1\,596\\FP};
+\node[align=center] at (1.2,-1.8) {\large\bfseries 904\\FN};\node[align=center] at (3.6,-1.8) {\large\bfseries 982\\TP};
+\end{tikzpicture}\caption{Matrice de confusion du test synthétique historique, seuil 0,225}\label{fig:confusion}\end{figure}
+La figure~\ref{fig:confusion} permet de préciser les erreurs : 904 défauts sont manqués et 1\,596 non-défauts sont signalés à tort. Le taux de faux positifs est de $1596/(6543+1596)$, soit environ 19,61\,\%. Ces erreurs ont des conséquences différentes en contexte bancaire : un faux négatif peut masquer un dossier risqué, tandis qu'un faux positif peut conduire à un examen supplémentaire. Aucun coût monétaire réel n'est établi par le projet.
+\subsection{Calibration et choix du seuil}
+\noindent La calibration Sigmoid applique une transformation paramétrée des sorties du modèle. Pour un score $s$, une écriture générique est $\hat p=\sigma(as+b)$. Les paramètres doivent être estimés sur des données appropriées, distinctes de l'évaluation finale. Le seuil de 0,225 est celui documenté pour la régression logistique synthétique ; il ne s'applique pas automatiquement aux candidats UCI.
+\figslot{synthetic-calibration.png}{Calibration sur la validation synthétique : régression logistique, Random Forest et XGBoost}{fig:cal}{\path{reports/week5/calibration_validation.png}.}
+La figure~\ref{fig:cal} compare, sur la fenêtre de validation synthétique, trois modèles (régression logistique, Random Forest et XGBoost) sous trois configurations : sans calibration, calibration Sigmoid et calibration isotone. La diagonale représente la calibration idéale. Une courbe proche de celle-ci indique une meilleure concordance entre probabilités estimées et fréquences observées ; les écarts révèlent une sous-estimation ou une surestimation sur certains intervalles. Le score de Brier complète cette lecture. Cette figure ne mesure pas une performance de calibration sur une population externe.
+
+\section{Expérimentations du parcours UCI Taiwan}
+\subsection{Semaine 8 : référence et sélection du candidat}
+\noindent La campagne initiale compare 25 combinaisons de cinq familles et cinq groupes de variables. Sur le test historique de 6\,000 lignes, la forêt initiale associée à une calibration Sigmoid rapporte une ROC-AUC de 0,7693 et une AP de 0,5487 ; ce test avait déjà été consulté antérieurement. Il ne faut pas assimiler ce modèle initial au candidat RF-B brut. Les expériences avancées comparent sept familles, des méthodes de régularisation et des ensembles. Une forêt régularisée atteint une AP de 0,55759 et une ROC-AUC de 0,78486 en OOF groupée ; l'avance en AP sur LightGBM est de l'ordre de 0,00050. La validation imbriquée groupée suivante évalue spécifiquement RF-B brut, avec Brier de 0,13395 et log loss de 0,42737. La calibration Sigmoid et isotone n'apporte pas de bénéfice suffisamment convaincant pour remplacer le score brut.
+\subsection{Semaine 9 : rappel et compromis de classification}
+\noindent La première campagne de semaine 9 optimise le rappel sous FPR inférieur ou égal à 20\,\%, avec cinq essais Optuna par famille et par pli externe. RF-B est réévalué au même protocole. Random Forest, LightGBM, XGBoost et CatBoost produisent des rappels proches ; les intervalles bootstrap appariés des différences de rappel incluent zéro. RF-B atteint un rappel de 63,23\,\% et un FPR de 19,76\,\%. Certains plis externes dépassent la contrainte, dont un pour RF-B.
+\begin{table}[!htbp]\centering\caption{Rappel et FPR de la première campagne de semaine 9, OOF externe}\label{tab:uci-recall}
+\small\begin{tabular}{lrrl}\toprule
+Candidat & Rappel (\%) & FPR (\%) & $\Delta$ rappel, IC95\% (points)\\\midrule
+RF-B & 63,23 & 19,76 & Référence\\
+Random Forest & 63,19 & 19,62 & $-0,04\ [-0,67;0,58]$\\
+LightGBM & 63,04 & 19,75 & $-0,19\ [-0,81;0,42]$\\
+XGBoost & 63,25 & 20,26 & $+0,02\ [-0,65;0,68]$\\
+CatBoost & 63,29 & 20,00 & $+0,06\ [-0,48;0,57]$\\\bottomrule
+\end{tabular}\end{table}
+Le tableau~\ref{tab:uci-recall} indique que les gains de rappel sont négligeables ou incertains. L'objectif a ensuite évolué vers le F1 sous FPR inférieur ou égal à 20\,\% afin de mieux équilibrer précision et rappel. La campagne étendue a terminé 61 essais Optuna (16 RF, 15 pour chacune des trois autres familles), puis étudié la sélection de variables (MI, RFE, SHAP), le stacking et les votes de scores. Le meilleur F1 moyen, obtenu par le vote pondéré, est de 0,5494 contre 0,5480 pour RF-B : différence de 0,00134, IC à 95\,\% $[-0,00640;0,00909]$. Cet intervalle t, établi sur trois plis, inclut zéro ; l'amélioration globale n'est pas établie.
+\subsection{Semaine 10 : modèles globaux et experts spécialisés}
+\noindent Le diagnostic d'erreurs révèle que les clients sans retard strictement positif sont difficiles à distinguer. La campagne ciblée (24 essais terminés, deux par famille et par pli externe) confronte les quatre familles globales à des architectures à deux experts. Chaque architecture possède un seuil choisi en interne. LightGBM global améliore le rappel de 2,09 points par rapport à RF-B (IC bootstrap groupé à 95\,\% : $[1,45;2,75]$ points), mais réduit la précision de 2,45 points. XGBoost global améliore la précision de 1,34 point (IC $[0,83;1,82]$), au prix d'une baisse du rappel de 1,43 point. Aucun de ces compromis n'établit une amélioration globale robuste du F1.
+\begin{table}[!htbp]\centering\caption{Comparaison ciblée en semaine 10, moyennes des trois plis externes}\label{tab:week10}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}\toprule
+Candidat & Acc. & Préc. & Rappel & F1 & AUC & FPR\\\midrule
+RF-B & 79,30\% & 53,14\% & 56,73\% & 54,80\% & 0,7852 & 14,29\%\\
+RF global & 79,33\% & 53,23\% & 56,70\% & 54,79\% & 0,7855 & 14,24\%\\
+LightGBM global & 78,16\% & 50,58\% & 58,82\% & 54,37\% & 0,7864 & 16,34\%\\
+XGBoost global & 79,83\% & 54,39\% & 55,28\% & 54,79\% & 0,7872 & 13,19\%\\
+CatBoost global & 78,92\% & 52,26\% & 57,11\% & 54,49\% & 0,7856 & 14,88\%\\
+RF deux experts & 77,52\% & 49,88\% & 48,69\% & 48,77\% & 0,7431 & 14,30\%\\
+LightGBM deux experts & 74,44\% & 43,96\% & 54,23\% & 48,51\% & 0,7422 & 19,82\%\\\bottomrule
+\end{tabular}\end{table}
+Dans le segment sans retard positif (15\,896 profils, dont 1\,830 défauts), RF-B identifie 76 défauts et 138 faux positifs. LightGBM à deux experts monte à 523 défauts détectés, mais produit 2\,145 faux positifs dans ce même segment. Le rappel moyen par pli progresse de 4,15\,\% à 28,76\,\%, tandis que le F1 global tombe à 48,51\,\% et deux plis externes dépassent 20\,\% de FPR. Les résultats complets sont en annexe~B.
+\subsection{RF-B : synthèse par protocole et interprétation}
+\begin{table}[!htbp]\centering\caption{RF-B brut, résultats OOF UCI selon la politique de seuil}\label{tab:rfb}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}\toprule
+Protocole & Accuracy & Précision & Rappel & F1 & F2 & FPR\\\midrule
+S8 imbriquée & 76,54\% & 47,69\% & 62,61\% & 54,14\% & 58,92\% & 19,51\%\\
+S9 rappel & 76,48\% & 47,61\% & 63,23\% & 54,32\% & 59,34\% & 19,76\%\\
+S9 étendue / S10 & 79,30\% & 53,14\% & 56,73\% & 54,80\% & 55,92\% & 14,29\%\\\bottomrule
+\end{tabular}\end{table}
+Sur S8 imbriquée, la ROC-AUC est de 0,782674 et l'AP de 0,554583 ; sur S9 et la baseline réutilisée en S10, la ROC-AUC est de 0,785210 et l'AP de 0,561284. La spécificité passe de 80,24\,\% à 85,71\,\% entre les deux politiques S9. Ces différences de métriques au seuil n'impliquent pas une nouvelle capacité intrinsèque de discrimination. La politique F1 détecte moins de défauts mais réduit les faux positifs : c'est un arbitrage, non une simple diminution de la qualité du modèle.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small]
+\node[font=\bfseries] at (2.6,1.1) {Classe prédite};
+\node at (1.3,.5) {Sans défaut};\node at (3.9,.5) {Défaut};
+\node[anchor=east] at (-.1,-.65) {Sans défaut observé};\node[anchor=east] at (-.1,-1.95) {Défaut observé};
+\fill[emsigreen!22] (0,0) rectangle (2.6,-1.3);
+\fill[orange!22] (2.6,0) rectangle (5.2,-1.3);
+\fill[orange!22] (0,-1.3) rectangle (2.6,-2.6);
+\fill[emsigreen!22] (2.6,-1.3) rectangle (5.2,-2.6);
+\draw[ink] (0,0) grid[xstep=2.6,ystep=1.3] (5.2,-2.6);
+\node[align=center] at (1.3,-.65) {\large\bfseries 16\,020\\TN};
+\node[align=center] at (3.9,-.65) {\large\bfseries 2\,671\\FP};
+\node[align=center] at (1.3,-1.95) {\large\bfseries 2\,297\\FN};
+\node[align=center] at (3.9,-1.95) {\large\bfseries 3\,012\\TP};
+\end{tikzpicture}\caption{Matrice de confusion OOF agrégée de RF-B, S9 étendue et référence S10}\label{fig:rfb-matrix}\end{figure}
+Les 24\,000 prédictions de la figure~\ref{fig:rfb-matrix} correspondent aux seuils choisis dans les plis internes. Elles ne proviennent ni du holdout de 6\,000 lignes ni de l'application en production. Les métriques au seuil sont des moyennes des plis externes, tandis que la matrice agrège les comptes OOF des 24\,000 observations. Les métriques recalculées directement depuis ces comptes peuvent donc différer légèrement des moyennes présentées.
+\figslot{roc_pr_outer.png}{Courbes ROC et précision-rappel des candidats, semaine 9, prédictions OOF externes}{fig:uci-roc}{\path{reports/week9/uci_taiwan/figures/roc_pr_outer.png}.}
+La lecture ROC porte sur la discrimination à travers les seuils ; la précision-rappel met l'accent sur la classe minoritaire. Les courbes archivées, lorsqu'elles sont insérées, conservent les prédictions expérimentales originales.
+\subsection{Artefact retenu et service de prédiction}
+\noindent Le service UCI charge \path{models/uci_taiwan/final_candidate/uci_rf_b_calibrated_candidate.joblib}. Malgré le nom historique du fichier, l'artefact RF-B utilise un score Random Forest brut sans calibrateur actif, 67 variables et un seuil fixe de démonstration de 0,2373774253. L'empreinte SHA-256 calculée lors du contrôle du 19 décembre correspond au manifeste. Le service est disponible dans le démonstrateur UCI, mais le candidat n'est ni un remplacement du modèle synthétique ni un modèle validé pour l'octroi de crédit. Le seuil embarqué n'est pas le seuil médian OOF de semaine 8, ni un seuil métier opérationnel ; les métriques des plis ne doivent pas lui être attribuées directement.
+\section{Intelligence artificielle explicable avec SHAP}
+\subsection{Motivation dans le scoring bancaire}
+\noindent Un score de risque résume plusieurs informations financières en une valeur numérique. Pour que cette valeur soit interprétable, il est utile d'identifier les variables qui contribuent à l'augmentation ou à la diminution de la sortie du modèle. SHAP (\textit{SHapley Additive exPlanations}) fournit un cadre d'attribution fondé sur les valeurs de Shapley de la théorie des jeux coopératifs \cite{shap}. Dans Smart Banking Analytics, il complète l'évaluation prédictive en permettant une lecture globale du modèle et une explication locale d'un dossier.
+\subsection{Fondement mathématique des valeurs de Shapley}
+\noindent Soit $N=\{1,\ldots,p\}$ l'ensemble des variables du modèle et $v(S)$ une valeur associée à la coalition de variables $S$. Cette valeur représente la sortie attendue du modèle lorsque les informations du sous-ensemble sont prises en compte, suivant la convention de l'explainer et sa distribution de référence. La contribution de la variable $j$ s'écrit :
+\begin{equation}\label{eq:shapley}
+\phi_j=\sum_{S\subseteq N\setminus\{j\}}\frac{|S|!\,(p-|S|-1)!}{p!}\bigl[v(S\cup\{j\})-v(S)\bigr].
+\end{equation}
+L'équation~\ref{eq:shapley} calcule une moyenne pondérée des contributions marginales d'une variable dans les différentes coalitions. Elle tient ainsi compte du fait que l'influence d'une variable peut dépendre des informations déjà disponibles. Le calcul direct devient coûteux lorsque le nombre de variables augmente ; les algorithmes d'explication spécialisés utilisent des méthodes adaptées au modèle et aux hypothèses retenues.
+
+Pour une observation $x$, l'explication additive s'exprime sur l'échelle de sortie expliquée :
+\begin{equation}\label{eq:shap-additive}
+ f(x)=\phi_0+\sum_{j=1}^{p}\phi_j,\qquad \phi_0=v(\varnothing).
+\end{equation}
+La valeur de référence $\phi_0$ représente la sortie attendue sur la référence choisie ; les contributions $\phi_j$ reconstituent l'écart entre cette valeur et la prédiction. Une contribution positive augmente la sortie expliquée, une contribution négative la diminue. Lorsque la sortie est un log-odds ou un score brut, ces valeurs ne doivent pas être interprétées directement comme des points de probabilité. L'échelle, l'explainer et l'artefact associés doivent être identifiés avant l'interprétation.
+\subsection{Explicabilité globale : comportement du modèle}
+\noindent Pour étudier les variables qui interviennent le plus dans les prédictions sur un ensemble de $n$ dossiers, une importance globale usuelle est la moyenne des contributions absolues :
+\begin{equation}\label{eq:shap-global}
+ I_j=\frac{1}{n}\sum_{i=1}^{n}|\phi_j(x_i)|.
+\end{equation}
+Cette mesure permet de classer les variables selon leur contribution moyenne en amplitude. Elle ne renseigne pas à elle seule sur le sens de l'effet : des contributions positives et négatives peuvent être importantes simultanément. Un graphique de distribution des contributions complète cette lecture en montrant leur dispersion et, lorsque disponible, la valeur des variables.
+\figslot{week7_shap_global_importance.png}{Importance globale SHAP historique du parcours synthétique}{fig:shap-global}{\path{docs/screenshots/week7_shap_global_importance.png}.}
+La figure~\ref{fig:shap-global} présente l'importance globale SHAP du parcours synthétique historique. Les variables y sont classées selon l'amplitude moyenne de leurs contributions absolues sur l'échantillon expliqué. Ce classement décrit le comportement du modèle ; il ne permet pas d'établir un lien causal avec le défaut observé. La capture est issue de l'interface historique de semaine~7 et ne représente pas la refonte web UCI.
+\subsection{Explicabilité locale : lecture d'un dossier client}
+\noindent L'explication locale décompose la sortie pour un client particulier. Elle indique les contributions qui éloignent le score de la référence dans un sens ou dans l'autre. À titre uniquement pédagogique, si une sortie expliquée sur l'échelle des probabilités vaut 0,32, avec une référence de 0,20, une contribution de $+0,16$ et une contribution de $-0,04$, alors $0,20+0,16-0,04=0,32$. Cet exemple illustre l'additivité ; il ne correspond pas à un client réel du projet et ne préjuge pas de l'échelle effectivement utilisée par SHAP dans l'application.
+\figslot{history_detail_shap.png}{Explication locale d'un score RF-B dans le parcours UCI}{fig:shap-local}{\path{docs/screenshots/amethyst_luxe_ux_20261222/history_detail_shap.png}.}
+La figure~\ref{fig:shap-local} montre le détail d'une évaluation UCI existante et les facteurs SHAP associés. La lecture métier consiste à identifier la sortie expliquée, puis les facteurs qui l'augmentent ou la réduisent, tout en conservant l'identité du modèle et du parcours. RF-B restitue ici un score brut non calibré ; celui-ci ne doit pas être interprété comme une probabilité de défaut calibrée.
+\subsection{Intégration de SHAP à la chaîne de prédiction}
+\noindent La cohérence entre prédiction et explication repose sur trois éléments : le même artefact de modèle, le même vecteur de variables après préparation et une échelle de sortie explicitée. Dans le prototype, les services ML et les vues de scoring constituent les points de restitution des explications. Le parcours synthétique utilise \texttt{PermutationExplainer} avec un arrière-plan de référence ; RF-B utilise \texttt{TreeExplainer} sur la sortie brute de la forêt après prétraitement. Les contributions sont associées à l'échelle expliquée, et non à une probabilité calibrée lorsque le calibrateur est absent. Les analyses d'importance UCI mettent en avant les retards récents, leur fréquence et leur amplitude ; les variables corrélées peuvent partager leurs contributions. Les valeurs SHAP décrivent le comportement du modèle ; elles ne démontrent pas qu'une modification d'une variable causerait un changement du risque réel. Cette distinction est essentielle pour interpréter également les simulations What-if.
+
+\section{Analyse des résultats et enseignements expérimentaux}
+\noindent Les expériences montrent un plateau empirique des variantes testées, et non un plafond théorique. L'optimisation du seuil de RF-B permet d'ajuster le compromis entre les défauts manqués et les fausses alertes ; les nouvelles variables, les ensembles et la spécialisation testés n'apportent pas d'amélioration globale robuste. Les budgets d'optimisation restent modestes et les résultats OOF sont réutilisés pour les comparaisons. La conservation de RF-B comme référence expérimentale constitue une décision fondée sur les résultats, et non un échec de la stratégie scientifique. L'analyse par segment précise les cas où la détection est difficile et constitue un point de départ pour des données complémentaires et une future validation indépendante.
+\section{Conclusion}
+\noindent Les travaux de modélisation constituent un apport central du PFA. Ils associent des modèles statistiques et d'ensemble, des métriques complémentaires, une analyse des seuils et l'explicabilité. Le chapitre suivant décrit la restitution et les vérifications du prototype.
+
+\chapteropening{Business Intelligence et intégration}{BI et validation}{Business Intelligence, intégration et validation}{Une fois les modèles étudiés, ce dernier chapitre montre comment les résultats Data et IA sont restitués dans Power BI et intégrés à l'application bancaire. Il présente également les scénarios de démonstration, les tests et la démarche de validation.}
+\section{Introduction}
+\noindent Ce chapitre expose la restitution décisionnelle, l'application de démonstration, les éléments de validation et les travaux restant à réaliser. L'interface constitue un support pour les résultats Data et IA, et non le cœur unique du projet.
+\section{Environnement de réalisation}
+\noindent Le dépôt contient les scripts Python, les ressources web, les artefacts ML, les schémas SQL et les projets Power BI. Les fichiers \path{requirements.txt} et \path{requirements-lock.txt} documentent les dépendances. L'environnement local repose sur Python 3.11.9 et PostgreSQL 18.4, selon les contrôles des 19--20 décembre. Les versions logicielles sont détaillées en annexe~C. Les temps d'essais des campagnes sont archivés ; les caractéristiques matérielles n'ont pas été renseignées. Aucun déploiement de production n'est attesté.
+\section{Réalisation de la Business Intelligence}
+\subsection{Modèle analytique et indicateurs}
+\noindent Les vues SQL et le modèle sémantique Power BI permettent de présenter des indicateurs de portefeuille. Le modèle historique est documenté sous \path{dashboard/Smart_Banking_Analytics_Project/}. Le modèle UCI est présent dans \path{dashboard/Smart_Banking_Analytics_UCI_Project/}. Les deux projets doivent être actualisés indépendamment afin d'éviter de mélanger les résultats.
+
+\begin{table}[!htbp]\centering\caption{Dimensions contrôlées des deux projets Power BI}\label{tab:bi}
+\begin{tabular}{lrr}\toprule
+Élément & Synthétique & UCI\\\midrule
+Pages & 6 & 8\\
+Tables sémantiques & 29 & 23\\
+Relations & 28 & 6\\
+Relations actives & 23 & 6\\
+Expressions DAX validées & 142 & 61\\\bottomrule
+\end{tabular}\end{table}
+Le projet synthétique comprend 53 visuels selon le bilan historique. UCI comprend 36 visuels de données, 4 images et 64 boutons de navigation, avec 40 mesures déclarées. Parmi ses 23 tables, trois sont techniques (dates automatiques), et deux relations de date s'ajoutent aux quatre relations métier. Les parseurs Microsoft TMDL/TOM/DAX et les validateurs PBIP/PBIR ont réussi. Les étudiantes ont actualisé les rapports dans Power BI Desktop et confirmé leur fonctionnement ; les validateurs structurels ne constituent pas, à eux seuls, une preuve du rendu de chaque retouche.
+\begin{table}[!htbp]\centering\caption{Exemples d'indicateurs bancaires et périmètres de lecture}\label{tab:kpi}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}YY@{}}\toprule
+Indicateur & Définition & Valeur / statut\\\midrule
+Nombre de dossiers synthétiques & Effectif de la cible historique & 50\,000\\
+Défauts synthétiques observés & Nombre de cibles positives & 9\,438\\
+Taux de défaut synthétique & Défauts / dossiers avec cible & 18,876\,\%\\
+Clients UCI & Effectif du jeu UCI & 30\,000\\
+Défauts UCI observés & Effectif positif observé & 6\,636\\
+Taux de défaut UCI & 6\,636 / 30\,000 & 22,12\,\%\\
+Limite de crédit moyenne UCI & Moyenne de la limite de crédit & 167\,484 TWD\\\bottomrule
+\end{tabularx}\end{table}
+Les valeurs du tableau~\ref{tab:kpi} correspondent à la population complète, hors filtre. Les contrôles de recette et l'actualisation manuelle confirment la disponibilité des données ; tout filtre peut modifier le périmètre des agrégations. Les montants UCI sont exprimés dans leur devise d'origine.
+
+\subsection{Visualisations et contrôle de cohérence}
+\noindent Les huit pages UCI sont : Vue exécutive, Analyse des clients, Analyse financière, Comportements de paiement, Analyse du risque, Performances Machine Learning, IA explicable et erreurs, Qualité et gouvernance. La refonte visuelle du 21 décembre harmonise la navigation, les titres, les cartes, les filtres déroulants et la lisibilité. La palette bancaire associe bleu nuit, pétrole, doré, gris perle et blanc. Le rapport synthétique est préservé.
+\figslot{powerbi-synthetique.png}{Page de synthèse du rapport Power BI synthétique}{fig:bi-syn}{Capture Power BI Desktop après actualisation du projet synthétique.}
+\figslot{powerbi-uci.png}{Vue exécutive du rapport Power BI UCI, version finale}{fig:bi-uci}{Capture Power BI Desktop du projet \path{dashboard/Smart_Banking_Analytics_UCI_Project/}, après refonte.}
+Une anomalie observée sur la vue exécutive illustre l'importance du contexte de filtre. Lorsque le niveau d'études est filtré sur le code UCI 6, les cartes affichent 51 clients, 8 défauts et 43 non-défauts, soit 15,69\,\%. Le donut affichait encore 30\,000 clients, car son ancienne table agrégée \texttt{Default Distribution} ne recevait pas ce filtre. Ses champs ont été rattachés à \texttt{Client Profile} et à la mesure existante du nombre de clients ; les graphiques d'âge et de période ont également été rapprochés du contexte de filtre. Les formules DAX, les requêtes Power Query, le modèle sémantique et les sources n'ont pas été modifiés. La validation structurelle qui suit la palette finale confirme huit pages et 14 tests ciblés réussis.
+\section{Intégration de la solution web}
+\subsection{Architecture de l'application}
+\noindent Le serveur historique se trouve dans \path{src/web/app.py}, tandis que le parcours UCI possède un module API dédié dans \path{src/web/uci_api.py}. Les services de prédiction sont repérés dans \path{src/ml/prediction_service.py} et \path{src/ml/uci_taiwan_service.py}. Les ressources d'interface sont séparées entre \path{web/} et \path{web/uci/}.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[node distance=7mm and 9mm,block/.append style={text width=37mm}]
+\node[block] (w) {Interface web\newline HTML, CSS, JS};
+\node[block,right=of w] (a) {API Python};
+\node[model,below=of a] (m) {Service ML propre\newline au parcours};
+\node[data,below=of w] (d) {Données et\newline historique};
+\draw[arrow] (w) -- node[above,font=\scriptsize]{requête} (a);
+\draw[arrow] (a)--(m);\draw[arrow] (a)--(d);\draw[arrow,dashed] (m.south)--++(0,-0.35)-| (w.west);
+\end{tikzpicture}\caption{Architecture logique de l'application de scoring}\label{fig:webarch}\end{figure}
+La figure~\ref{fig:webarch} est une synthèse des composants présents ; la recette a confirmé les routes et la persistance locale des deux parcours. Les deux parcours doivent charger des artefacts et variables compatibles avec leur propre jeu de données.
+\subsection{Flux opérationnel du scoring et de l'inférence}
+\noindent Le processus associe la sélection d'un client à l'appel du service propre au parcours, puis à la préparation des variables, à l'inférence et à la restitution. La persistance dépend des modalités de la route utilisée. La figure~\ref{fig:sequence} représente ce flux fonctionnel, sans notation de diagramme de séquence UML ni noms d'endpoints supposés.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[node distance=6mm and 7mm,block/.append style={text width=33mm,font=\small}]
+\node[data] (a) {Dossier client et parcours};
+\node[block,right=of a] (b) {API : sélection du service};
+\node[block,right=of b] (c) {Préparation des variables};
+\node[model,below=of c] (d) {Inférence : score et seuil};
+\node[model,left=of d] (e) {Explication SHAP};
+\node[block,left=of e] (f) {Restitution à l'utilisateur};
+\draw[arrow] (a)--(b);\draw[arrow] (b)--(c);\draw[arrow] (c)--(d);\draw[arrow] (d)--(e);\draw[arrow] (e)--(f);
+\end{tikzpicture}\caption{Flux opérationnel d'une évaluation du risque}\label{fig:sequence}\end{figure}
+La figure~\ref{fig:sequence} met en évidence la dépendance du résultat à la préparation des entrées et au modèle du parcours sélectionné. Le service produit une estimation et une classe selon le seuil associé, puis restitue l'explication disponible. La cohérence entre les variables de l'entraînement et de l'inférence est une condition de validité de l'évaluation. Le service vérifie le contrat de variables ; l’interface UCI distingue le score brut et son seuil expérimental, et affiche le statut réel d’enregistrement.
+
+\section{Scénario de démonstration}
+\subsection{Consultation du portefeuille et du client}
+\noindent Le scénario commence sur le tableau de bord UCI, puis conduit vers le portefeuille, les profils clients et l'évaluation du risque. La dernière refonte web, Amethyst Luxe, combine prune, violet, rose et lilas sur un fond clair. Une composition de panneaux de dimensions variées, une hiérarchie typographique et une navigation adaptée structurent la consultation. Les données, services et modèles sont conservés.
+\figslot{uci_dashboard_final.png}{Accueil du parcours UCI, interface Amethyst Luxe}{fig:dash}{Capture de l'accueil dans \path{docs/screenshots/amethyst_luxe_ux_20261222/}.}
+\figslot{client_detail.png}{Consultation individuelle d'un profil UCI}{fig:client}{\path{docs/screenshots/amethyst_luxe_ux_20261222/client_detail.png}.}
+La figure~\ref{fig:dash} correspond à la lecture globale du portefeuille, et la figure~\ref{fig:client} à l'examen individuel. L'interface distingue les statuts observés dans le dataset des estimations du modèle.
+\subsection{Scoring, simulation et restitution}
+\noindent Le parcours synthétique propose le scoring comparatif des trois modèles, les explications SHAP, les calculs financiers et la simulation What-if. Le parcours UCI sépare désormais l'évaluation d'un client existant et la saisie d'un nouveau profil en quatre étapes (profil, finances, paiements, vérification). Les valeurs d'études et de situation matrimoniale affichent les libellés documentés ; les codes non documentés sont accessibles dans les options avancées sans présélection arbitraire. Le changement de parcours masque le résultat précédent.
+% Ne jamais utiliser l'ancien fichier uci_scoring_final.png : il représentait l'historique.
+\IfFileExists{figures/uci_scoring_form.png}{%
+  \figslot{uci_scoring_form.png}{Formulaire de scoring UCI : client existant ou nouveau profil}{fig:score-uci}{Capture « Évaluer un client », interface Amethyst Luxe.}
+}{%
+  % Sans la véritable capture, produire un schéma fonctionnel explicitement identifié,
+  % et non une fausse capture de l'interface.
+  \begin{figure}[!htbp]\centering
+  \begin{tikzpicture}[node distance=6mm and 8mm,block/.append style={text width=43mm}]
+  \node[block] (choix) {Évaluer un client};
+  \node[data,below left=of choix] (ex) {Client existant\\Recherche par référence};
+  \node[data,below right=of choix] (nv) {Nouveau profil\\Profil, finances, paiements, vérification};
+  \node[model,below=29mm of choix] (score) {Estimation RF-B\\Score brut et SHAP};
+  \draw[arrow] (choix)--(ex);
+  \draw[arrow] (choix)--(nv);
+  \draw[arrow] (ex.south) |- (score.west);
+  \draw[arrow] (nv.south) |- (score.east);
+  \end{tikzpicture}
+  \caption{Schéma fonctionnel du parcours de scoring UCI}\label{fig:score-uci}
+  \end{figure}
+}
+\figslot{week7_scoring_three_models.png}{Scoring comparatif historique du parcours synthétique (semaine 7)}{fig:score}{\path{docs/screenshots/week7_scoring_three_models.png}.}
+\figslot{week7_scenario_simulation.png}{Simulation historique d'un scénario synthétique (semaine 7)}{fig:sim}{\path{docs/screenshots/week7_scenario_simulation.png}.}
+La simulation modifie les entrées du modèle et illustre la sensibilité du score, sans garantir l'effet causal d'une action financière. Le parcours UCI fournit un score brut de RF-B et les contributions SHAP ; il ne délivre pas une décision d'octroi.
+\figslot{history.png}{Historique des évaluations UCI}{fig:history}{\path{docs/screenshots/amethyst_luxe_ux_20261222/history.png}.}
+\figslot{model_comparison.png}{Vue de comparaison des performances du modèle UCI}{fig:perf-ui}{\path{docs/screenshots/amethyst_luxe_ux_20261222/model_comparison.png}.}
+La rubrique Performances du modèle présente la synthèse, la matrice de confusion, la comparaison, les indicateurs de qualité et des détails techniques repliables (ROC, précision-rappel et calibration). Les résultats académiques des semaines 8 à 10 restent dans la documentation dédiée : ils ne sont pas mélangés avec le scoring applicatif. Le rapport Power BI est accessible comme projet Desktop local non publié ; il n'est pas présenté comme un rapport Power BI Service embarqué.
+
+\section{Tests, validation et état d'avancement}
+\subsection{Stratégie de vérification}
+\noindent La recette distingue tests automatisés, contrôles de données et artefacts, tests HTTP, vérifications de persistance, validation structurelle des rapports et inspection visuelle. Les résultats les plus récents sont datés.
+\begin{table}[!htbp]\centering\caption{Progression de la recette automatisée en décembre 2026}\label{tab:tests}
+\begin{tabularx}{\linewidth}{@{}lrrrY@{}}\toprule
+Date & Réussis & Échecs & Ignorés & Contexte\\\midrule
+19 déc. & 62 & 5 & 6 & Connexion PostgreSQL et assertions BI\\
+20 déc. & 73 & 0 & 0 & Recette PostgreSQL, API et BI\\
+21 déc. & 76 & 0 & 0 & Corrections formulaire et persistance\\
+22 déc. & 80 & 0 & 8 & Refonte web finale, contrôles ciblés\\\bottomrule
+\end{tabularx}\end{table}
+Les sept avertissements du dernier lancement concernent les dépréciations liées à xlrd et SHAP. Les huit tests ignorés ne sont pas comptés comme des réussites. Le compte rendu disponible ne donne pas leur motif individuel ; leur justification dans le journal pytest reste à joindre avant de présenter cette recette comme entièrement documentée. Le contrôle PostgreSQL du 20 décembre a toutefois établi l'accès à la base et aux vues, et celui du 21 a confirmé la persistance des deux parcours par création, lecture par UUID et suppression des seules évaluations de test.
+\subsection{Réalisations par domaine}
+\begin{table}[!htbp]\centering\caption{Synthèse des réalisations et preuves de recette au 22 décembre}\label{tab:progress}
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}YY@{}}\toprule
+Domaine & Réalisation & Preuve rapportée\\\midrule
+Data Engineering & Deux ETL séparés, données préparées & Contrôles qualité, 50\,000 et 30\,000 profils\\
+Machine Learning & LR historique et RF-B candidat, expériences S8--S10 & Métriques OOF, seuils, manifestes et SHA-256\\
+PostgreSQL & Tables, vues et historique & PostgreSQL 18.4, 14 et 18 vues alimentées\\
+Power BI & 6 pages synthétiques et 8 pages UCI & Actualisation manuelle et validation structurelle\\
+Application & Scoring, SHAP, simulation synthétique & Routes HTTP 200, tests et persistance vérifiée\\
+Qualité logicielle & Suite automatisée et refontes documentées & 80 tests réussis, 8 ignorés au dernier lancement\\\bottomrule
+\end{tabularx}\end{table}
+La recette visuelle du parcours UCI a été effectuée dans Microsoft Edge en mode automatisé. Les illustrations récentes documentent l'interface Amethyst Luxe ; les captures historiques du parcours synthétique sont identifiées par leur période de réalisation. Cette recette confirme le fonctionnement du démonstrateur dans l'environnement contrôlé, sans constituer une certification de déploiement bancaire.
+\subsection{Versionnement et traçabilité}
+\noindent Le dernier commit identifié lors de l'audit du 18 décembre était \texttt{94e21bb}, branche \path{feature/uci-taiwan-validation}. Les ajouts des semaines 9--10, les refontes et rapports ultérieurs sont documentés dans le dépôt de travail. Aucun commit ou push final n'est attesté par les bilans fournis. Les sauvegardes pré-refonte et les index de figures conservent les états précédents.
+\section{Difficultés rencontrées et réponses apportées}
+\begin{table}[!htbp]\centering\caption{Difficultés constatées et solutions mises en œuvre}\label{tab:difficulties}
+\begin{tabularx}{\linewidth}{@{}YYY@{}}\toprule
+Enjeu & Réponse & Résultat ou enseignement\\\midrule
+Traçabilité de la cible synthétique & Extension UCI publique indépendante & Deux populations et modèles séparés\\
+Déséquilibre et erreurs & Seuils internes, F1/F2, AP et FPR & Arbitrage précision-rappel explicite\\
+Profils dupliqués & Validation groupée imbriquée & Pas de profil identique partagé entre plis externes S10\\
+PostgreSQL inaccessible lors du premier diagnostic & Vérification du service et du port 5432 & Vues alimentées, documentation corrigée\\
+KPI Power BI incohérents sous filtre & Correction des bindings visuels UCI & Même contexte de filtre que les cartes\\
+Serveur web ancien / route inconnue & Contrôle de version API et interface, port configurable & Diagnostic visible sans masquer la discordance\\
+Formulaire et persistance & Contraintes de saisie ajustées, message lié au statut réel & Tests de régression dédiés\\\bottomrule
+\end{tabularx}\end{table}
+Les corrections ont été effectuées sans modifier les datasets ni remplacer les artefacts ML, conformément à la séparation des responsabilités. Les résultats expérimentaux et les captures historiques sont conservés.
+\section{Conclusion}
+\noindent La recette technique, les vérifications de données, les rapports Power BI et la refonte web concrétisent les travaux Data et IA en un démonstrateur académique fonctionnel. Les huit tests ignorés et l'absence de validation externe indépendante restent explicitement distingués des réussites.
+
+
+\unnumchapter{Conclusion générale et perspectives}
+\noindent Le projet Smart Banking Analytics concrétise une chaîne complète d'analyse du risque de crédit, depuis l'audit et la préparation des données jusqu'à la restitution décisionnelle et prédictive. Le premier parcours, synthétique, a fourni le socle relationnel, la préparation financière, le scoring comparatif et la calibration. Le second, fondé sur des observations publiques UCI Taiwan, a permis de renforcer la traçabilité de la source et d'étudier les protocoles groupés, la sélection des seuils, les variables temporelles et les méthodes d'explicabilité.
+
+La régression logistique calibrée synthétique atteint une ROC-AUC historique de 0,7033 et un rappel de 52,07\,\%. RF-B, sur les données de développement UCI, atteint une ROC-AUC de 0,7852 ; sa politique de rappel sous contrainte donne 63,23\,\% de rappel et 19,76\,\% de FPR, tandis que le réglage orienté F1 améliore l'équilibre des classes prédites (79,30\,\% d'exactitude, 53,14\,\% de précision et 54,80\,\% de F1). Les différentes populations et protocoles interdisent d'interpréter cet écart comme un gain sur les emprunteurs marocains. Les optimisations complémentaires n'établissent pas de supériorité robuste et simultanée justifiant de remplacer RF-B.
+
+Le projet articule ainsi la qualité des données, la rigueur de l'évaluation et la compréhension des résultats. PostgreSQL, les deux rapports Power BI et les interfaces web dédiées facilitent la démonstration des indicateurs, des scores et des facteurs SHAP. Les contrôles automatisés et la recette locale ont consolidé l'intégration ; le prototype reste une aide pédagogique à l'analyse et non une décision de crédit opérationnelle.
+
+\section*{Perspectives d'amélioration}
+La priorité scientifique est une validation sur une population et une période représentatives, à partir d'un test jamais consulté. Des historiques plus riches et mieux datés permettraient notamment d'étudier les défauts sans retard préalable et la stabilité des estimations. Une calibration sur une population cible, une analyse d'équité, la définition des coûts d'erreurs et le suivi de dérive compléteraient la sélection des seuils. Sur le plan technique, le verrouillage des dépendances de recherche, la clôture des tests ignorés et le versionnement final renforceront la reproductibilité. Une éventuelle mise en production nécessiterait en outre des garanties de sécurité, de protection des données et de supervision humaine.
+\clearpage
+\renewcommand{\bibname}{Références bibliographiques}
+\addcontentsline{toc}{chapter}{Références bibliographiques}
+\begin{thebibliography}{99}
+\bibitem{breiman} L. Breiman, « Random Forests », \textit{Machine Learning}, vol. 45, p. 5--32, 2001, doi: 10.1023/A:1010933404324.
+\bibitem{xgboost} T. Chen et C. Guestrin, « XGBoost: A Scalable Tree Boosting System », dans \textit{Proc. ACM SIGKDD}, 2016, p. 785--794, doi: 10.1145/2939672.2939785.
+\bibitem{saito} T. Saito et M. Rehmsmeier, « The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets », \textit{PLOS ONE}, vol. 10, n° 3, e0118432, 2015, doi: 10.1371/journal.pone.0118432.
+\bibitem{shap} S. M. Lundberg et S.-I. Lee, « A Unified Approach to Interpreting Model Predictions », \textit{Advances in Neural Information Processing Systems}, vol. 30, 2017. [En ligne]. \url{https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html}. Consulté le 16 décembre 2026.
+\bibitem{uci} I.-C. Yeh, \textit{Default of Credit Card Clients}, UCI Machine Learning Repository, 2016. [En ligne]. \url{https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients}. Consulté le 16 décembre 2026.
+
+\bibitem{yeh2009} I.-C. Yeh et C.-H. Lien, « The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients », \textit{Expert Systems with Applications}, vol. 36, n° 2, p. 2473--2480, 2009. \url{https://doi.org/10.1016/j.eswa.2007.12.020}.
+\bibitem{lightgbm} G. Ke et al., « LightGBM: A Highly Efficient Gradient Boosting Decision Tree », \textit{Advances in Neural Information Processing Systems}, vol. 30, 2017. \url{https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}.
+\bibitem{catboost} L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush et A. Gulin, « CatBoost: unbiased boosting with categorical features », \textit{Advances in Neural Information Processing Systems}, vol. 31, 2018. \url{https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html}.
+\bibitem{optuna} T. Akiba, S. Sano, T. Yanase, T. Ohta et M. Koyama, « Optuna: A Next-generation Hyperparameter Optimization Framework », 2019. \url{https://arxiv.org/abs/1907.10902}.
+\bibitem{niculescu} A. Niculescu-Mizil et R. Caruana, « Predicting good probabilities with supervised learning », \textit{Proceedings of the 22nd International Conference on Machine Learning}, 2005, p. 625--632. \url{https://doi.org/10.1145/1102351.1102430}.
+\bibitem{sklearn} F. Pedregosa et al., « Scikit-learn: Machine Learning in Python », \textit{Journal of Machine Learning Research}, vol. 12, p. 2825--2830, 2011. \url{https://www.jmlr.org/papers/v12/pedregosa11a.html}.
+\end{thebibliography}
+
+\section*{Sources internes du projet}
+\begingroup\small
+Les résultats et états techniques sont documentés par les audits du 16 au 22 décembre 2026, les rapports d'expérimentation, les fichiers de métriques et les comptes rendus de recette. Les références internes ci-dessous permettent de retracer les protocoles et les artefacts associés dans le dépôt du projet.
+\begin{itemize}
+\item \path{reports/week5/model_selection_validation.csv} et \path{reports/week5/final_test_metrics.csv}.
+\item \path{data/processed/uci_taiwan/quality_report.json}, \path{reports/week8/uci_taiwan/source_audit.json}, \path{reports/week8/uci_taiwan/feature_catalog.csv}, \path{reports/week8/uci_taiwan/numeric_summary.csv}.
+\item \path{reports/week8/uci_taiwan/FINAL_EXPERIMENT_REPORT.md}, \path{reports/week8/uci_taiwan/advanced/ADVANCED_OPTIMIZATION_REPORT.md}, \path{reports/week8/uci_taiwan/rf_b_calibration/RF_B_CALIBRATION_REPORT.md}.
+\item \path{reports/week9/uci_taiwan/WEEK9_FINAL_OPTIMIZATION_REPORT.md} et \path{reports/week9/uci_taiwan/extended_optimization/WEEK9_EXTENDED_OPTIMIZATION_REPORT.md}.
+\item \path{reports/week10/uci_taiwan/targeted_optimization/WEEK10_TARGETED_OPTIMIZATION_REPORT.md}.
+\item \path{docs/FINAL_HANDOFF_2026-12-20.md}, \path{docs/FINAL_REHEARSAL_2026-12-21.md}, \path{docs/POWERBI_UCI_REDESIGN_2026-12-21.md}.
+\item \path{docs/uci_campaigns_academic.md}, \path{docs/amethyst_luxe_ux_2026-12-22.md}, \path{rapport_figures/final/FIGURES_INDEX.md}.
+\end{itemize}
+
+\endgroup
+\appendix
+% Trois annexes autonomes : données, résultats et traçabilité.
+\titleformat{\chapter}[hang]{\normalfont\bfseries\fontsize{19}{23}\selectfont\color{banknavy}}{Annexe \thechapter}{0.6em}{}
+\chapter{Dictionnaire et préparation des données UCI}
+\markboth{Annexe A | Données UCI}{}
+\begin{table}[!htbp]\centering\caption{Dictionnaire des variables sources UCI}\label{tab:dict}
+\small\begin{tabularx}{\linewidth}{@{}L{4.7cm}Yr@{}}\toprule
+Variables & Signification & Nombre\\\midrule
+\texttt{LIMIT\_BAL} & Limite de crédit en TWD & 1\\
+\texttt{AGE} & Âge en années & 1\\
+\texttt{SEX} & Code de sexe & 1\\
+\texttt{EDUCATION} & Niveau d'études (codes distincts 0 à 6) & 1\\
+\texttt{MARRIAGE} & Situation matrimoniale & 1\\
+\texttt{PAY\_0}, \texttt{PAY\_2} à \texttt{PAY\_6} & Statuts de remboursement, septembre à avril 2005 ; aucune colonne PAY\_1 & 6\\
+\texttt{BILL\_AMT1} à \texttt{BILL\_AMT6} & Factures mensuelles, TWD & 6\\
+\texttt{PAY\_AMT1} à \texttt{PAY\_AMT6} & Paiements mensuels, TWD & 6\\\midrule
+Prédicteurs bruts & & 23\\
+\texttt{ID}, \texttt{TARGET} & Identifiant et cible, exclus du modèle & 2\\\bottomrule
+\end{tabularx}\end{table}
+\begin{table}[!htbp]\centering\caption{Groupes des 44 variables dérivées déterministes}
+\small\begin{tabularx}{\linewidth}{@{}L{5.6cm}Yr@{}}\toprule
+Groupe & Calcul & Nombre\\\midrule
+Factures rapportées à la limite & Six ratios et statistiques moyenne, maximum, écart-type & 9\\
+Paiements rapportés à la limite & Six ratios mensuels & 6\\
+Paiement sur facture de même indice & Six ratios descriptifs & 6\\
+Agrégats de paiement & Somme et moyenne sur limite ; somme sur somme des factures & 3\\
+Retards & Nombre, maximum positif, dernier positif, différence dernier--ancien, indicateur & 5\\
+Variations des factures & Cinq différences et cinq ratios de variation & 10\\
+Variations des paiements & Cinq différences mensuelles & 5\\\midrule
+Total dérivé & $23+44=67$ entrées avant encodage & 44\\\bottomrule
+\end{tabularx}\end{table}
+Les dénominateurs de valeur absolue inférieure ou égale à 1 sont traités comme manquants. Imputation et encodage sont ajustés dans les plis d'entraînement.
+
+\chapter{Protocoles et résultats expérimentaux complémentaires}
+\markboth{Annexe B | Résultats ML}{}
+\begin{table}[!htbp]\centering\caption{Matrices de confusion agrégées de RF-B suivant le protocole OOF UCI}
+\small\begin{tabular}{lrrrr}\toprule
+Protocole & TN & FP & FN & TP\\\midrule
+S8 imbriquée groupée & 15\,045 & 3\,646 & 1\,985 & 3\,324\\
+S9 rappel sous FPR & 14\,997 & 3\,694 & 1\,952 & 3\,357\\
+S9 étendue / S10 & 16\,020 & 2\,671 & 2\,297 & 3\,012\\\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize\textit{Note.} Les comptes regroupent les prédictions OOF des plis externes sur les 24\,000 observations de développement. Ils ne proviennent pas du holdout historique de 6\,000 observations.\end{minipage}\end{table}
+\begin{table}[!htbp]\centering\caption{Comparaison S9 étendue, F1 sous contrainte FPR, moyennes externes}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}\toprule
+Candidat & Acc. & Préc. & Rappel & F1 & AUC & FPR\\\midrule
+RF-B & 0,7930 & 0,5314 & 0,5673 & 0,5480 & 0,7852 & 0,1429\\
+Random Forest & 0,7943 & 0,5345 & 0,5540 & 0,5436 & 0,7843 & 0,1374\\
+LightGBM & 0,7840 & 0,5104 & 0,5898 & 0,5470 & 0,7877 & 0,1608\\
+XGBoost & 0,7968 & 0,5405 & 0,5508 & 0,5451 & 0,7874 & 0,1333\\
+CatBoost & 0,7883 & 0,5213 & 0,5711 & 0,5438 & 0,7858 & 0,1500\\
+BestBase + MI & 0,7935 & 0,5321 & 0,5598 & 0,5453 & 0,7827 & 0,1401\\
+BestBase + RFE & 0,7941 & 0,5342 & 0,5596 & 0,5460 & 0,7849 & 0,1393\\
+BestBase + SHAP & 0,7851 & 0,5127 & 0,5817 & 0,5449 & 0,7860 & 0,1571\\
+Stacking & 0,7960 & 0,5384 & 0,5596 & 0,5481 & 0,7883 & 0,1369\\
+Vote égal & 0,7902 & 0,5394 & 0,5515 & 0,5354 & 0,7884 & 0,1419\\
+Vote pondéré & 0,7944 & 0,5343 & 0,5670 & 0,5494 & 0,7881 & 0,1410\\\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize\textit{Note.} Les métriques sont les moyennes des trois plis externes. Elles peuvent différer légèrement des valeurs recalculées à partir d'une matrice de confusion agrégée.\end{minipage}\end{table}
+Le vote égal a dépassé la contrainte de FPR sur un pli externe. Le meilleur F1 du vote pondéré ne présente pas de gain robuste. Les budgets d'optimisation sont de cinq essais par famille et par pli (61 essais terminés dans la campagne étendue), et de deux essais par famille et par pli pour la campagne de semaine 10 (24 essais terminés).
+\begin{table}[!htbp]\centering\caption{Erreurs sur le segment sans retard positif, S10, comptes agrégés}
+\small\begin{tabular}{lrrrrr}\toprule
+Modèle & TN & FP & FN & TP & Rappel moyen\\\midrule
+RF-B & 13\,928 & 138 & 1\,754 & 76 & 4,15\%\\
+RF deux experts & 12\,798 & 1\,268 & 1\,478 & 352 & 19,30\%\\
+LightGBM global & 13\,651 & 415 & 1\,673 & 157 & 8,57\%\\
+LightGBM deux experts & 11\,921 & 2\,145 & 1\,307 & 523 & 28,76\%\\\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize\textit{Note.} Les comptes de classification sont agrégés ; le rappel est la moyenne calculée sur les plis externes. Les résultats de cette analyse segmentée restent expérimentaux.\end{minipage}\end{table}
+Les rappels sont les moyennes des plis ; les comptes sont agrégés. Les modèles experts ne sont pas activés.
+
+\chapter{Traçabilité, explicabilité et reproductibilité}
+\markboth{Annexe C | Traçabilité}{}
+\section*{Contrats d’inférence et explicabilité}
+\begin{table}[!htbp]\centering\caption{Contrats d'inférence des modèles de référence}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}YY@{}}\toprule
+Propriété & Synthétique & UCI\\\midrule
+Artefact & \path{models/week5/final_model.joblib} & \path{models/uci_taiwan/final_candidate/uci_rf_b_calibrated_candidate.joblib}\\
+Modèle & Régression logistique & Random Forest RF-B\\
+Calibration & Sigmoid & Aucune, score brut\\
+Variables & 12 & 67 avant transformation\\
+Seuil embarqué & 0,225 & 0,2373774253\\
+Explication & PermutationExplainer & TreeExplainer\\
+Statut & Modèle du parcours synthétique & Candidat expérimental du démonstrateur UCI\\\bottomrule
+\end{tabularx}\end{table}
+\noindent Empreintes SHA-256 vérifiées lors de la recette du 19 décembre :
+\begin{itemize}
+\item Synthétique : \path{8c48cf6c2aff87fce02f1397a720e45d7b718f3236aaa1c99808f16193812906}
+\item UCI RF-B : \path{6624e62792fcc4bdce0663b0fa70bac02cda55ac859d72c6f8a884e55a71f3bf}
+\end{itemize}
+RF-B est un modèle régularisé. Les sorties sont évaluées par discrimination, calibration et classement au seuil. SHAP restitue les contributions à la sortie expliquée, pas des effets causaux ni une justification réglementaire de décision de crédit. L'étude UCI de semaine 8 met en avant les variables \path{latest_positive_delay_months}, \path{positive_delay_month_count}, \path{max_positive_delay_months} et \path{any_delay_indicator}, dont les importances moyennes absolues rapportées sont respectivement 0,0205, 0,0186, 0,0159 et 0,0136. Ce classement est propre au modèle et à l'échantillon expliqués.
+
+\section*{Environnement et recette}
+\begin{table}[!htbp]\centering\caption{Versions relevées dans l'environnement local le 19 décembre 2026}
+\small\begin{tabular}{lrlr}\toprule
+Technologie & Version & Technologie & Version\\\midrule
+Python & 3.11.9 & NumPy & 2.4.6\\
+pandas & 3.1.2 & scikit-learn & 1.9.1\\
+XGBoost & 3.2.0 & LightGBM & 4.7.0\\
+CatBoost & 1.2.10 & SHAP & 0.51.0\\
+Optuna & 5.1.0 & SQLAlchemy & 2.1.9\\
+psycopg & 3.3.9 & Matplotlib & 3.11.2\\
+Seaborn & 0.13.2 & pytest & 8.4.2\\
+imbalanced-learn & 0.14.2 & PostgreSQL (20 déc.) & 18.4\\\bottomrule
+\end{tabular}\end{table}
+\noindent Le contrôle \texttt{pip check} du 19 décembre n'indiquait aucune dépendance cassée. La couverture des manifestes par les dépendances de recherche doit être consolidée. Le serveur local est lancé depuis le dépôt par :
+\begin{lstlisting}[language=bash,numbers=none]
+.\.venv\Scripts\python.exe -B -m src.web.app
+\end{lstlisting}
+La version UI/API de la refonte est \texttt{amethyst-luxe-2026-12-22}. Le contrôle de version \path{/api/uci/version} signale une instance ancienne. PostgreSQL utilise le port 5432. Les rapports Power BI se consultent dans Desktop. Pour relancer la suite :
+\begin{lstlisting}[language=bash,numbers=none]
+.\.venv\Scripts\python.exe -m pytest -q
+\end{lstlisting}
+\section*{Inventaire des illustrations et provenance}
+\noindent Les graphiques scientifiques s'appuient sur les résultats archivés ; les captures des interfaces sont associées à leur version. Les illustrations synthétiques historiques conservent leur provenance de semaine 7.
+\begin{table}[!htbp]\centering\small\caption{Provenance des illustrations du rapport}
+\begin{tabularx}{\linewidth}{@{}L{4.1cm}Y@{}}\toprule
+Illustrations & Provenance documentaire\\\midrule
+Calibration synthétique & \path{reports/week5/calibration_validation.png}\\
+Courbes ROC et PR UCI & \path{reports/week9/uci_taiwan/figures/roc_pr_outer.png}\\
+SHAP global, scoring et simulation synthétiques & Captures historiques de semaine 7, \path{docs/screenshots/}.\\
+Interfaces UCI : accueil, client, historique, SHAP, comparaison & Captures Amethyst Luxe, \path{docs/screenshots/amethyst_luxe_ux_20261222/}.\\
+\IfFileExists{figures/uci_scoring_form.png}{Formulaire UCI & Capture de la page « Évaluer un client », interface Amethyst Luxe.}{Parcours de scoring UCI & Schéma fonctionnel fondé sur le parcours décrit au chapitre~6.}\\
+Power BI synthétique et UCI & Captures des projets Desktop locaux après actualisation.\\\bottomrule
+\end{tabularx}\end{table}
+\noindent Les index de figures et les archives du projet assurent le rapprochement des illustrations avec les rapports d'expérimentation et les captures historiques.
+\end{document}

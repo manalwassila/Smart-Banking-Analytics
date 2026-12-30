@@ -1,0 +1,33 @@
+table 'Portfolio Summary'
+	lineageTag: ac69fd42-91af-458e-8f69-9bbff1f9baf7
+
+	column 'Effectif clients'
+		dataType: int64
+		lineageTag: e98c2876-95af-4e01-8965-d46df82a2a41
+		summarizeBy: sum
+		sourceColumn: clients
+
+	column 'Défauts observés'
+		dataType: int64
+		lineageTag: 6f7841e7-2f5b-410e-bcc8-e76bc436136f
+		summarizeBy: sum
+		sourceColumn: defaults
+
+	column 'Taux de défaut par tranche de crédit'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 3abcc05d-984c-4a2d-9bae-45e263612cf1
+		summarizeBy: sum
+		sourceColumn: default_rate
+
+	partition 'Portfolio Summary' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_portfolio"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

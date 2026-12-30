@@ -1,0 +1,23 @@
+feature,definition,availability,formula
+CREDIT_TYPE,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+AMOUNT_REQUESTED_MAD,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+CREDIT_TERM_MONTHS,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+MONTHLY_INCOME_MAD,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+MONTHLY_EXPENSES_MAD,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+EXISTING_DEBT_MAD,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+OTHER_MONTHLY_PAYMENTS_MAD,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+SAVINGS_MAD,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+AVG_ACCOUNT_BALANCE_MAD,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+INCOME_SOURCE,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+MONTHLY_FAMILY_EXPENSES_MAD,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+ADDITIONAL_MONTHLY_INCOME_MAD,Feature baseline du modèle semaine 5,Disponible selon hypothèse du dictionnaire; sans horodatage as-of,champ source
+HOUSEHOLD_INCOME_MAD,"Calcul dérivé de champs de la allowlist A; aucun taux hypothétique, division par zéro => NaN",Même hypothèse de disponibilité que les entrées A,formule documentée dans src/ml_optimization/run_optimization.py
+TOTAL_COMMITMENTS_MAD,"Calcul dérivé de champs de la allowlist A; aucun taux hypothétique, division par zéro => NaN",Même hypothèse de disponibilité que les entrées A,formule documentée dans src/ml_optimization/run_optimization.py
+DISPOSABLE_INCOME_MAD,"Calcul dérivé de champs de la allowlist A; aucun taux hypothétique, division par zéro => NaN",Même hypothèse de disponibilité que les entrées A,formule documentée dans src/ml_optimization/run_optimization.py
+DEBT_TO_HOUSEHOLD_INCOME,"Calcul dérivé de champs de la allowlist A; aucun taux hypothétique, division par zéro => NaN",Même hypothèse de disponibilité que les entrées A,formule documentée dans src/ml_optimization/run_optimization.py
+COMMITMENTS_TO_HOUSEHOLD_INCOME,"Calcul dérivé de champs de la allowlist A; aucun taux hypothétique, division par zéro => NaN",Même hypothèse de disponibilité que les entrées A,formule documentée dans src/ml_optimization/run_optimization.py
+LOAN_TO_ANNUAL_HOUSEHOLD_INCOME,"Calcul dérivé de champs de la allowlist A; aucun taux hypothétique, division par zéro => NaN",Même hypothèse de disponibilité que les entrées A,formule documentée dans src/ml_optimization/run_optimization.py
+SAVINGS_TO_LOAN,"Calcul dérivé de champs de la allowlist A; aucun taux hypothétique, division par zéro => NaN",Même hypothèse de disponibilité que les entrées A,formule documentée dans src/ml_optimization/run_optimization.py
+BALANCE_TO_HOUSEHOLD_INCOME,"Calcul dérivé de champs de la allowlist A; aucun taux hypothétique, division par zéro => NaN",Même hypothèse de disponibilité que les entrées A,formule documentée dans src/ml_optimization/run_optimization.py
+ADDITIONAL_INCOME_SHARE,"Calcul dérivé de champs de la allowlist A; aucun taux hypothétique, division par zéro => NaN",Même hypothèse de disponibilité que les entrées A,formule documentée dans src/ml_optimization/run_optimization.py
+EXPENSE_TO_HOUSEHOLD_INCOME,"Calcul dérivé de champs de la allowlist A; aucun taux hypothétique, division par zéro => NaN",Même hypothèse de disponibilité que les entrées A,formule documentée dans src/ml_optimization/run_optimization.py

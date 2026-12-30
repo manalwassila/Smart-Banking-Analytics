@@ -80,20 +80,22 @@ try {
         $metadataFailures | ForEach-Object { [Console]::Error.WriteLine($_) }
         exit 1
     }
-    $calculatedTableNames = @('S6 Model Comparison Validation', 'S6 Calibration Validation', 'S6 SHAP Global')
-    foreach ($name in $calculatedTableNames) {
-        $table = $database.Model.Tables.Find($name)
-        if (-not $table) { throw "Required calculated table '$name' is missing" }
-        if ($table.Partitions.Count -ne 1 -or $table.Partitions[0].Source.GetType().Name -ne 'CalculatedPartitionSource') {
-            throw "Table '$name' must have exactly one CalculatedPartitionSource partition"
-        }
-        foreach ($column in $table.Columns) {
-            $sourceName = [string]$column.SourceColumn
-            if ($sourceName.StartsWith('[') -and $sourceName.EndsWith(']')) {
-                $sourceName = $sourceName.Substring(1, $sourceName.Length - 2)
+    if ($env:SBA_MODEL_PROFILE -ne 'uci') {
+        $calculatedTableNames = @('S6 Model Comparison Validation', 'S6 Calibration Validation', 'S6 SHAP Global')
+        foreach ($name in $calculatedTableNames) {
+            $table = $database.Model.Tables.Find($name)
+            if (-not $table) { throw "Required calculated table '$name' is missing" }
+            if ($table.Partitions.Count -ne 1 -or $table.Partitions[0].Source.GetType().Name -ne 'CalculatedPartitionSource') {
+                throw "Table '$name' must have exactly one CalculatedPartitionSource partition"
             }
-            if ($sourceName -cne [string]$column.Name) {
-                throw "Calculated table column '$name'.'$($column.Name)' has mismatched sourceColumn '$($column.SourceColumn)'"
+            foreach ($column in $table.Columns) {
+                $sourceName = [string]$column.SourceColumn
+                if ($sourceName.StartsWith('[') -and $sourceName.EndsWith(']')) {
+                    $sourceName = $sourceName.Substring(1, $sourceName.Length - 2)
+                }
+                if ($sourceName -cne [string]$column.Name) {
+                    throw "Calculated table column '$name'.'$($column.Name)' has mismatched sourceColumn '$($column.SourceColumn)'"
+                }
             }
         }
     }
@@ -189,6 +191,7 @@ def validate(model_folder: Path, powerbi_bin: Path) -> subprocess.CompletedProce
     env = os.environ.copy()
     env["SBA_MODEL_FOLDER"] = str(model_folder.resolve())
     env["SBA_POWERBI_BIN"] = str(powerbi_bin.resolve())
+    env["SBA_MODEL_PROFILE"] = "uci" if "uci" in str(model_folder).lower() else "synthetic"
     return subprocess.run(
         [powershell, "-NoProfile", "-Command", POWERSHELL_VALIDATION],
         cwd=ROOT,

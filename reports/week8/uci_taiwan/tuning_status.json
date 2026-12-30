@@ -1,0 +1,22 @@
+{
+  "status": "advanced_development_optimization_completed",
+  "initial_randomized_search": {
+    "status": "manually_interrupted_without_checkpointed_fits",
+    "confirmed_oom": false,
+    "confirmed_memory_saturation": false
+  },
+  "advanced_search": {
+    "grouped_cv_folds": 3,
+    "threads_per_fit": 1,
+    "lightgbm_optuna_trials": 10,
+    "randomforest_optuna_distinct_completed_trials": 2,
+    "xgboost_optuna_trials": 5,
+    "gridsearchcv_configs": 3,
+    "randomizedsearchcv_configs": 3,
+    "targeted_logistic_histgb_extratrees_configs": 6
+  },
+  "selection_metric": "average_precision",
+  "new_run_used_historical_holdout": false,
+  "integration_or_activation": false,
+  "report": "advanced/ADVANCED_OPTIMIZATION_REPORT.md"
+}

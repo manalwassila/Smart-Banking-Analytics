@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ee29f7f9959751689cb9",
+  "position": {
+    "x": 1080,
+    "y": 225,
+    "z": 1,
+    "height": 325,
+    "width": 790,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Financial Period Summary"
+                    }
+                  },
+                  "Property": "Défaut le mois suivant"
+                }
+              },
+              "queryRef": "Financial Period Summary.Défaut le mois suivant",
+              "nativeQueryRef": "Défaut le mois suivant",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Financial Period Summary"
+                        }
+                      },
+                      "Property": "Montant moyen facturé (TWD)"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(Financial Period Summary.Montant moyen facturé (TWD))",
+              "nativeQueryRef": "Average of Montant moyen facturé (TWD)",
+              "active": true
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Financial Period Summary"
+                        }
+                      },
+                      "Property": "Montant moyen remboursé (TWD)"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(Financial Period Summary.Montant moyen remboursé (TWD))",
+              "nativeQueryRef": "Average of Montant moyen remboursé (TWD)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Montants selon le défaut'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

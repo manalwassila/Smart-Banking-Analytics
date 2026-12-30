@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7d122618b66b5b82b03b",
+  "position": {
+    "x": 260,
+    "y": 225,
+    "z": 0,
+    "height": 220,
+    "width": 790,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Nombre de clients"
+                }
+              },
+              "queryRef": "Key Measures.Nombre de clients",
+              "nativeQueryRef": "Nombre de clients",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Cas OOF RF-B brut"
+                }
+              },
+              "queryRef": "Key Measures.Cas OOF RF-B brut",
+              "nativeQueryRef": "Cas OOF RF-B brut",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "ROC-AUC OOF global RF-B brut"
+                }
+              },
+              "queryRef": "Key Measures.ROC-AUC OOF global RF-B brut",
+              "nativeQueryRef": "ROC-AUC OOF global RF-B brut",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Average Precision OOF global RF-B brut"
+                }
+              },
+              "queryRef": "Key Measures.Average Precision OOF global RF-B brut",
+              "nativeQueryRef": "Average Precision OOF global RF-B brut",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Indicateurs RF-B et portefeuille'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

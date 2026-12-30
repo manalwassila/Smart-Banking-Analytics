@@ -1,0 +1,274 @@
+{
+  "protocol": "development only; prior 6,000-row holdout excluded from all fit/scoring; grouped by exact 23 source predictors",
+  "development_rows": 24000,
+  "locked_holdout_rows_excluded": 6000,
+  "profile_group_count_in_full_source": 29944,
+  "rows_in_duplicate_profiles_beyond_first": 56,
+  "duplicate_profile_group_count": 52,
+  "duplicate_groups_crossing_old_partitions": 30,
+  "observations_in_crossing_groups": 63,
+  "crossing_group_examples": [
+    {
+      "profile_hash": "9730642481632903932",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "locked_holdout"
+      ]
+    },
+    {
+      "profile_hash": "16547898516181679994",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "threshold_validation"
+      ]
+    },
+    {
+      "profile_hash": "3835652444889425538",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "calibration"
+      ]
+    },
+    {
+      "profile_hash": "3506363746561805448",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "locked_holdout"
+      ]
+    },
+    {
+      "profile_hash": "648968030359020173",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "threshold_validation"
+      ]
+    },
+    {
+      "profile_hash": "2175990280752655636",
+      "n_rows": 3,
+      "old_partitions": [
+        "train",
+        "calibration"
+      ]
+    },
+    {
+      "profile_hash": "4897745612757623315",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "locked_holdout"
+      ]
+    },
+    {
+      "profile_hash": "15945410616610592145",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "locked_holdout"
+      ]
+    },
+    {
+      "profile_hash": "13605137148361320851",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "calibration"
+      ]
+    },
+    {
+      "profile_hash": "11116345392253264668",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "calibration"
+      ]
+    },
+    {
+      "profile_hash": "2470962475927466402",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "calibration"
+      ]
+    },
+    {
+      "profile_hash": "2181344827153087030",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "locked_holdout"
+      ]
+    },
+    {
+      "profile_hash": "12003699096990075956",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "locked_holdout"
+      ]
+    },
+    {
+      "profile_hash": "4006583248230316225",
+      "n_rows": 2,
+      "old_partitions": [
+        "calibration",
+        "threshold_validation"
+      ]
+    },
+    {
+      "profile_hash": "8204994291055775681",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "calibration"
+      ]
+    },
+    {
+      "profile_hash": "1356543352462218573",
+      "n_rows": 3,
+      "old_partitions": [
+        "train",
+        "threshold_validation"
+      ]
+    },
+    {
+      "profile_hash": "4466333736746414287",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "calibration"
+      ]
+    },
+    {
+      "profile_hash": "7321185942707539790",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "threshold_validation"
+      ]
+    },
+    {
+      "profile_hash": "5504602888670346064",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "threshold_validation"
+      ]
+    },
+    {
+      "profile_hash": "12921949324732616654",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "calibration"
+      ]
+    },
+    {
+      "profile_hash": "7962516623715453006",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "threshold_validation"
+      ]
+    },
+    {
+      "profile_hash": "14862387476205528796",
+      "n_rows": 2,
+      "old_partitions": [
+        "threshold_validation",
+        "locked_holdout"
+      ]
+    },
+    {
+      "profile_hash": "10725251324321690208",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "locked_holdout"
+      ]
+    },
+    {
+      "profile_hash": "7844707931151675747",
+      "n_rows": 3,
+      "old_partitions": [
+        "train",
+        "locked_holdout"
+      ]
+    },
+    {
+      "profile_hash": "7784957957383791459",
+      "n_rows": 2,
+      "old_partitions": [
+        "train",
+        "locked_holdout"
+      ]
+    }
+  ],
+  "new_folds": [
+    {
+      "fold": 1,
+      "train_rows": 16000,
+      "validation_rows": 8000,
+      "train_prevalence": 0.2211875,
+      "validation_prevalence": 0.22125,
+      "profile_group_overlap": 0
+    },
+    {
+      "fold": 2,
+      "train_rows": 15999,
+      "validation_rows": 8001,
+      "train_prevalence": 0.22120132508281767,
+      "validation_prevalence": 0.22122234720659917,
+      "profile_group_overlap": 0
+    },
+    {
+      "fold": 3,
+      "train_rows": 16001,
+      "validation_rows": 7999,
+      "train_prevalence": 0.2212361727392038,
+      "validation_prevalence": 0.22115264408051005,
+      "profile_group_overlap": 0
+    }
+  ],
+  "features_used_for_group_identity": [
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "target_used_for_group_identity": false,
+  "threads": 1,
+  "versions": {
+    "python": "3.11.9",
+    "sklearn": "1.9.1",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "optuna": "5.1.0",
+    "imbalanced_learn": "0.14.2"
+  }
+}

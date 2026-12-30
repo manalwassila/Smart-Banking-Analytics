@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU11",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Smart_Banking_Analytics_UCI_Theme.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU11",
+          "path": "BaseThemes/Fluent2-CY26SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "calibration_oof_fr.png",
+          "path": "calibration_oof_fr.png",
+          "type": "Image"
+        },
+        {
+          "name": "precision_recall_oof_fr.png",
+          "path": "precision_recall_oof_fr.png",
+          "type": "Image"
+        },
+        {
+          "name": "roc_oof_fr.png",
+          "path": "roc_oof_fr.png",
+          "type": "Image"
+        },
+        {
+          "name": "shap_beeswarm_raw.png",
+          "path": "shap_beeswarm_raw.png",
+          "type": "Image"
+        },
+        {
+          "name": "Smart_Banking_Analytics_UCI_Theme.json",
+          "path": "Smart_Banking_Analytics_UCI_Theme.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "defaultDrillFilterOtherVisuals": true,
+    "useEnhancedTooltips": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

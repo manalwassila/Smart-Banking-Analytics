@@ -1,0 +1,110 @@
+table 'OOF Predictions'
+	lineageTag: ff36d2b1-2e0e-4ba8-8ae8-225ab7f783a0
+
+	column 'Identifiant de prédiction'
+		dataType: int64
+		lineageTag: 93f43710-04c6-444b-aeae-49b51eb25034
+		summarizeBy: sum
+		sourceColumn: prediction_id
+
+	column 'Identifiant client'
+		dataType: int64
+		lineageTag: 182da963-dd17-4865-ade9-7210db3836c1
+		summarizeBy: none
+		sourceColumn: id
+
+	column 'Identifiant modèle'
+		dataType: string
+		lineageTag: 85b965e4-9eae-4cdc-8e68-aa380e7db96f
+		summarizeBy: none
+		sourceColumn: model_key
+
+	column 'Code de calibration'
+		dataType: string
+		lineageTag: 1d31ed76-00db-4c38-a222-ff9966757f73
+		summarizeBy: none
+		sourceColumn: method
+
+	column 'Contexte d’évaluation'
+		dataType: string
+		lineageTag: 22efcc70-4bca-4af1-9a09-5969e0e99de1
+		summarizeBy: none
+		sourceColumn: context
+
+	column 'Pli d’évaluation'
+		dataType: int64
+		lineageTag: a4b66b6a-f912-4113-97b9-4dc5da6cb0e2
+		summarizeBy: none
+		sourceColumn: evaluation_fold
+
+	column 'Probabilité de défaut'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 1d29bcde-fc33-4954-936d-dc0e09edbc8a
+		summarizeBy: sum
+		sourceColumn: probability_default
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code défaut prédit'
+		dataType: int64
+		isHidden
+		lineageTag: d1497057-8084-433e-9a2f-da6ba48a60f0
+		summarizeBy: none
+		sourceColumn: predicted_default
+
+	column 'Code défaut observé'
+		dataType: int64
+		isHidden
+		lineageTag: 81ea47c3-7b23-4edd-b825-ee467f86bcbc
+		summarizeBy: sum
+		sourceColumn: observed_default
+
+	column 'Groupe de classification'
+		dataType: string
+		lineageTag: 0324ee1e-bf16-4d5f-9185-9f336d65c003
+		summarizeBy: none
+		sourceColumn: confusion_group
+
+	column 'Méthode de calibration'
+		dataType: string
+		lineageTag: e74d80a6-948f-4491-95f1-c964175a4c3f
+		summarizeBy: none
+		sourceColumn: method_label
+
+	column 'Défaut observé'
+		dataType: string
+		lineageTag: c9132a3f-2bd0-40b2-84de-f32d9faa6501
+		summarizeBy: none
+		sourceColumn: observed_default_label
+		sortByColumn: 'Code défaut observé'
+
+	column 'Résultat de classification'
+		dataType: string
+		lineageTag: 3660f412-dfa5-486e-af3c-9084398ba495
+		summarizeBy: none
+		sourceColumn: confusion_group_label
+		sortByColumn: 'Groupe de classification'
+
+	column 'Défaut prédit'
+		dataType: string
+		lineageTag: b27b6cf2-8eaf-4e5f-9bba-afbbf54d2c32
+		summarizeBy: none
+		sourceColumn: predicted_default_label
+		sortByColumn: 'Code défaut prédit'
+
+	partition 'OOF Predictions' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_oof_predictions"]}[Data],
+				    Étape1 = Table.AddColumn(Data, "method_label", each if Text.EndsWith([model_key], "-raw") then "Sans calibration" else if Text.EndsWith([model_key], "-sigmoid") then "Sigmoïde" else if Text.EndsWith([model_key], "-isotonic") then "Isotonique" else "Méthode : " & Text.From([method]), type text),
+				    Étape2 = Table.AddColumn(Étape1, "observed_default_label", each if [observed_default] = 1 then "Défaut le mois suivant" else if [observed_default] = 0 then "Sans défaut le mois suivant" else "Code non documenté", type text),
+				    Étape3 = Table.AddColumn(Étape2, "predicted_default_label", each if [predicted_default] = 1 then "Défaut prédit" else if [predicted_default] = 0 then "Sans défaut prédit" else "Code non documenté", type text),
+				    Étape4 = Table.AddColumn(Étape3, "confusion_group_label", each if [confusion_group] = "TP" then "Vrai positif" else if [confusion_group] = "TN" then "Vrai négatif" else if [confusion_group] = "FP" then "Faux positif" else "Faux négatif", type text)
+				in
+				    Étape4
+
+	annotation PBI_ResultType = Table
+

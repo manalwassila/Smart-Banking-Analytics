@@ -1,0 +1,306 @@
+{
+  "source": "UCI Machine Learning Repository, dataset 350, Default of Credit Card Clients",
+  "citation": "Yeh, I. (2009). Default of Credit Card Clients [Dataset]. UCI ML Repository. https://doi.org/10.24432/C55S3H",
+  "license": "CC BY 4.0; attribution required",
+  "download_url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+  "downloaded_archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "extracted_xls_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "rows": 30000,
+  "columns_in_workbook": 25,
+  "feature_count_excluding_ID_and_TARGET": 23,
+  "target_counts": {
+    "0": 23364,
+    "1": 6636
+  },
+  "target_positive_rate": 0.2212,
+  "all_cells_missing": 0,
+  "missing_by_column": {
+    "ID": 0,
+    "LIMIT_BAL": 0,
+    "SEX": 0,
+    "EDUCATION": 0,
+    "MARRIAGE": 0,
+    "AGE": 0,
+    "PAY_0": 0,
+    "PAY_2": 0,
+    "PAY_3": 0,
+    "PAY_4": 0,
+    "PAY_5": 0,
+    "PAY_6": 0,
+    "BILL_AMT1": 0,
+    "BILL_AMT2": 0,
+    "BILL_AMT3": 0,
+    "BILL_AMT4": 0,
+    "BILL_AMT5": 0,
+    "BILL_AMT6": 0,
+    "PAY_AMT1": 0,
+    "PAY_AMT2": 0,
+    "PAY_AMT3": 0,
+    "PAY_AMT4": 0,
+    "PAY_AMT5": 0,
+    "PAY_AMT6": 0,
+    "TARGET": 0
+  },
+  "duplicate_full_rows": 0,
+  "duplicate_rows_excluding_ID": 35,
+  "ID_unique": true,
+  "ID_min": 1,
+  "ID_max": 30000,
+  "category_counts": {
+    "SEX": {
+      "1": 11888,
+      "2": 18112
+    },
+    "EDUCATION": {
+      "0": 14,
+      "1": 10585,
+      "2": 14030,
+      "3": 4917,
+      "4": 123,
+      "5": 280,
+      "6": 51
+    },
+    "MARRIAGE": {
+      "0": 54,
+      "1": 13659,
+      "2": 15964,
+      "3": 323
+    },
+    "PAY_0": {
+      "-2": 2759,
+      "-1": 5686,
+      "0": 14737,
+      "1": 3688,
+      "2": 2667,
+      "3": 322,
+      "4": 76,
+      "5": 26,
+      "6": 11,
+      "7": 9,
+      "8": 19
+    },
+    "PAY_2": {
+      "-2": 3782,
+      "-1": 6050,
+      "0": 15730,
+      "1": 28,
+      "2": 3927,
+      "3": 326,
+      "4": 99,
+      "5": 25,
+      "6": 12,
+      "7": 20,
+      "8": 1
+    },
+    "PAY_3": {
+      "-2": 4085,
+      "-1": 5938,
+      "0": 15764,
+      "1": 4,
+      "2": 3819,
+      "3": 240,
+      "4": 76,
+      "5": 21,
+      "6": 23,
+      "7": 27,
+      "8": 3
+    },
+    "PAY_4": {
+      "-2": 4348,
+      "-1": 5687,
+      "0": 16455,
+      "1": 2,
+      "2": 3159,
+      "3": 180,
+      "4": 69,
+      "5": 35,
+      "6": 5,
+      "7": 58,
+      "8": 2
+    },
+    "PAY_5": {
+      "-2": 4546,
+      "-1": 5539,
+      "0": 16947,
+      "2": 2626,
+      "3": 178,
+      "4": 84,
+      "5": 17,
+      "6": 4,
+      "7": 58,
+      "8": 1
+    },
+    "PAY_6": {
+      "-2": 4895,
+      "-1": 5740,
+      "0": 16286,
+      "2": 2766,
+      "3": 184,
+      "4": 49,
+      "5": 13,
+      "6": 19,
+      "7": 46,
+      "8": 2
+    }
+  },
+  "numeric_ranges": {
+    "ID": {
+      "min": 1.0,
+      "max": 30000.0
+    },
+    "LIMIT_BAL": {
+      "min": 10000.0,
+      "max": 1000000.0
+    },
+    "SEX": {
+      "min": 1.0,
+      "max": 2.0
+    },
+    "EDUCATION": {
+      "min": 0.0,
+      "max": 6.0
+    },
+    "MARRIAGE": {
+      "min": 0.0,
+      "max": 3.0
+    },
+    "AGE": {
+      "min": 21.0,
+      "max": 79.0
+    },
+    "PAY_0": {
+      "min": -2.0,
+      "max": 8.0
+    },
+    "PAY_2": {
+      "min": -2.0,
+      "max": 8.0
+    },
+    "PAY_3": {
+      "min": -2.0,
+      "max": 8.0
+    },
+    "PAY_4": {
+      "min": -2.0,
+      "max": 8.0
+    },
+    "PAY_5": {
+      "min": -2.0,
+      "max": 8.0
+    },
+    "PAY_6": {
+      "min": -2.0,
+      "max": 8.0
+    },
+    "BILL_AMT1": {
+      "min": -165580.0,
+      "max": 964511.0
+    },
+    "BILL_AMT2": {
+      "min": -69777.0,
+      "max": 983931.0
+    },
+    "BILL_AMT3": {
+      "min": -157264.0,
+      "max": 1664089.0
+    },
+    "BILL_AMT4": {
+      "min": -170000.0,
+      "max": 891586.0
+    },
+    "BILL_AMT5": {
+      "min": -81334.0,
+      "max": 927171.0
+    },
+    "BILL_AMT6": {
+      "min": -339603.0,
+      "max": 961664.0
+    },
+    "PAY_AMT1": {
+      "min": 0.0,
+      "max": 873552.0
+    },
+    "PAY_AMT2": {
+      "min": 0.0,
+      "max": 1684259.0
+    },
+    "PAY_AMT3": {
+      "min": 0.0,
+      "max": 896040.0
+    },
+    "PAY_AMT4": {
+      "min": 0.0,
+      "max": 621000.0
+    },
+    "PAY_AMT5": {
+      "min": 0.0,
+      "max": 426529.0
+    },
+    "PAY_AMT6": {
+      "min": 0.0,
+      "max": 528666.0
+    }
+  },
+  "sensitive_feature_target_rates_descriptive": {
+    "SEX": {
+      "1": {
+        "n": 11888,
+        "rate": 0.2416722745625841
+      },
+      "2": {
+        "n": 18112,
+        "rate": 0.20776280918727916
+      }
+    },
+    "EDUCATION": {
+      "0": {
+        "n": 14,
+        "rate": 0.0
+      },
+      "1": {
+        "n": 10585,
+        "rate": 0.19234766178554558
+      },
+      "2": {
+        "n": 14030,
+        "rate": 0.23734853884533144
+      },
+      "3": {
+        "n": 4917,
+        "rate": 0.2515761643278422
+      },
+      "4": {
+        "n": 123,
+        "rate": 0.056910569105691054
+      },
+      "5": {
+        "n": 280,
+        "rate": 0.06428571428571428
+      },
+      "6": {
+        "n": 51,
+        "rate": 0.1568627450980392
+      }
+    },
+    "MARRIAGE": {
+      "0": {
+        "n": 54,
+        "rate": 0.09259259259259259
+      },
+      "1": {
+        "n": 13659,
+        "rate": 0.23471703638626545
+      },
+      "2": {
+        "n": 15964,
+        "rate": 0.20928338762214985
+      },
+      "3": {
+        "n": 323,
+        "rate": 0.26006191950464397
+      }
+    }
+  },
+  "raw_modified": false,
+  "row_policy": "Keep every observation; undocumented category codes are retained as categorical values."
+}

@@ -1,0 +1,35 @@
+table 'SHAP Global'
+	lineageTag: 45bd6eec-7091-47a4-9c55-c2275742086e
+
+	column Variable
+		dataType: string
+		lineageTag: 06595e65-a4f0-4253-af39-431b9f49d4a9
+		summarizeBy: none
+		sourceColumn: feature_name
+
+	column 'Importance SHAP moyenne'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 4246972c-797b-44cd-93ee-2d88e834472c
+		summarizeBy: sum
+		sourceColumn: mean_abs_shap
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Portée des contributions'
+		dataType: string
+		lineageTag: 604546a2-96fb-42b3-b712-2eab66383ec0
+		summarizeBy: none
+		sourceColumn: output_scope
+
+	partition 'SHAP Global' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db", [CreateNavigationProperties=false]),
+				    Data = Value.NativeQuery(Source, "SELECT feature_name, mean_abs_shap, output_scope FROM uci_taiwan.shap_importance", null, [EnableFolding=true])
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

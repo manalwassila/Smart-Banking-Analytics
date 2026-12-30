@@ -1,0 +1,5 @@
+model,metric,replicates,lower_2_5,median,upper_97_5,interpretation
+Random Forest regularized Optuna,ap,1000,0.5430319812342499,0.5578947455890029,0.5736178635960407,cluster bootstrap over exact source profiles; conditional on OOF predictions; excludes fitting and model-selection uncertainty
+Random Forest regularized Optuna,auc,1000,0.7777149301202063,0.7847703784339396,0.7921852006030188,cluster bootstrap over exact source profiles; conditional on OOF predictions; excludes fitting and model-selection uncertainty
+LightGBM screen,ap,1000,0.5416543892899444,0.5573829154005407,0.5731395995951639,cluster bootstrap over exact source profiles; conditional on OOF predictions; excludes fitting and model-selection uncertainty
+LightGBM screen,auc,1000,0.7799479502855166,0.7871159600566051,0.7943840991301437,cluster bootstrap over exact source profiles; conditional on OOF predictions; excludes fitting and model-selection uncertainty

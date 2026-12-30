@@ -1,0 +1,163 @@
+table 'Key Measures'
+	lineageTag: 822f5468-34c5-4333-af4e-88b03b11f309
+
+	measure 'Nombre de clients' = DISTINCTCOUNT('Client Profile'[Identifiant client])
+		formatString: #,##0
+		lineageTag: dfc02ae5-644e-45e0-9c4a-60c9517ab3f0
+
+	measure 'Défauts observés' = CALCULATE([Nombre de clients], 'Client Profile'[Cible observée] = 1)
+		formatString: #,##0
+		lineageTag: d7cdc561-d909-4ff7-8fcc-80d62f20ca85
+
+	measure 'Clients sans défaut observé' = CALCULATE([Nombre de clients], 'Client Profile'[Cible observée] = 0)
+		formatString: #,##0
+		lineageTag: 0311b820-ec7d-46be-af1a-f336e1225f17
+
+	measure 'Taux de défaut observé' = DIVIDE([Défauts observés], [Nombre de clients])
+		formatString: 0.00%
+		lineageTag: 06c4d6b8-e217-4a23-a369-2c0c4e36b309
+
+	measure 'Limite moyenne (TWD)' = AVERAGE('Client Profile'[Limite de crédit (TWD)])
+		formatString: #,##0 "TWD"
+		lineageTag: 8cb717a2-79a1-4f91-a7a9-99347eaeaa4c
+
+	measure 'Limite totale (TWD)' = SUM('Client Profile'[Limite de crédit (TWD)])
+		formatString: #,##0 "TWD"
+		lineageTag: 9e5f76a0-8f27-4a35-be10-ff67b54fb7f4
+
+	measure 'Montant facturé total (TWD)' = SUM('Monthly History'[Montant facturé (TWD)])
+		formatString: #,##0 "TWD"
+		lineageTag: 7eaf7a33-050f-47f0-9d17-0d8e923aab36
+
+	measure 'Montant remboursé total (TWD)' = SUM('Monthly History'[Montant remboursé (TWD)])
+		formatString: #,##0 "TWD"
+		lineageTag: 46cade42-2543-495b-afc8-4ef06e04c55a
+
+	measure 'Ratio remboursé / facturé' = DIVIDE([Montant remboursé total (TWD)], [Montant facturé total (TWD)])
+		formatString: 0.00%
+		lineageTag: 7b7ce1b6-0b35-42e5-a185-050170f01934
+
+	measure 'Mois client en retard' = CALCULATE(SUM('Payment Status Distribution'[Mois clients]), 'Payment Status Distribution'[Code statut paiement] > 0)
+		formatString: #,##0
+		lineageTag: bdf20425-7c5a-4943-831a-36a79db97263
+
+	measure 'Part des mois en retard' = DIVIDE([Mois client en retard], SUM('Payment Status Distribution'[Mois clients]))
+		formatString: 0.00%
+		lineageTag: 651ff0a5-e58d-4d1e-a049-02c21c5f1a64
+
+	measure 'Effectif du segment de risque' = SUM('Risk Profiles'[Effectif clients])
+		formatString: #,##0
+		lineageTag: cb9523c9-1218-44df-bf17-8d642713d8f4
+
+	measure 'Taux de défaut pondéré par segment' = DIVIDE(SUMX('Risk Profiles', 'Risk Profiles'[Taux de défaut observé] * 'Risk Profiles'[Effectif clients]), SUM('Risk Profiles'[Effectif clients]))
+		formatString: 0.00%
+		lineageTag: 221082ab-63a8-4304-b034-99eccb97e306
+
+	measure 'Effectif de la tranche de crédit' = SUM('Credit Limit Profile'[Effectif clients])
+		formatString: #,##0
+		lineageTag: d3462980-3a77-43ae-9e06-30ca97413b9a
+
+	measure 'Taux de défaut de la tranche de crédit' = DIVIDE([Défauts observés], [Nombre de clients])
+		formatString: 0.00%
+		lineageTag: e10a4707-4f39-4a1c-b7d3-b995856ffee9
+
+	measure 'Cas OOF RF-B brut' = CALCULATE(COUNTROWS('OOF Predictions'), 'OOF Predictions'[Identifiant modèle] = "uci-rf-b-nested-oof-raw")
+		formatString: #,##0
+		lineageTag: 7edd1aa4-b1f0-45f9-9141-322db7523b54
+
+	measure 'Vrais positifs OOF' = CALCULATE([Cas OOF RF-B brut], 'OOF Predictions'[Résultat de classification] = "Vrai positif")
+		formatString: #,##0
+		lineageTag: 487e07bc-cb48-4623-b669-a0a0ceca175b
+
+	measure 'Vrais négatifs OOF' = CALCULATE([Cas OOF RF-B brut], 'OOF Predictions'[Résultat de classification] = "Vrai négatif")
+		formatString: #,##0
+		lineageTag: e9b90e41-dd1f-4846-a0e5-ebe0bfd30c0a
+
+	measure 'Faux positifs OOF' = CALCULATE([Cas OOF RF-B brut], 'OOF Predictions'[Résultat de classification] = "Faux positif")
+		formatString: #,##0
+		lineageTag: d7589973-9e5b-4163-9305-0cb59c0aa878
+
+	measure 'Faux négatifs OOF' = CALCULATE([Cas OOF RF-B brut], 'OOF Predictions'[Résultat de classification] = "Faux négatif")
+		formatString: #,##0
+		lineageTag: a798c1f9-2a1c-424d-8143-fa310d07c674
+
+	measure 'Accuracy OOF RF-B brut' = DIVIDE([Vrais positifs OOF] + [Vrais négatifs OOF], [Cas OOF RF-B brut])
+		formatString: 0.00%
+		lineageTag: 062a0184-b6e0-4cc3-a188-f6baa02750bc
+
+	measure 'Précision OOF RF-B brut' = DIVIDE([Vrais positifs OOF], [Vrais positifs OOF] + [Faux positifs OOF])
+		formatString: 0.00%
+		lineageTag: fc4c907b-da42-4976-b3d2-9880e63c8620
+
+	measure 'Recall OOF RF-B brut' = DIVIDE([Vrais positifs OOF], [Vrais positifs OOF] + [Faux négatifs OOF])
+		formatString: 0.00%
+		lineageTag: 26af3263-d165-40f8-bee5-1c61bedf6f7f
+
+	measure 'F1 OOF RF-B brut' = DIVIDE(2 * [Précision OOF RF-B brut] * [Recall OOF RF-B brut], [Précision OOF RF-B brut] + [Recall OOF RF-B brut])
+		formatString: 0.00%
+		lineageTag: 7fc6cbc7-dc40-4589-a0a5-f4b89f56fd56
+
+	measure 'F2 OOF RF-B brut' = DIVIDE(5 * [Précision OOF RF-B brut] * [Recall OOF RF-B brut], 4 * [Précision OOF RF-B brut] + [Recall OOF RF-B brut])
+		formatString: 0.00%
+		lineageTag: b8d20029-ae17-401d-b809-0fc1c68084df
+
+	measure 'Taux de faux positifs OOF' = DIVIDE([Faux positifs OOF], [Vrais négatifs OOF] + [Faux positifs OOF])
+		formatString: 0.00%
+		lineageTag: 402d2bf8-5f2b-44bb-9631-e95e567d1a54
+
+	measure 'Spécificité OOF RF-B brut' = DIVIDE([Vrais négatifs OOF], [Vrais négatifs OOF] + [Faux positifs OOF])
+		formatString: 0.00%
+		lineageTag: 89c91c13-5ba4-4f92-a7ec-4386c3026895
+
+	measure 'Probabilité OOF moyenne' = CALCULATE(AVERAGE('OOF Predictions'[Probabilité de défaut]), 'OOF Predictions'[Identifiant modèle] = "uci-rf-b-nested-oof-raw")
+		formatString: 0.00%
+		lineageTag: 82fdbac2-dcf1-4ed3-ac7c-e4014b00ec47
+
+	measure 'ROC-AUC moyen par pli' = CALCULATE(AVERAGE('Model Fold Metrics'[ROC-AUC]), 'Model Fold Metrics'[Méthode de calibration] = "Sans calibration")
+		formatString: 0.0000
+		lineageTag: b881e7a0-8e4a-4829-a3d7-c16cb90429db
+
+	measure 'Précision moyenne par pli' = CALCULATE(AVERAGE('Model Fold Metrics'[Average Precision]), 'Model Fold Metrics'[Méthode de calibration] = "Sans calibration")
+		formatString: 0.0000
+		lineageTag: 5d7c3fdb-df01-4ad1-8483-5e30b7a62ec8
+
+	measure 'Brier moyen par pli' = CALCULATE(AVERAGE('Model Fold Metrics'[Brier]), 'Model Fold Metrics'[Méthode de calibration] = "Sans calibration")
+		formatString: 0.0000
+		lineageTag: f87c94ed-00af-44f4-ad32-dff6af314d81
+
+	measure 'Log Loss moyen par pli' = CALCULATE(AVERAGE('Model Fold Metrics'[Log Loss]), 'Model Fold Metrics'[Méthode de calibration] = "Sans calibration")
+		formatString: 0.0000
+		lineageTag: b750b6a4-1818-4921-9bd2-1ddce8c313fb
+
+	measure 'Seuil moyen par pli' = CALCULATE(AVERAGE('Model Fold Metrics'[Seuil retenu]), 'Model Fold Metrics'[Méthode de calibration] = "Sans calibration")
+		formatString: 0.00000
+		lineageTag: 5c55acb2-671b-4973-bf6d-3f846e44f6a4
+
+	measure 'ROC-AUC OOF global RF-B brut' = CALCULATE(MAX('Model Comparison Summary'[ROC-AUC]), REMOVEFILTERS('Model Comparison Summary'), 'Model Comparison Summary'[Identifiant modèle] = "uci-rf-b-nested-oof-raw", 'Model Comparison Summary'[Partition d’évaluation] = "nested_grouped_oof")
+		formatString: 0.00000
+		lineageTag: ebd60c3b-1668-4c69-83ad-1e9665680831
+
+	measure 'Average Precision OOF global RF-B brut' = CALCULATE(MAX('Model Comparison Summary'[Average Precision]), REMOVEFILTERS('Model Comparison Summary'), 'Model Comparison Summary'[Identifiant modèle] = "uci-rf-b-nested-oof-raw", 'Model Comparison Summary'[Partition d’évaluation] = "nested_grouped_oof")
+		formatString: 0.00000
+		lineageTag: 438bf63c-25f9-4ab7-aedb-59c0c4012b5e
+
+	measure 'Brier OOF global RF-B brut' = CALCULATE(MAX('Model Comparison Summary'[Brier]), REMOVEFILTERS('Model Comparison Summary'), 'Model Comparison Summary'[Identifiant modèle] = "uci-rf-b-nested-oof-raw", 'Model Comparison Summary'[Partition d’évaluation] = "nested_grouped_oof")
+		formatString: 0.00000
+		lineageTag: 2e10a188-1f6d-43a1-b695-9ee6a43a6350
+
+	measure 'Log Loss OOF global RF-B brut' = CALCULATE(MAX('Model Comparison Summary'[Log Loss]), REMOVEFILTERS('Model Comparison Summary'), 'Model Comparison Summary'[Identifiant modèle] = "uci-rf-b-nested-oof-raw", 'Model Comparison Summary'[Partition d’évaluation] = "nested_grouped_oof")
+		formatString: 0.00000
+		lineageTag: 3f112b64-0f2c-4e92-8957-20780b15512c
+
+	measure 'Cellules source manquantes' = MAX('Data Quality Summary'[Cellules sources manquantes])
+		formatString: #,##0
+		lineageTag: c4f1c8b7-a03b-4c7c-8c14-8797ab1a8984
+
+	measure 'Profils identiques conservés' = MAX('Data Quality Summary'[Profils identiques répétés])
+		formatString: #,##0
+		lineageTag: e067c80c-0867-42ee-88a6-44a3cf1153e4
+
+	measure 'Variables du modèle' = MAX('Data Quality Summary'[Maximum de variables])
+		formatString: #,##0
+		lineageTag: 00115a1d-7730-4436-bb34-e22a05283a60
+

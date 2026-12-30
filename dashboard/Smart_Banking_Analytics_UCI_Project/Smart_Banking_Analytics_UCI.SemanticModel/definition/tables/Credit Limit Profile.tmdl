@@ -1,0 +1,63 @@
+table 'Credit Limit Profile'
+	lineageTag: d69bd77f-cbea-4c94-8d2f-c882552127dd
+
+	column 'Cible observée'
+		dataType: int64
+		isHidden
+		lineageTag: 11e774f3-fc32-4983-bc14-a158705b083d
+		summarizeBy: none
+		sourceColumn: default_next_month
+
+	column 'Effectif clients'
+		dataType: int64
+		lineageTag: 0386e013-7a0a-4bb3-a7f9-62b28759aad9
+		summarizeBy: sum
+		sourceColumn: clients
+
+	column 'Limite moyenne (TWD)'
+		dataType: double
+		formatString: #,##0 "TWD"
+		lineageTag: 3bc2867d-9a3c-46a3-a4e9-0ac53c9e1ac3
+		summarizeBy: sum
+		sourceColumn: mean_limit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Limite médiane (TWD)'
+		dataType: double
+		formatString: #,##0 "TWD"
+		lineageTag: 63de881c-e5d8-4a8d-8b32-91d00689ce3c
+		summarizeBy: sum
+		sourceColumn: median_limit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Limite minimale (TWD)'
+		dataType: double
+		formatString: #,##0 "TWD"
+		lineageTag: 8fb482de-f0e0-4c4a-a30b-158758070210
+		summarizeBy: sum
+		sourceColumn: min_limit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Limite maximale (TWD)'
+		dataType: double
+		formatString: #,##0 "TWD"
+		lineageTag: 418c5d35-fe96-4733-b8cd-6a7b338b63a6
+		summarizeBy: sum
+		sourceColumn: max_limit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Credit Limit Profile' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_credit_limit_profile"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

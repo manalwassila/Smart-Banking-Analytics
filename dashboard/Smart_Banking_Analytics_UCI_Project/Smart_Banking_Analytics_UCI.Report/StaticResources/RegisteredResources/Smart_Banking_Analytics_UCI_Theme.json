@@ -1,0 +1,75 @@
+{
+  "name": "Smart Banking Analytics UCI — Navy & Turquoise",
+  "dataColors": [
+    "#16866B",
+    "#C75B63",
+    "#287D8E",
+    "#D4A853",
+    "#14283F"
+  ],
+  "background": "#F4F6FA",
+  "foreground": "#14283F",
+  "tableAccent": "#287D8E",
+  "good": "#16866B",
+  "neutral": "#D4A853",
+  "bad": "#C75B63",
+  "maximum": "#C75B63",
+  "center": "#D4A853",
+  "minimum": "#16866B",
+  "null": "#14283F",
+  "visualStyles": {
+    "cardVisual": {
+      "*": [
+        {
+          "value": [
+            {
+              "labelDisplayUnits": 0,
+              "fontFamily": "Segoe UI",
+              "fontSize": 24,
+              "fontColor": {
+                "solid": {
+                  "color": "#14283F"
+                }
+              }
+            }
+          ],
+          "label": [
+            {
+              "fontFamily": "Segoe UI",
+              "fontSize": 11,
+              "fontColor": {
+                "solid": {
+                  "color": "#14283F"
+                }
+              },
+              "wordWrap": true
+            }
+          ],
+          "cardCalloutArea": [
+            {
+              "show": true,
+              "rectangleRoundedCurve": 8
+            }
+          ]
+        }
+      ]
+    },
+    "*": {
+      "*": [
+        {
+          "title": [
+            {
+              "fontFamily": "Segoe UI",
+              "fontSize": 15,
+              "fontColor": {
+                "solid": {
+                  "color": "#0F172A"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+table 'Prediction Errors'
+	lineageTag: 6c56b599-52ef-44c6-9da6-48426e6faf33
+
+	column cases
+		dataType: int64
+		lineageTag: 950b6c9a-c398-40a2-be44-961eedd103e2
+		summarizeBy: sum
+		sourceColumn: cases
+
+	column true_positive
+		dataType: int64
+		lineageTag: d74e096f-2608-4f1b-8b1f-b811666cabf7
+		summarizeBy: sum
+		sourceColumn: true_positive
+
+	column false_positive
+		dataType: int64
+		lineageTag: 4afa3c8f-0924-4ec8-9820-5d4be8020133
+		summarizeBy: sum
+		sourceColumn: false_positive
+
+	column false_negative
+		dataType: int64
+		lineageTag: 30219370-875d-42b6-8137-68f66a233cdd
+		summarizeBy: sum
+		sourceColumn: false_negative
+
+	column true_negative
+		dataType: int64
+		lineageTag: 663ed319-5ec8-4eb9-9608-2c0ff8ff65cd
+		summarizeBy: sum
+		sourceColumn: true_negative
+
+	column 'Identifiant modèle'
+		dataType: string
+		lineageTag: 86403d5e-2cbc-4d87-b3a9-6f51d5aec3ea
+		summarizeBy: none
+		sourceColumn: model_key
+
+	column 'Contexte d’évaluation'
+		dataType: string
+		lineageTag: ad66518f-e706-4790-8694-9f191bad4262
+		summarizeBy: none
+		sourceColumn: context
+
+	column 'Cible observée'
+		dataType: int64
+		isHidden
+		lineageTag: 9480702f-c730-4798-9138-ace750e8599f
+		summarizeBy: none
+		sourceColumn: default_next_month
+
+	column 'Code défaut prédit'
+		dataType: int64
+		isHidden
+		lineageTag: 7eb40099-6fc8-4cab-8dc9-3366ed3b208e
+		summarizeBy: none
+		sourceColumn: predicted_default
+
+	partition 'Prediction Errors' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_prediction_errors"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

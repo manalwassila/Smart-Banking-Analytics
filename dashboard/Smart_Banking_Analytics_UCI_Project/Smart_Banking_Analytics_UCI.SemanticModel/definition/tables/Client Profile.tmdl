@@ -1,0 +1,153 @@
+table 'Client Profile'
+	lineageTag: e3a684bc-57bd-444c-8968-c00e5ff3c789
+
+	column payment_sum_to_bill_sum
+		dataType: double
+		lineageTag: 08b74717-9fc6-4fac-b3f1-e1f90a989dc5
+		summarizeBy: sum
+		sourceColumn: payment_sum_to_bill_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Identifiant client'
+		dataType: int64
+		lineageTag: c6ee4f30-cfb3-4d0f-adec-c42948508a22
+		summarizeBy: none
+		sourceColumn: id
+
+	column 'Limite de crédit (TWD)'
+		dataType: double
+		formatString: #,##0 "TWD"
+		lineageTag: 7cb5262a-4d75-4ecd-8afc-ef2e741161b2
+		summarizeBy: sum
+		sourceColumn: limit_bal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code sexe'
+		dataType: int64
+		isHidden
+		lineageTag: 18630759-f161-45c8-98d9-7f63d0991f2c
+		summarizeBy: none
+		sourceColumn: sex
+
+	column 'Code études'
+		dataType: int64
+		isHidden
+		lineageTag: eb14d225-3383-4bf0-bc4d-e1f75047d20d
+		summarizeBy: none
+		sourceColumn: education
+
+	column 'Code situation matrimoniale'
+		dataType: int64
+		isHidden
+		lineageTag: cf326a9c-bf39-4f17-9fcf-6dd3da8f7365
+		summarizeBy: none
+		sourceColumn: marriage
+
+	column 'Âge (ans)'
+		dataType: int64
+		lineageTag: b668b3b4-835d-414a-aab0-d4567f396cfe
+		summarizeBy: none
+		sourceColumn: age
+
+	column 'Cible observée'
+		dataType: int64
+		isHidden
+		lineageTag: 925a8d00-9a4e-49d2-bab8-4321ef928562
+		summarizeBy: none
+		sourceColumn: default_next_month
+
+	column 'Code tranche d’âge'
+		dataType: int64
+		isHidden
+		lineageTag: 62b73aea-d403-49f7-b989-4d825a164697
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column 'Mois avec retard'
+		dataType: int64
+		lineageTag: 25d7fa0d-b1d6-4aae-92c1-101a21eab753
+		summarizeBy: sum
+		sourceColumn: positive_delay_month_count
+
+	column 'Retard maximal (mois)'
+		dataType: double
+		lineageTag: 3fc7510e-a83a-460c-9d0e-3cd2e1a961df
+		summarizeBy: sum
+		sourceColumn: max_positive_delay_months
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sexe
+		dataType: string
+		lineageTag: afc9c595-d17c-4a8e-9378-296465a8f534
+		summarizeBy: none
+		sourceColumn: sex_label
+		sortByColumn: 'Code sexe'
+
+	column 'Niveau d’études'
+		dataType: string
+		lineageTag: 843f9102-5702-490d-8a49-35a23b8d4711
+		summarizeBy: none
+		sourceColumn: education_label
+		sortByColumn: 'Code études'
+
+	column 'Situation matrimoniale'
+		dataType: string
+		lineageTag: 7f24941f-a39e-4ec2-bf95-145614629c1d
+		summarizeBy: none
+		sourceColumn: marriage_label
+		sortByColumn: 'Code situation matrimoniale'
+
+	column 'Défaut le mois suivant'
+		dataType: string
+		lineageTag: 9b8c49c1-3c5b-48f8-a600-87fc3b953dde
+		summarizeBy: none
+		sourceColumn: default_label
+		sortByColumn: 'Cible observée'
+
+	column 'Tranche d’âge'
+		dataType: string
+		lineageTag: 2ba671dc-f5c7-4243-a78a-b38fde0f0670
+		summarizeBy: none
+		sourceColumn: age_band_label
+		sortByColumn: 'Code tranche d’âge'
+
+	column 'Tranche de limite de crédit'
+		dataType: string
+		lineageTag: faec3696-4d7e-41eb-83e8-202b04136d48
+		summarizeBy: none
+		sourceColumn: credit_limit_band
+		sortByColumn: 'Ordre de tranche de crédit'
+
+	column 'Ordre de tranche de crédit'
+		dataType: int64
+		isHidden
+		lineageTag: f7f56d8b-c967-444d-959a-cb255eeb3da0
+		summarizeBy: none
+		sourceColumn: credit_limit_band_order
+
+	partition 'Client Profile' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_client_profile"]}[Data],
+				    EntiersSurs = Table.TransformColumns(Data, {{"id", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans id", Int64.Type}, {"sex", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans sex", Int64.Type}, {"education", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans education", Int64.Type}, {"marriage", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans marriage", Int64.Type}, {"age", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans age", Int64.Type}, {"default_next_month", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans default_next_month", Int64.Type}, {"age_band", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans age_band", Int64.Type}, {"positive_delay_month_count", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans positive_delay_month_count", Int64.Type}}),
+				    Étape1 = Table.AddColumn(EntiersSurs, "sex_label", each if [sex] = 1 then "Homme" else if [sex] = 2 then "Femme" else "Code non documenté (" & Text.From([sex]) & ")", type text),
+				    Étape2 = Table.AddColumn(Étape1, "education_label", each if [education] = 1 then "Études supérieures" else if [education] = 2 then "Université" else if [education] = 3 then "Lycée" else if [education] = 4 then "Autres" else if [education] = 5 then "Inconnu (code UCI 5)" else if [education] = 6 then "Inconnu (code UCI 6)" else "Code non documenté (" & Text.From([education]) & ")", type text),
+				    Étape3 = Table.AddColumn(Étape2, "marriage_label", each if [marriage] = 1 then "Marié(e)" else if [marriage] = 2 then "Célibataire" else if [marriage] = 3 then "Autre" else "Code non documenté (" & Text.From([marriage]) & ")", type text),
+				    Étape4 = Table.AddColumn(Étape3, "default_label", each if [default_next_month] = 1 then "Défaut le mois suivant" else if [default_next_month] = 0 then "Sans défaut le mois suivant" else "Code non documenté", type text),
+				    Étape5 = Table.AddColumn(Étape4, "age_band_label", each if [age_band] = 1 then "18–28 ans" else if [age_band] = 2 then "29–38 ans" else if [age_band] = 3 then "39–48 ans" else if [age_band] = 4 then "49–59 ans" else if [age_band] = 5 then "60–69 ans" else if [age_band] = 6 then "70–79 ans" else "Âge hors des bornes", type text),
+				    Étape6 = Table.AddColumn(Étape5, "credit_limit_band", each if [limit_bal] <= 50000 then "≤ 50 000 TWD" else if [limit_bal] <= 100000 then "50 001–100 000 TWD" else if [limit_bal] <= 200000 then "100 001–200 000 TWD" else if [limit_bal] <= 500000 then "200 001–500 000 TWD" else "> 500 000 TWD", type text),
+				    Étape7 = Table.AddColumn(Étape6, "credit_limit_band_order", each if [limit_bal] <= 50000 then 1 else if [limit_bal] <= 100000 then 2 else if [limit_bal] <= 200000 then 3 else if [limit_bal] <= 500000 then 4 else 5, Int64.Type)
+				in
+				    Étape7
+
+	annotation PBI_ResultType = Table
+

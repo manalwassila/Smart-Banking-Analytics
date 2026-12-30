@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "afae5fab70b15f98af6b",
+  "position": {
+    "x": 1080,
+    "y": 575,
+    "z": 3,
+    "height": 220,
+    "width": 790,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Montant facturé total (TWD)"
+                }
+              },
+              "queryRef": "Key Measures.Montant facturé total (TWD)",
+              "nativeQueryRef": "Montant facturé total (TWD)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Montant remboursé total (TWD)"
+                }
+              },
+              "queryRef": "Key Measures.Montant remboursé total (TWD)",
+              "nativeQueryRef": "Montant remboursé total (TWD)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Ratio remboursé / facturé"
+                }
+              },
+              "queryRef": "Key Measures.Ratio remboursé / facturé",
+              "nativeQueryRef": "Ratio remboursé / facturé",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Limite moyenne (TWD)"
+                }
+              },
+              "queryRef": "Key Measures.Limite moyenne (TWD)",
+              "nativeQueryRef": "Limite moyenne (TWD)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Indicateurs financiers (TWD)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

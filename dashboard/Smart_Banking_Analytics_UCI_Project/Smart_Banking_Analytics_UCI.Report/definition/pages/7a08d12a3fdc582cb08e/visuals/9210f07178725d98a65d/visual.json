@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9210f07178725d98a65d",
+  "position": {
+    "x": 260,
+    "y": 225,
+    "z": 0,
+    "height": 325,
+    "width": 790,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Profiles"
+                    }
+                  },
+                  "Property": "Tranche d’âge"
+                }
+              },
+              "queryRef": "Risk Profiles.Tranche d’âge",
+              "nativeQueryRef": "Tranche d’âge",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Risk Profiles"
+                        }
+                      },
+                      "Property": "Effectif clients"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Risk Profiles.Effectif clients)",
+              "nativeQueryRef": "Sum of Effectif clients",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Taux de défaut pondéré par segment"
+                }
+              },
+              "queryRef": "Key Measures.Taux de défaut pondéré par segment",
+              "nativeQueryRef": "Taux de défaut pondéré par segment",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Défaut par âge'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

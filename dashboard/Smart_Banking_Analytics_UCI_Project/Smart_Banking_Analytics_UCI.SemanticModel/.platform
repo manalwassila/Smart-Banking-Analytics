@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Smart Banking Analytics UCI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cec52275-3176-4871-9497-91a46a10cfbd"
+  }
+}

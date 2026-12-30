@@ -1,0 +1,13 @@
+feature,source_table,source_column_exists,availability_status,evidence_and_limit,present_at_intake_proven_by_system_audit
+CREDIT_TYPE,credit_applications,True,INTAKE_SEMANTICS_ONLY_NO_CAPTURE_LOG,"Champ de demande; sémantiquement présent à l'intake, sans journal de saisie.",False
+AMOUNT_REQUESTED_MAD,credit_applications,True,INTAKE_SEMANTICS_ONLY_NO_CAPTURE_LOG,"Montant demandé; sémantiquement présent à l'intake, sans journal de saisie.",False
+CREDIT_TERM_MONTHS,credit_applications,True,INTAKE_SEMANTICS_ONLY_NO_CAPTURE_LOG,"Durée demandée; sémantiquement présente à l'intake, sans journal de saisie.",False
+MONTHLY_INCOME_MAD,financial_profiles,True,UNCERTAIN_NO_ASOF_OR_SNAPSHOT_PROVENANCE,"Snapshot sans date as-of, de création ou d'ingestion.",False
+MONTHLY_EXPENSES_MAD,financial_profiles,True,UNCERTAIN_NO_ASOF_OR_SNAPSHOT_PROVENANCE,"Snapshot sans date as-of, de création ou d'ingestion.",False
+EXISTING_DEBT_MAD,financial_profiles,True,UNCERTAIN_NO_ASOF_OR_SNAPSHOT_PROVENANCE,"Snapshot sans date as-of, de création ou d'ingestion.",False
+OTHER_MONTHLY_PAYMENTS_MAD,financial_profiles,True,UNCERTAIN_NO_ASOF_OR_SNAPSHOT_PROVENANCE,"Snapshot sans date as-of, de création ou d'ingestion.",False
+SAVINGS_MAD,financial_profiles,True,UNCERTAIN_NO_ASOF_OR_SNAPSHOT_PROVENANCE,"Snapshot sans date as-of, de création ou d'ingestion.",False
+AVG_ACCOUNT_BALANCE_MAD,financial_profiles,True,UNCERTAIN_NO_ASOF_OR_SNAPSHOT_PROVENANCE,"Snapshot sans fenêtre de calcul, date as-of ou date d'ingestion.",False
+INCOME_SOURCE,financial_profiles,True,UNCERTAIN_NO_ASOF_OR_SNAPSHOT_PROVENANCE,"Snapshot sans date as-of, de création ou d'ingestion.",False
+MONTHLY_FAMILY_EXPENSES_MAD,financial_profiles,True,UNCERTAIN_NO_ASOF_OR_SNAPSHOT_PROVENANCE,"Snapshot ajouté dans l'enrichissement v2.0, sans date as-of.",False
+ADDITIONAL_MONTHLY_INCOME_MAD,financial_profiles,True,UNCERTAIN_NO_ASOF_OR_SNAPSHOT_PROVENANCE,"Snapshot ajouté dans l'enrichissement v2.0, sans date as-of.",False

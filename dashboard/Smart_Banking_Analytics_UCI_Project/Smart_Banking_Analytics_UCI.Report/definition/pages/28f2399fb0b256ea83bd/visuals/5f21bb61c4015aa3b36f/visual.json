@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5f21bb61c4015aa3b36f",
+  "position": {
+    "x": 260,
+    "y": 225,
+    "z": 0,
+    "height": 325,
+    "width": 790,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Monthly History Summary"
+                    }
+                  },
+                  "Property": "Période"
+                }
+              },
+              "queryRef": "Monthly History Summary.Période",
+              "nativeQueryRef": "Période",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Monthly History Summary"
+                        }
+                      },
+                      "Property": "Statut moyen de paiement"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(Monthly History Summary.Statut moyen de paiement)",
+              "nativeQueryRef": "Average of Statut moyen de paiement",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Statut moyen'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

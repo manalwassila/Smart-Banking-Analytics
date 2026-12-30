@@ -1,0 +1,60 @@
+{
+  "feature_sets": {
+    "A": [
+      "CREDIT_TYPE",
+      "AMOUNT_REQUESTED_MAD",
+      "CREDIT_TERM_MONTHS",
+      "MONTHLY_INCOME_MAD",
+      "MONTHLY_EXPENSES_MAD",
+      "EXISTING_DEBT_MAD",
+      "OTHER_MONTHLY_PAYMENTS_MAD",
+      "SAVINGS_MAD",
+      "AVG_ACCOUNT_BALANCE_MAD",
+      "INCOME_SOURCE",
+      "MONTHLY_FAMILY_EXPENSES_MAD",
+      "ADDITIONAL_MONTHLY_INCOME_MAD"
+    ],
+    "B": [
+      "CREDIT_TYPE",
+      "AMOUNT_REQUESTED_MAD",
+      "CREDIT_TERM_MONTHS",
+      "MONTHLY_INCOME_MAD",
+      "MONTHLY_EXPENSES_MAD",
+      "EXISTING_DEBT_MAD",
+      "OTHER_MONTHLY_PAYMENTS_MAD",
+      "SAVINGS_MAD",
+      "AVG_ACCOUNT_BALANCE_MAD",
+      "INCOME_SOURCE",
+      "MONTHLY_FAMILY_EXPENSES_MAD",
+      "ADDITIONAL_MONTHLY_INCOME_MAD",
+      "HOUSEHOLD_INCOME_MAD",
+      "TOTAL_COMMITMENTS_MAD",
+      "DISPOSABLE_INCOME_MAD",
+      "DEBT_TO_HOUSEHOLD_INCOME",
+      "COMMITMENTS_TO_HOUSEHOLD_INCOME",
+      "LOAN_TO_ANNUAL_HOUSEHOLD_INCOME",
+      "SAVINGS_TO_LOAN",
+      "BALANCE_TO_HOUSEHOLD_INCOME",
+      "ADDITIONAL_INCOME_SHARE",
+      "EXPENSE_TO_HOUSEHOLD_INCOME"
+    ],
+    "C": null,
+    "D": null
+  },
+  "selected_feature_set": "A (existing model retained)",
+  "note": "C/D non retenus faute d'un horodatage as-of auditable pour les autres snapshots/historiques; décision candidate basée train/validation.",
+  "selected_features": [
+    "CREDIT_TYPE",
+    "AMOUNT_REQUESTED_MAD",
+    "CREDIT_TERM_MONTHS",
+    "MONTHLY_INCOME_MAD",
+    "MONTHLY_EXPENSES_MAD",
+    "EXISTING_DEBT_MAD",
+    "OTHER_MONTHLY_PAYMENTS_MAD",
+    "SAVINGS_MAD",
+    "AVG_ACCOUNT_BALANCE_MAD",
+    "INCOME_SOURCE",
+    "MONTHLY_FAMILY_EXPENSES_MAD",
+    "ADDITIONAL_MONTHLY_INCOME_MAD"
+  ]
+}

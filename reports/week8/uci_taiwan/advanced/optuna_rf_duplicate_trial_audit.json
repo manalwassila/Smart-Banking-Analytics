@@ -1,0 +1,11 @@
+{
+  "finding": "Optuna trials 2 and 3 sampled exactly the same RandomForest hyperparameters as completed trial 0 after the study was resumed with a reset sampler seed. Trial 2 had two fold checkpoints matching trial 0 exactly; trial 3 was stopped before any fold completed. Both duplicate trials are marked FAIL. Trial 4 was explicitly enqueued with a distinct regularized parameter set and completed all three folds.",
+  "trials": [
+    {"trial": 0, "state": "COMPLETE", "duplicate_of": null, "folds_completed": 3},
+    {"trial": 1, "state": "FAIL", "duplicate_of": null, "folds_completed": 0},
+    {"trial": 2, "state": "FAIL", "duplicate_of": 0, "folds_completed": 2},
+    {"trial": 3, "state": "FAIL", "duplicate_of": 0, "folds_completed": 0},
+    {"trial": 4, "state": "COMPLETE", "duplicate_of": null, "folds_completed": 3}
+  ],
+  "holdout_used": false
+}

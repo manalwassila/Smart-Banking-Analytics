@@ -28,3 +28,15 @@ dashboard/backups/
 
 # Local audit snapshots; never publish these working backups
 reports/audit_backups/
+
+# UCI source-derived row-level exports and local launch diagnostics
+data/processed/uci_taiwan/*.csv
+reports/week8/web-final-*.log
+reports/week8/ml_optimization/derived/repayments_date_derived.csv
+reports/week8/uci_taiwan/advanced/temporal_ablation_oof_predictions.csv
+
+# Restricted Home Credit competition data and derived row-level extracts
+data/home_credit/
+data/external/home_credit/
+data/external/uci_default_credit_card/
+reports/week8/home_credit/derived/

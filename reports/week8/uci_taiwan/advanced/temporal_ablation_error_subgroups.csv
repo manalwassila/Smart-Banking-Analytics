@@ -1,0 +1,133 @@
+config,threshold_policy,feature,level,n,positives,tn,fp,fn,tp,recall,fpr
+RandomForest|B_existing67,fixed_0_5,delay_month_count,0,15896,1830,14064,2,1826,4,0.002185792349726776,0.00014218683349921798
+RandomForest|B_existing67,fixed_0_5,delay_month_count,1,3572,1070,2326,176,736,334,0.3121495327102804,0.07034372501998401
+RandomForest|B_existing67,fixed_0_5,delay_month_count,2,1532,612,803,117,362,250,0.4084967320261438,0.12717391304347825
+RandomForest|B_existing67,fixed_0_5,delay_month_count,3,936,471,364,101,230,241,0.5116772823779193,0.2172043010752688
+RandomForest|B_existing67,fixed_0_5,delay_month_count,4,767,445,194,128,166,279,0.6269662921348315,0.39751552795031053
+RandomForest|B_existing67,fixed_0_5,delay_month_count,5,237,142,41,54,30,112,0.7887323943661971,0.5684210526315789
+RandomForest|B_existing67,fixed_0_5,delay_month_count,6,1060,739,69,252,83,656,0.8876860622462788,0.7850467289719626
+RandomForest|B_existing67,fixed_0_5,recent_status,-1,4527,753,3767,7,750,3,0.00398406374501992,0.0018547959724430313
+RandomForest|B_existing67,fixed_0_5,recent_status,-2,2198,279,1917,2,274,5,0.017921146953405017,0.0010422094841063053
+RandomForest|B_existing67,fixed_0_5,recent_status,0,11781,1508,10264,9,1503,5,0.0033156498673740055,0.0008760829358512606
+RandomForest|B_existing67,fixed_0_5,recent_status,1,3000,1031,1845,124,867,164,0.15906886517943744,0.06297613001523616
+RandomForest|B_existing67,fixed_0_5,recent_status,2,2138,1483,64,591,38,1445,0.9743762643290627,0.9022900763358779
+RandomForest|B_existing67,fixed_0_5,recent_status,3,245,188,4,53,1,187,0.9946808510638298,0.9298245614035088
+RandomForest|B_existing67,fixed_0_5,recent_status,4,58,38,0,20,0,38,1.0,1.0
+RandomForest|B_existing67,fixed_0_5,recent_status,5,18,8,0,10,0,8,1.0,1.0
+RandomForest|B_existing67,fixed_0_5,recent_status,6,10,6,0,4,0,6,1.0,1.0
+RandomForest|B_existing67,fixed_0_5,recent_status,7,9,7,0,2,0,7,1.0,1.0
+RandomForest|B_existing67,fixed_0_5,recent_status,8,16,8,0,8,0,8,1.0,1.0
+RandomForest|B_existing67,fixed_0_5,age_band,<=24,2144,593,1432,119,344,249,0.41989881956155145,0.07672469374597034
+RandomForest|B_existing67,fixed_0_5,age_band,25-34,10493,2134,8011,348,1418,716,0.33552014995313967,0.04163177413566216
+RandomForest|B_existing67,fixed_0_5,age_band,35-44,7163,1554,5400,209,1021,533,0.342985842985843,0.03726154394722767
+RandomForest|B_existing67,fixed_0_5,age_band,45-54,3374,801,2466,107,522,279,0.34831460674157305,0.041585697629226585
+RandomForest|B_existing67,fixed_0_5,age_band,55+,826,227,552,47,128,99,0.43612334801762115,0.07846410684474124
+RandomForest|B_existing67,fixed_0_5,limit_band,"(9999.999, 50000.0]",6146,1977,3761,408,1126,851,0.430450177035913,0.0978651954905253
+RandomForest|B_existing67,fixed_0_5,limit_band,"(50000.0, 140000.0]",6067,1509,4310,248,906,603,0.3996023856858847,0.05440982887231242
+RandomForest|B_existing67,fixed_0_5,limit_band,"(140000.0, 240000.0]",6178,1083,4985,110,811,272,0.25115420129270544,0.021589793915603533
+RandomForest|B_existing67,fixed_0_5,limit_band,"(240000.0, 1000000.0]",5609,740,4805,64,590,150,0.20270270270270271,0.013144382830149928
+RandomForest|B_existing67,fixed_0_5,utilization_band,<=0,855,292,556,7,276,16,0.0547945205479452,0.012433392539964476
+RandomForest|B_existing67,fixed_0_5,utilization_band,0-.25,10652,1764,8776,112,1456,308,0.1746031746031746,0.012601260126012601
+RandomForest|B_existing67,fixed_0_5,utilization_band,.25-.5,3685,731,2823,131,402,329,0.45006839945280436,0.044346648612051454
+RandomForest|B_existing67,fixed_0_5,utilization_band,.5-.75,3896,977,2730,189,534,443,0.4534288638689867,0.06474820143884892
+RandomForest|B_existing67,fixed_0_5,utilization_band,.75-1,4405,1367,2701,337,695,672,0.49158741770299924,0.1109282422646478
+RandomForest|B_existing67,fixed_0_5,utilization_band,>1,507,178,275,54,70,108,0.6067415730337079,0.1641337386018237
+RandomForest|B_existing67,internal_fpr20,delay_month_count,0,15896,1830,13790,276,1714,116,0.0633879781420765,0.01962178302289208
+RandomForest|B_existing67,internal_fpr20,delay_month_count,1,3572,1070,962,1540,185,885,0.8271028037383178,0.6155075939248601
+RandomForest|B_existing67,internal_fpr20,delay_month_count,2,1532,612,45,875,7,605,0.988562091503268,0.9510869565217391
+RandomForest|B_existing67,internal_fpr20,delay_month_count,3,936,471,0,465,0,471,1.0,1.0
+RandomForest|B_existing67,internal_fpr20,delay_month_count,4,767,445,1,321,0,445,1.0,0.9968944099378882
+RandomForest|B_existing67,internal_fpr20,delay_month_count,5,237,142,0,95,0,142,1.0,1.0
+RandomForest|B_existing67,internal_fpr20,delay_month_count,6,1060,739,0,321,0,739,1.0,1.0
+RandomForest|B_existing67,internal_fpr20,recent_status,-1,4527,753,3311,463,520,233,0.3094289508632138,0.1226815050344462
+RandomForest|B_existing67,internal_fpr20,recent_status,-2,2198,279,1701,218,179,100,0.35842293906810035,0.11360083376758728
+RandomForest|B_existing67,internal_fpr20,recent_status,0,11781,1508,9316,957,1128,380,0.2519893899204244,0.09315681884551738
+RandomForest|B_existing67,internal_fpr20,recent_status,1,3000,1031,470,1499,79,952,0.9233753637245393,0.7613001523616049
+RandomForest|B_existing67,internal_fpr20,recent_status,2,2138,1483,0,655,0,1483,1.0,1.0
+RandomForest|B_existing67,internal_fpr20,recent_status,3,245,188,0,57,0,188,1.0,1.0
+RandomForest|B_existing67,internal_fpr20,recent_status,4,58,38,0,20,0,38,1.0,1.0
+RandomForest|B_existing67,internal_fpr20,recent_status,5,18,8,0,10,0,8,1.0,1.0
+RandomForest|B_existing67,internal_fpr20,recent_status,6,10,6,0,4,0,6,1.0,1.0
+RandomForest|B_existing67,internal_fpr20,recent_status,7,9,7,0,2,0,7,1.0,1.0
+RandomForest|B_existing67,internal_fpr20,recent_status,8,16,8,0,8,0,8,1.0,1.0
+RandomForest|B_existing67,internal_fpr20,age_band,<=24,2144,593,1097,454,176,417,0.7032040472175379,0.2927143778207608
+RandomForest|B_existing67,internal_fpr20,age_band,25-34,10493,2134,6654,1705,792,1342,0.6288659793814433,0.20397176695777006
+RandomForest|B_existing67,internal_fpr20,age_band,35-44,7163,1554,4586,1023,588,966,0.6216216216216216,0.18238545195221964
+RandomForest|B_existing67,internal_fpr20,age_band,45-54,3374,801,2018,555,291,510,0.6367041198501873,0.21570151574038088
+RandomForest|B_existing67,internal_fpr20,age_band,55+,826,227,443,156,59,168,0.7400881057268722,0.2604340567612688
+RandomForest|B_existing67,internal_fpr20,limit_band,"(9999.999, 50000.0]",6146,1977,2679,1490,532,1445,0.7309054122407689,0.3573998560805949
+RandomForest|B_existing67,internal_fpr20,limit_band,"(50000.0, 140000.0]",6067,1509,3497,1061,495,1014,0.6719681908548708,0.23277753400614304
+RandomForest|B_existing67,internal_fpr20,limit_band,"(140000.0, 240000.0]",6178,1083,4269,826,493,590,0.5447830101569714,0.1621197252208047
+RandomForest|B_existing67,internal_fpr20,limit_band,"(240000.0, 1000000.0]",5609,740,4353,516,386,354,0.4783783783783784,0.1059765865680838
+RandomForest|B_existing67,internal_fpr20,utilization_band,<=0,855,292,62,501,8,284,0.9726027397260274,0.8898756660746003
+RandomForest|B_existing67,internal_fpr20,utilization_band,0-.25,10652,1764,7611,1277,940,824,0.4671201814058957,0.14367686768676868
+RandomForest|B_existing67,internal_fpr20,utilization_band,.25-.5,3685,731,2462,492,224,507,0.6935704514363885,0.16655382532159782
+RandomForest|B_existing67,internal_fpr20,utilization_band,.5-.75,3896,977,2368,551,330,647,0.6622313203684749,0.18876327509421034
+RandomForest|B_existing67,internal_fpr20,utilization_band,.75-1,4405,1367,2085,953,367,1000,0.731528895391368,0.3136932192231731
+RandomForest|B_existing67,internal_fpr20,utilization_band,>1,507,178,210,119,37,141,0.7921348314606742,0.3617021276595745
+RandomForest|C_existing_plus_temporal,fixed_0_5,delay_month_count,0,15896,1830,14061,5,1829,1,0.000546448087431694,0.00035546708374804495
+RandomForest|C_existing_plus_temporal,fixed_0_5,delay_month_count,1,3572,1070,2318,184,736,334,0.3121495327102804,0.07354116706634692
+RandomForest|C_existing_plus_temporal,fixed_0_5,delay_month_count,2,1532,612,801,119,360,252,0.4117647058823529,0.12934782608695652
+RandomForest|C_existing_plus_temporal,fixed_0_5,delay_month_count,3,936,471,354,111,224,247,0.524416135881104,0.23870967741935484
+RandomForest|C_existing_plus_temporal,fixed_0_5,delay_month_count,4,767,445,182,140,157,288,0.647191011235955,0.43478260869565216
+RandomForest|C_existing_plus_temporal,fixed_0_5,delay_month_count,5,237,142,34,61,26,116,0.8169014084507042,0.6421052631578947
+RandomForest|C_existing_plus_temporal,fixed_0_5,delay_month_count,6,1060,739,53,268,65,674,0.912043301759134,0.8348909657320872
+RandomForest|C_existing_plus_temporal,fixed_0_5,recent_status,-1,4527,753,3759,15,746,7,0.009296148738379814,0.00397456279809221
+RandomForest|C_existing_plus_temporal,fixed_0_5,recent_status,-2,2198,279,1914,5,277,2,0.007168458781362007,0.0026055237102657635
+RandomForest|C_existing_plus_temporal,fixed_0_5,recent_status,0,11781,1508,10261,12,1498,10,0.006631299734748011,0.001168110581135014
+RandomForest|C_existing_plus_temporal,fixed_0_5,recent_status,1,3000,1031,1808,161,836,195,0.18913676042677013,0.08176739461655663
+RandomForest|C_existing_plus_temporal,fixed_0_5,recent_status,2,2138,1483,59,596,39,1444,0.973701955495617,0.9099236641221374
+RandomForest|C_existing_plus_temporal,fixed_0_5,recent_status,3,245,188,2,55,1,187,0.9946808510638298,0.9649122807017544
+RandomForest|C_existing_plus_temporal,fixed_0_5,recent_status,4,58,38,0,20,0,38,1.0,1.0
+RandomForest|C_existing_plus_temporal,fixed_0_5,recent_status,5,18,8,0,10,0,8,1.0,1.0
+RandomForest|C_existing_plus_temporal,fixed_0_5,recent_status,6,10,6,0,4,0,6,1.0,1.0
+RandomForest|C_existing_plus_temporal,fixed_0_5,recent_status,7,9,7,0,2,0,7,1.0,1.0
+RandomForest|C_existing_plus_temporal,fixed_0_5,recent_status,8,16,8,0,8,0,8,1.0,1.0
+RandomForest|C_existing_plus_temporal,fixed_0_5,age_band,<=24,2144,593,1432,119,338,255,0.4300168634064081,0.07672469374597034
+RandomForest|C_existing_plus_temporal,fixed_0_5,age_band,25-34,10493,2134,7993,366,1406,728,0.34114339268978444,0.043785141763368826
+RandomForest|C_existing_plus_temporal,fixed_0_5,age_band,35-44,7163,1554,5386,223,1009,545,0.3507078507078507,0.039757532536994114
+RandomForest|C_existing_plus_temporal,fixed_0_5,age_band,45-54,3374,801,2445,128,518,283,0.3533083645443196,0.04974737660318694
+RandomForest|C_existing_plus_temporal,fixed_0_5,age_band,55+,826,227,547,52,126,101,0.44493392070484583,0.08681135225375626
+RandomForest|C_existing_plus_temporal,fixed_0_5,limit_band,"(9999.999, 50000.0]",6146,1977,3739,430,1108,869,0.4395548811330298,0.10314224034540657
+RandomForest|C_existing_plus_temporal,fixed_0_5,limit_band,"(50000.0, 140000.0]",6067,1509,4289,269,893,616,0.40821736249171636,0.05901711276875823
+RandomForest|C_existing_plus_temporal,fixed_0_5,limit_band,"(140000.0, 240000.0]",6178,1083,4977,118,806,277,0.25577100646352724,0.023159960745829246
+RandomForest|C_existing_plus_temporal,fixed_0_5,limit_band,"(240000.0, 1000000.0]",5609,740,4798,71,590,150,0.20270270270270271,0.014582049702197576
+RandomForest|C_existing_plus_temporal,fixed_0_5,utilization_band,<=0,855,292,549,14,278,14,0.04794520547945205,0.02486678507992895
+RandomForest|C_existing_plus_temporal,fixed_0_5,utilization_band,0-.25,10652,1764,8752,136,1453,311,0.17630385487528344,0.0153015301530153
+RandomForest|C_existing_plus_temporal,fixed_0_5,utilization_band,.25-.5,3685,731,2808,146,392,339,0.4637482900136799,0.04942450914014895
+RandomForest|C_existing_plus_temporal,fixed_0_5,utilization_band,.5-.75,3896,977,2724,195,524,453,0.46366427840327534,0.06680369989722508
+RandomForest|C_existing_plus_temporal,fixed_0_5,utilization_band,.75-1,4405,1367,2694,344,678,689,0.5040234089246525,0.11323238973008558
+RandomForest|C_existing_plus_temporal,fixed_0_5,utilization_band,>1,507,178,276,53,72,106,0.5955056179775281,0.16109422492401215
+RandomForest|C_existing_plus_temporal,internal_fpr20,delay_month_count,0,15896,1830,13682,384,1679,151,0.0825136612021858,0.027299872031849852
+RandomForest|C_existing_plus_temporal,internal_fpr20,delay_month_count,1,3572,1070,1140,1362,236,834,0.7794392523364486,0.5443645083932853
+RandomForest|C_existing_plus_temporal,internal_fpr20,delay_month_count,2,1532,612,70,850,13,599,0.9787581699346405,0.9239130434782609
+RandomForest|C_existing_plus_temporal,internal_fpr20,delay_month_count,3,936,471,0,465,0,471,1.0,1.0
+RandomForest|C_existing_plus_temporal,internal_fpr20,delay_month_count,4,767,445,0,322,0,445,1.0,1.0
+RandomForest|C_existing_plus_temporal,internal_fpr20,delay_month_count,5,237,142,0,95,0,142,1.0,1.0
+RandomForest|C_existing_plus_temporal,internal_fpr20,delay_month_count,6,1060,739,0,321,0,739,1.0,1.0
+RandomForest|C_existing_plus_temporal,internal_fpr20,recent_status,-1,4527,753,3297,477,523,230,0.3054448871181939,0.12639109697933226
+RandomForest|C_existing_plus_temporal,internal_fpr20,recent_status,-2,2198,279,1700,219,176,103,0.36917562724014336,0.11412193850964043
+RandomForest|C_existing_plus_temporal,internal_fpr20,recent_status,0,11781,1508,9438,835,1154,354,0.23474801061007958,0.0812810279373114
+RandomForest|C_existing_plus_temporal,internal_fpr20,recent_status,1,3000,1031,457,1512,75,956,0.92725509214355,0.7679024885728797
+RandomForest|C_existing_plus_temporal,internal_fpr20,recent_status,2,2138,1483,0,655,0,1483,1.0,1.0
+RandomForest|C_existing_plus_temporal,internal_fpr20,recent_status,3,245,188,0,57,0,188,1.0,1.0
+RandomForest|C_existing_plus_temporal,internal_fpr20,recent_status,4,58,38,0,20,0,38,1.0,1.0
+RandomForest|C_existing_plus_temporal,internal_fpr20,recent_status,5,18,8,0,10,0,8,1.0,1.0
+RandomForest|C_existing_plus_temporal,internal_fpr20,recent_status,6,10,6,0,4,0,6,1.0,1.0
+RandomForest|C_existing_plus_temporal,internal_fpr20,recent_status,7,9,7,0,2,0,7,1.0,1.0
+RandomForest|C_existing_plus_temporal,internal_fpr20,recent_status,8,16,8,0,8,0,8,1.0,1.0
+RandomForest|C_existing_plus_temporal,internal_fpr20,age_band,<=24,2144,593,1109,442,177,416,0.7015177065767285,0.28497743391360414
+RandomForest|C_existing_plus_temporal,internal_fpr20,age_band,25-34,10493,2134,6691,1668,808,1326,0.6213683223992502,0.19954540016748415
+RandomForest|C_existing_plus_temporal,internal_fpr20,age_band,35-44,7163,1554,4607,1002,592,962,0.6190476190476191,0.17864146906756997
+RandomForest|C_existing_plus_temporal,internal_fpr20,age_band,45-54,3374,801,2035,538,288,513,0.6404494382022472,0.2090944422852701
+RandomForest|C_existing_plus_temporal,internal_fpr20,age_band,55+,826,227,450,149,63,164,0.7224669603524229,0.24874791318864775
+RandomForest|C_existing_plus_temporal,internal_fpr20,limit_band,"(9999.999, 50000.0]",6146,1977,2684,1485,522,1455,0.7359635811836115,0.3562005277044855
+RandomForest|C_existing_plus_temporal,internal_fpr20,limit_band,"(50000.0, 140000.0]",6067,1509,3566,992,520,989,0.655400927766733,0.21763931548924967
+RandomForest|C_existing_plus_temporal,internal_fpr20,limit_band,"(140000.0, 240000.0]",6178,1083,4299,796,497,586,0.541089566020314,0.1562315996074583
+RandomForest|C_existing_plus_temporal,internal_fpr20,limit_band,"(240000.0, 1000000.0]",5609,740,4343,526,389,351,0.4743243243243243,0.10803039638529473
+RandomForest|C_existing_plus_temporal,internal_fpr20,utilization_band,<=0,855,292,62,501,7,285,0.976027397260274,0.8898756660746003
+RandomForest|C_existing_plus_temporal,internal_fpr20,utilization_band,0-.25,10652,1764,7606,1282,948,816,0.46258503401360546,0.14423942394239425
+RandomForest|C_existing_plus_temporal,internal_fpr20,utilization_band,.25-.5,3685,731,2486,468,229,502,0.6867305061559508,0.15842924847664183
+RandomForest|C_existing_plus_temporal,internal_fpr20,utilization_band,.5-.75,3896,977,2405,514,332,645,0.6601842374616171,0.17608770126755738
+RandomForest|C_existing_plus_temporal,internal_fpr20,utilization_band,.75-1,4405,1367,2121,917,374,993,0.7264081931236284,0.30184331797235026
+RandomForest|C_existing_plus_temporal,internal_fpr20,utilization_band,>1,507,178,212,117,38,140,0.7865168539325843,0.3556231003039514

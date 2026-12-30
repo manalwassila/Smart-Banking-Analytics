@@ -1,0 +1,78 @@
+table 'Payment Status Distribution'
+	lineageTag: 9e1c7516-49da-4e58-9797-fc8d1e5f0f96
+
+	column 'Ordre du mois'
+		dataType: int64
+		lineageTag: 75c0520c-c3c9-4bce-bf07-60eccf34c342
+		summarizeBy: none
+		sourceColumn: month_index
+
+	column Période
+		dataType: string
+		lineageTag: 11c30641-18b5-4ba8-af1a-bc6bed33cd0c
+		summarizeBy: none
+		sourceColumn: period_label
+		sortByColumn: 'Ordre chronologique'
+
+	column 'Code statut paiement'
+		dataType: int64
+		isHidden
+		lineageTag: 9082e5d5-6ca9-4126-ba91-52bdc4f00c18
+		summarizeBy: none
+		sourceColumn: payment_status
+
+	column 'Cible observée'
+		dataType: int64
+		isHidden
+		lineageTag: dfd28b74-b62c-4ae1-bc0d-8254032f160a
+		summarizeBy: none
+		sourceColumn: default_next_month
+
+	column 'Mois clients'
+		dataType: int64
+		lineageTag: f1e878db-5810-44ae-baa6-ac869b828828
+		summarizeBy: sum
+		sourceColumn: client_months
+
+	column 'Clients distincts'
+		dataType: int64
+		lineageTag: 0e1e9163-6a79-4534-a0b8-bf74b7822c49
+		summarizeBy: sum
+		sourceColumn: distinct_clients
+
+	column 'Statut de paiement'
+		dataType: string
+		lineageTag: e8514aa5-f63b-429c-bb24-15c1b5c97b10
+		summarizeBy: none
+		sourceColumn: payment_status_label
+		sortByColumn: 'Code statut paiement'
+
+	column 'Défaut le mois suivant'
+		dataType: string
+		lineageTag: bb31b30c-2dd4-4bda-a773-331469997a24
+		summarizeBy: none
+		sourceColumn: default_label
+		sortByColumn: 'Cible observée'
+
+	column 'Ordre chronologique'
+		dataType: int64
+		isHidden
+		lineageTag: ffe07079-f220-44d8-852e-7aafbbfa3e3e
+		summarizeBy: none
+		sourceColumn: chronological_month
+
+	partition 'Payment Status Distribution' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_payment_status_distribution"]}[Data],
+				    EntiersSurs = Table.TransformColumns(Data, {{"month_index", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans month_index", Int64.Type}, {"payment_status", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans payment_status", Int64.Type}, {"default_next_month", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans default_next_month", Int64.Type}, {"client_months", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans client_months", Int64.Type}, {"distinct_clients", each if _ = null then null else let n = Number.FromText(Text.From(_), "en-US") in if Number.RoundDown(n) = n then Int64.From(n) else error "Valeur non entière dans distinct_clients", Int64.Type}}),
+				    Étape1 = Table.AddColumn(EntiersSurs, "payment_status_label", each if [payment_status] = -1 then "Paiement à temps" else if [payment_status] >= 1 and [payment_status] <= 8 then "Retard de " & Text.From([payment_status]) & " mois" else if [payment_status] = 9 then "Retard de 9 mois ou plus" else "Code non documenté (" & Text.From([payment_status]) & ")", type text),
+				    Étape2 = Table.AddColumn(Étape1, "default_label", each if [default_next_month] = 1 then "Défaut le mois suivant" else if [default_next_month] = 0 then "Sans défaut le mois suivant" else "Code non documenté", type text),
+				    Étape3 = Table.AddColumn(Étape2, "chronological_month", each [month_index], Int64.Type)
+				in
+				    Étape3
+
+	annotation PBI_ResultType = Table
+

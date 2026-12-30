@@ -38,3 +38,9 @@ Le `DATABASE_URL` a été fourni uniquement en mémoire pendant les imports; auc
 ## Vérification locale du suivi — 12 décembre 2026
 
 PostgreSQL 18.4 répond sur `127.0.0.1:5433`; `smart_banking_db` est accessible via le `.env` local (ignoré par Git). L'utilisateur a déjà appliqué la migration additive `database/week7_web_history.sql`; elle n'a pas été rejouée. Le vérificateur BI en lecture seule confirme neuf tables source aux volumes attendus, 13 clés étrangères publiques, 14 vues `bi`, 50 000 demandes et 15 492 prédictions. Une analyse et une simulation Web ont été écrites dans `public.web_analysis_history`, relues en SQL et retrouvées via `/api/history` après redémarrage. Aucun réimport des CSV n'a été effectué dans ce suivi.
+
+## Configuration confirmée — 15 décembre 2026
+
+Le service Windows PostgreSQL 18 est confirmé actif par l'administrateur sur le port 5432; 5433 n'écoute pas. Le fichier de configuration local `.env` utilise maintenant le même hôte, port et base `smart_banking_db`; seul le port a été modifié. Les anciens paragraphes ci-dessus relatent l'état historique de décembre 2026 et ne décrivent plus le port courant.
+
+Le schéma séparé `uci_taiwan` est désormais créé dans cette base. Le script transactionnel `src/data_pipeline/import_uci_postgres.py` est idempotent et protège contre les collisions de clés dont le contenu diffère. Deux exécutions ont confirmé les mêmes volumes: 30 000 clients, 180 000 historiques mensuels, 30 000 cibles et 30 000 enregistrements de features. Les tables `predictions` et `metrics` sont vides, car aucune prédiction ni métrique factice n'a été chargée. Huit vues analytiques existent; les 14 tables du schéma `public` sont inchangées.

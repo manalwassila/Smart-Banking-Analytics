@@ -1,0 +1,7 @@
+{
+  "status": "ok",
+  "rows_explained": 250,
+  "features": 147,
+  "explains": "base classifier output before probability calibration",
+  "used_for_selection": false
+}

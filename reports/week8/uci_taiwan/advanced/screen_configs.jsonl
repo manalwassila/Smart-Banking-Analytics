@@ -1,0 +1,13 @@
+{"config_id": "55f8d574c78190cc", "stage": "screen", "feature_set": "raw23", "model": "LogisticRegression", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "e3454053b0d38783", "stage": "screen", "feature_set": "raw23", "model": "RandomForest", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "f2d93ca0cbe97117", "stage": "screen", "feature_set": "raw23", "model": "XGBoost", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "6d209d48273d809a", "stage": "screen", "feature_set": "raw23", "model": "HistGradientBoosting", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "d3df4c51fc725e63", "stage": "screen", "feature_set": "raw23", "model": "ExtraTrees", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "1809aa19a41a3419", "stage": "screen", "feature_set": "raw23", "model": "CatBoost", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "1de14da7152c3617", "stage": "screen", "feature_set": "raw23", "model": "LightGBM", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "1089b8aef053c45a", "stage": "screen", "feature_set": "engineered67", "model": "LogisticRegression", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "6194d11b82d732df", "stage": "screen", "feature_set": "engineered67", "model": "RandomForest", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "2c10192473a9b992", "stage": "screen", "feature_set": "engineered67", "model": "XGBoost", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "1a749ad2b2e8440d", "stage": "screen", "feature_set": "engineered67", "model": "HistGradientBoosting", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "065765695c64d49c", "stage": "screen", "feature_set": "engineered67", "model": "ExtraTrees", "weighted": false, "sampler": "none", "params": {}}
+{"config_id": "07547ce162044573", "stage": "screen", "feature_set": "engineered67", "model": "LightGBM", "weighted": false, "sampler": "none", "params": {}}

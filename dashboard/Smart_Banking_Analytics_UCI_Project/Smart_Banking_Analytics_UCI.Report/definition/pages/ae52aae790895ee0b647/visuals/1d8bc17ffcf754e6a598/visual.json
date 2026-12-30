@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1d8bc17ffcf754e6a598",
+  "position": {
+    "x": 260,
+    "y": 575,
+    "z": 2,
+    "height": 350,
+    "width": 790,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Profiles"
+                    }
+                  },
+                  "Property": "Niveau d’études"
+                }
+              },
+              "queryRef": "Risk Profiles.Niveau d’études",
+              "nativeQueryRef": "Niveau d’études",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Profiles"
+                    }
+                  },
+                  "Property": "Situation matrimoniale"
+                }
+              },
+              "queryRef": "Risk Profiles.Situation matrimoniale",
+              "nativeQueryRef": "Situation matrimoniale",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Risk Profiles"
+                        }
+                      },
+                      "Property": "Effectif clients"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Risk Profiles.Effectif clients)",
+              "nativeQueryRef": "Sum of Effectif clients",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Taux de défaut pondéré par segment"
+                }
+              },
+              "queryRef": "Key Measures.Taux de défaut pondéré par segment",
+              "nativeQueryRef": "Taux de défaut pondéré par segment",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Défaut par profil'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

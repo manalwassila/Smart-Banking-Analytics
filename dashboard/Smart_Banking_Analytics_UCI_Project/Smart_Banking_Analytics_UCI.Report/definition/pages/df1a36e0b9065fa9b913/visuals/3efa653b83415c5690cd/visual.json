@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3efa653b83415c5690cd",
+  "position": {
+    "x": 1080,
+    "y": 225,
+    "z": 1,
+    "height": 325,
+    "width": 790,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OOF Predictions"
+                    }
+                  },
+                  "Property": "Résultat de classification"
+                }
+              },
+              "queryRef": "OOF Predictions.Résultat de classification",
+              "nativeQueryRef": "Résultat de classification",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Cas OOF RF-B brut"
+                }
+              },
+              "queryRef": "Key Measures.Cas OOF RF-B brut",
+              "nativeQueryRef": "Cas OOF RF-B brut",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Classification RF-B'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

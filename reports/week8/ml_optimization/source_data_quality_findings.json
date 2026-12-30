@@ -1,0 +1,28 @@
+{
+  "raw_inputs_sha256": {
+    "credit_applications.csv": "8753280d7f902e1824785feff6a2abb1fdb3f771734b80b7d4727986bd085c28",
+    "repayments.csv": "608c2a4de32601191a69759add7358e3759aabd3977f72bb5dd86af176e90c66",
+    "credit_history.csv": "d4dba07367a470567180194fd097bbf60874c0565177b3b7d4647127eb36b6b0",
+    "bureau_monthly.csv": "04c6661bfb7a0bba2ea5cecb85fc7b623458d585cb33a576816d222bec99bf6c"
+  },
+  "raw_csv_modified": false,
+  "generator_or_versioned_generation_source_found": false,
+  "git_data_provenance": "All raw CSVs first appear in commit f0f7763 (2026-11-18); no generator script/source, seed, upstream URL or file-level provenance is present in project history.",
+  "application_clients_total": 50000,
+  "early_non_test_applications_used_for_label_association": 39975,
+  "early_non_test_date_boundary_exclusive": "2025-05-26",
+  "reserved_final_20pct_dates_used_for_label_association": false,
+  "repayment_rows": 600000,
+  "source_delay_matches_calendar_date_difference": 110411,
+  "source_delay_mismatches": 489589,
+  "source_delay_mismatch_percent": 81.59816666666667,
+  "mismatches_on_same_calendar_date_with_negative_source_delay": 489589,
+  "mismatches_other_than_same_day_negative": 0,
+  "positive_date_difference_rows_matching_source_delay": 90992,
+  "late_flag_matches_calendar_date_sign_all_rows": true,
+  "strict_prior_repayment_rows_early_apps": 328937,
+  "strict_prior_delay_mismatches_early_apps": 268628,
+  "strict_prior_repayment_rows_all_apps": 447927,
+  "strict_prior_delay_mismatches_all_apps": 365716,
+  "correction_decision": "Provide an explicitly date-derived audit column and retain the source value. Do not overwrite or use it as proof of as-of availability; same-day negative source delays remain unresolved because time-of-day/source rule/generator are absent."
+}

@@ -1,0 +1,17 @@
+{
+  "completed_trials": 5,
+  "best_value": 0.5582750257069916,
+  "best_params": {
+    "n_estimators": 300,
+    "max_depth": 3,
+    "learning_rate": 0.08179722253960459,
+    "subsample": 0.6644525308138558,
+    "colsample_bytree": 0.7835202928290756,
+    "reg_alpha": 0.043684013332598956,
+    "reg_lambda": 1.9127696039859174,
+    "min_child_weight": 7,
+    "scale_pos_weight": 1.0
+  },
+  "study_db": "C:\\Users\\hibaa\\smart-banking-analytics\\reports\\week8\\uci_taiwan\\advanced\\optuna_xgboost_eng67.db",
+  "use_test": false
+}

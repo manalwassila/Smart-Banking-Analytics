@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7b32628e085153d6baa7",
+  "position": {
+    "x": 1080,
+    "y": 225,
+    "z": 1,
+    "height": 325,
+    "width": 790,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Profiles"
+                    }
+                  },
+                  "Property": "Tranche d’âge"
+                }
+              },
+              "queryRef": "Risk Profiles.Tranche d’âge",
+              "nativeQueryRef": "Tranche d’âge",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Risk Profiles"
+                        }
+                      },
+                      "Property": "Effectif clients"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Risk Profiles.Effectif clients)",
+              "nativeQueryRef": "Sum of Effectif clients",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Clients par âge'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

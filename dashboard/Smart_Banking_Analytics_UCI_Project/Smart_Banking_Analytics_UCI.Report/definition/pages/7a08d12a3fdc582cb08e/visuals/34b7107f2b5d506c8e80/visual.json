@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "34b7107f2b5d506c8e80",
+  "position": {
+    "x": 260,
+    "y": 575,
+    "z": 2,
+    "height": 350,
+    "width": 790,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OOF Predictions"
+                    }
+                  },
+                  "Property": "Résultat de classification"
+                }
+              },
+              "queryRef": "OOF Predictions.Résultat de classification",
+              "nativeQueryRef": "Résultat de classification",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Cas OOF RF-B brut"
+                }
+              },
+              "queryRef": "Key Measures.Cas OOF RF-B brut",
+              "nativeQueryRef": "Cas OOF RF-B brut",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Classification RF-B'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

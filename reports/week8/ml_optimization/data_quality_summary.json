@@ -1,0 +1,126 @@
+{
+  "tables": {
+    "assets.csv": {
+      "rows": 50000,
+      "columns": 10,
+      "file_bytes": 1963990,
+      "duplicate_rows": 0,
+      "duplicate_client_keys": 0,
+      "missing_cells": 0,
+      "missing_rate": 0.0,
+      "memory_mb": 6.47
+    },
+    "bureau_monthly.csv": {
+      "rows": 300000,
+      "columns": 8,
+      "file_bytes": 14935586,
+      "duplicate_rows": 0,
+      "duplicate_client_keys": 250133,
+      "missing_cells": 0,
+      "missing_rate": 0.0,
+      "memory_mb": 35.19
+    },
+    "clients.csv": {
+      "rows": 50000,
+      "columns": 19,
+      "file_bytes": 5944722,
+      "duplicate_rows": 0,
+      "duplicate_client_keys": 0,
+      "missing_cells": 0,
+      "missing_rate": 0.0,
+      "memory_mb": 37.81
+    },
+    "credit_applications.csv": {
+      "rows": 50000,
+      "columns": 12,
+      "file_bytes": 5298916,
+      "duplicate_rows": 0,
+      "duplicate_client_keys": 0,
+      "missing_cells": 0,
+      "missing_rate": 0.0,
+      "memory_mb": 16.99
+    },
+    "credit_history.csv": {
+      "rows": 82500,
+      "columns": 9,
+      "file_bytes": 5231277,
+      "duplicate_rows": 0,
+      "duplicate_client_keys": 42107,
+      "missing_cells": 0,
+      "missing_rate": 0.0,
+      "memory_mb": 21.08
+    },
+    "decision_scenarios.csv": {
+      "rows": 50000,
+      "columns": 12,
+      "file_bytes": 6062482,
+      "duplicate_rows": 0,
+      "duplicate_client_keys": 0,
+      "missing_cells": 18009,
+      "missing_rate": 0.030015,
+      "memory_mb": 21.63
+    },
+    "financial_profiles.csv": {
+      "rows": 50000,
+      "columns": 15,
+      "file_bytes": 4430051,
+      "duplicate_rows": 0,
+      "duplicate_client_keys": 0,
+      "missing_cells": 0,
+      "missing_rate": 0.0,
+      "memory_mb": 9.34
+    },
+    "insurance.csv": {
+      "rows": 50000,
+      "columns": 7,
+      "file_bytes": 1929018,
+      "duplicate_rows": 0,
+      "duplicate_client_keys": 0,
+      "missing_cells": 0,
+      "missing_rate": 0.0,
+      "memory_mb": 7.1
+    },
+    "repayments.csv": {
+      "rows": 600000,
+      "columns": 10,
+      "file_bytes": 37031156,
+      "duplicate_rows": 0,
+      "duplicate_client_keys": 550000,
+      "missing_cells": 0,
+      "missing_rate": 0.0,
+      "memory_mb": 113.3
+    }
+  },
+  "joined_applications": 50000,
+  "target_positives": 9438,
+  "target_rate": 0.18876,
+  "split": {
+    "train": {
+      "rows": 30085,
+      "positives": 5683,
+      "positive_rate": 0.1888981219877015,
+      "from": "2023-01-01",
+      "to": "2024-10-18"
+    },
+    "validation": {
+      "rows": 9890,
+      "positives": 1869,
+      "positive_rate": 0.18897876643073813,
+      "from": "2024-10-19",
+      "to": "2025-05-25"
+    },
+    "historical_test": {
+      "rows": 10025,
+      "positives": 1886,
+      "positive_rate": 0.18812967581047382,
+      "from": "2025-05-26",
+      "to": "2025-12-30"
+    }
+  },
+  "financial_formula_checks": {
+    "household_income_mismatch": 0,
+    "commitments_mismatch": 0,
+    "disposable_income_mismatch": 0
+  },
+  "raw_files_mutated": false
+}

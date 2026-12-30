@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "84f1f51f23da553995ec",
+  "position": {
+    "x": 1080,
+    "y": 225,
+    "z": 1,
+    "height": 325,
+    "width": 790,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Registry"
+                    }
+                  },
+                  "Property": "Identifiant modèle"
+                }
+              },
+              "queryRef": "Model Registry.Identifiant modèle",
+              "nativeQueryRef": "Identifiant modèle",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Registry"
+                    }
+                  },
+                  "Property": "Empreinte SHA-256 du modèle"
+                }
+              },
+              "queryRef": "Model Registry.Empreinte SHA-256 du modèle",
+              "nativeQueryRef": "Empreinte SHA-256 du modèle",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model Registry"
+                    }
+                  },
+                  "Property": "Date de création"
+                }
+              },
+              "queryRef": "Model Registry.Date de création",
+              "nativeQueryRef": "Date de création",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Registre des modèles'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "status": "experimental_candidate_not_active",
+  "dataset": "UCI Default of Credit Card Clients, 30,000 rows; model fit uses 24,000 development rows only",
+  "model_selection": "highest grouped 3-fold development OOF Average Precision; not independent due candidate comparison on same folds",
+  "validation": "StratifiedGroupKFold 3 folds, grouping exact profile on 23 raw predictors; no profile overlap",
+  "locked_holdout": "6,000-row historical holdout excluded; previously consulted in earlier phase and not used here",
+  "model": "RandomForestClassifier",
+  "features": "67 raw + deterministic row-local financial-history derivations; see reports/week8/uci_taiwan/feature_catalog.csv",
+  "hyperparameters": {
+    "n_estimators": 250,
+    "max_depth": 6,
+    "min_samples_leaf": 20,
+    "min_samples_split": 10,
+    "max_features": 0.6,
+    "class_weight": null
+  },
+  "threshold": 0.5,
+  "selection_oof_metrics": {
+    "average_precision": 0.557594436957441,
+    "roc_auc": 0.784855226848103,
+    "accuracy": 0.822375,
+    "precision": 0.6932742054693274,
+    "recall": 0.35336221510642307,
+    "f1": 0.46812227074235807,
+    "f2": 0.39178013532704037,
+    "confusion_matrix_tn_fp_fn_tp": [
+      17861,
+      830,
+      3433,
+      1876
+    ]
+  },
+  "limitations": [
+    "No reliable superiority over LightGBM was demonstrated",
+    "No individual calendar timestamp; no temporal validation possible",
+    "Dataset population and target are Taiwan credit-card delinquency, not Moroccan bank credit risk"
+  ],
+  "threshold_note": "0.5 is retained as the fixed threshold from the grouped OOF ranking table; alternative operational threshold policy requires a pre-specified cost/FPR objective and independent validation",
+  "source_code": [
+    "src/ml_optimization/uci_taiwan_advanced.py",
+    "src/ml_optimization/uci_taiwan_experiment.py"
+  ],
+  "application_postgres_powerbi_modified": false,
+  "test_suite_modified": false,
+  "holdout_used": false,
+  "model_seed": 42,
+  "split_seed": 2026
+}

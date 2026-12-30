@@ -2,74 +2,92 @@ table 'S6 Model Comparison Validation'
 	lineageTag: 21888ac30027564fb159c93bf796fdb4
 
 	column model
+		lineageTag: 28daf5f2-0439-44ab-be71-14b74a14f86e
 		isNameInferred
 		sourceColumn: [model]
 
 	column version
+		lineageTag: d13dbc47-a507-4a9a-ad99-995205bf9f6d
 		isNameInferred
 		sourceColumn: [version]
 
 	column threshold
+		lineageTag: 638bfed9-7165-4400-8e7e-9fcea79159f9
 		isNameInferred
 		sourceColumn: [threshold]
 
 	column accuracy
+		lineageTag: 29c5b5cc-1d02-405d-8f98-0234a12cd0f4
 		isNameInferred
 		sourceColumn: [accuracy]
 
 	column precision_default
+		lineageTag: b47640d2-534b-4f14-af41-54e97dd71fa2
 		isNameInferred
 		sourceColumn: [precision_default]
 
 	column recall_default
+		lineageTag: 6813fa8a-93fc-4c3a-a05b-cfa6c8b0da26
 		isNameInferred
 		sourceColumn: [recall_default]
 
 	column f1_default
+		lineageTag: 82b73620-18c8-4e57-8d2d-78718f981af1
 		isNameInferred
 		sourceColumn: [f1_default]
 
 	column f2_default
+		lineageTag: fb8ea415-0c65-4426-acd7-8358fd090092
 		isNameInferred
 		sourceColumn: [f2_default]
 
 	column false_positive_rate
+		lineageTag: ec579738-5a2d-4ffe-a95e-6227a1cd9acc
 		isNameInferred
 		sourceColumn: [false_positive_rate]
 
 	column false_negative_rate
+		lineageTag: 80a49300-57a7-4ed4-b036-c0457c027317
 		isNameInferred
 		sourceColumn: [false_negative_rate]
 
 	column roc_auc
+		lineageTag: d2a0bfc5-1f42-44cd-b04f-da604ceee6a7
 		isNameInferred
 		sourceColumn: [roc_auc]
 
 	column pr_auc
+		lineageTag: 8b678c4b-19ea-4f01-8942-dd8c232d263e
 		isNameInferred
 		sourceColumn: [pr_auc]
 
 	column brier_score
+		lineageTag: c8b0559e-53bc-40f8-af5e-e2852dff04ad
 		isNameInferred
 		sourceColumn: [brier_score]
 
 	column log_loss
+		lineageTag: 750a7e63-59d7-433f-befc-c3fc98c59bb4
 		isNameInferred
 		sourceColumn: [log_loss]
 
 	column tn
+		lineageTag: 19ba7f50-8709-4815-b103-280b229a3c8a
 		isNameInferred
 		sourceColumn: [tn]
 
 	column fp
+		lineageTag: 6b3b161a-95ee-45d0-997c-73175deefcea
 		isNameInferred
 		sourceColumn: [fp]
 
 	column fn
+		lineageTag: 2d028ef2-8cfe-4573-94f6-0000fb12da97
 		isNameInferred
 		sourceColumn: [fn]
 
 	column tp
+		lineageTag: 6df5b88f-6e25-4982-bd8f-2e50d545125c
 		isNameInferred
 		sourceColumn: [tp]
 

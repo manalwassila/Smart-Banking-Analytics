@@ -1,0 +1,70 @@
+table 'Monthly History'
+	lineageTag: 822e6096-202d-412d-8a6c-4fd7cc752b86
+
+	column 'Identifiant client'
+		dataType: int64
+		lineageTag: bebafc21-899f-4fe5-a1e8-353fb88edf7f
+		summarizeBy: none
+		sourceColumn: id
+
+	column 'Ordre du mois'
+		dataType: int64
+		lineageTag: c8835464-9693-453f-8b62-ec44ab258456
+		summarizeBy: none
+		sourceColumn: month_index
+
+	column Période
+		dataType: string
+		lineageTag: abdd8ea0-bee2-44cb-a960-3f33d8df8a2b
+		summarizeBy: none
+		sourceColumn: period_label
+		sortByColumn: 'Ordre chronologique'
+
+	column 'Code statut paiement'
+		dataType: int64
+		isHidden
+		lineageTag: 6b492d9e-7cbc-4b6e-a272-a6d332524443
+		summarizeBy: none
+		sourceColumn: payment_status
+
+	column 'Montant facturé (TWD)'
+		dataType: double
+		formatString: #,##0 "TWD"
+		lineageTag: 989398a1-b38e-45e3-8c00-c9888d7fd13f
+		summarizeBy: sum
+		sourceColumn: bill_amount
+
+	column 'Montant remboursé (TWD)'
+		dataType: double
+		formatString: #,##0 "TWD"
+		lineageTag: fda5a3ba-4d50-4ac1-bbea-817f633f5daf
+		summarizeBy: sum
+		sourceColumn: payment_amount
+
+	column 'Statut de paiement'
+		dataType: string
+		lineageTag: b98130c5-8f63-4623-963e-69283fedc69e
+		summarizeBy: none
+		sourceColumn: payment_status_label
+		sortByColumn: 'Code statut paiement'
+
+	column 'Ordre chronologique'
+		dataType: int64
+		isHidden
+		lineageTag: b665dd7e-a7bb-44f9-95a2-42f9a190f896
+		summarizeBy: none
+		sourceColumn: chronological_month
+
+	partition 'Monthly History' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="monthly_history"]}[Data],
+				    Étape1 = Table.AddColumn(Data, "payment_status_label", each if [payment_status] = -1 then "Paiement à temps" else if [payment_status] >= 1 and [payment_status] <= 8 then "Retard de " & Text.From([payment_status]) & " mois" else if [payment_status] = 9 then "Retard de 9 mois ou plus" else "Code non documenté (" & Text.From([payment_status]) & ")", type text),
+				    Étape2 = Table.AddColumn(Étape1, "chronological_month", each [month_index], Int64.Type)
+				in
+				    Étape2
+
+	annotation PBI_ResultType = Table
+

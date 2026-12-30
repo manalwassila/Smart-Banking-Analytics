@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c995debd4f7255d7975e",
+  "position": {
+    "x": 260,
+    "y": 225,
+    "z": 0,
+    "height": 325,
+    "width": 790,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SHAP Top 20"
+                    }
+                  },
+                  "Property": "Variable"
+                }
+              },
+              "queryRef": "SHAP Top 20.Variable",
+              "nativeQueryRef": "Variable",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "SHAP Top 20"
+                        }
+                      },
+                      "Property": "Importance SHAP moyenne"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(SHAP Top 20.Importance SHAP moyenne)",
+              "nativeQueryRef": "Sum of Importance SHAP moyenne",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Importance SHAP'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

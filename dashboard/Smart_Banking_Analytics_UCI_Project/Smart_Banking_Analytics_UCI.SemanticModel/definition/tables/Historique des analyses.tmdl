@@ -1,0 +1,84 @@
+table 'Historique des analyses'
+	lineageTag: 3df293ea-0689-4943-b70b-ef3c34783d57
+
+	column 'Identifiant d’analyse'
+		dataType: string
+		lineageTag: 40532968-b7cd-446c-ab50-e61fdc391a07
+		summarizeBy: none
+		sourceColumn: analysis_id
+
+	column 'Identifiant client'
+		dataType: int64
+		lineageTag: cc540c20-63af-43a1-8a71-a78e7ab1c28a
+		summarizeBy: sum
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Identifiant modèle'
+		dataType: string
+		lineageTag: 6c31e15d-8eee-40de-ad36-7f2c35129b29
+		summarizeBy: none
+		sourceColumn: model_key
+
+	column 'Probabilité de défaut'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 4e91a916-e179-439f-95ee-691ff93784c1
+		summarizeBy: sum
+		sourceColumn: probability_default
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code défaut prédit'
+		dataType: int64
+		lineageTag: 1377e01c-e23a-4d27-ae69-ffedbdb581d5
+		summarizeBy: sum
+		sourceColumn: predicted_default
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seuil de décision'
+		dataType: double
+		lineageTag: 80dee544-f7a3-4f1b-8c55-823617f3fe61
+		summarizeBy: sum
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Données fournies'
+		dataType: string
+		lineageTag: 3cc84d88-4d92-4f33-adeb-1f063385d52b
+		summarizeBy: none
+		sourceColumn: source_payload
+
+	column 'Résultat d’analyse'
+		dataType: string
+		lineageTag: 3c13aa7a-b6e3-4d92-b874-7e3191905eb3
+		summarizeBy: none
+		sourceColumn: result_payload
+
+	column 'Date de création'
+		dataType: dateTime
+		lineageTag: c4d3faba-0521-43ec-8ab7-f2bf193f3f9f
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 1dd3548f-0769-4a8e-bc05-9f9f58e194da
+			defaultHierarchy: LocalDateTable_f446dc39-f7d0-4f04-9c30-33e7d1ddc2e7.'Hiérarchie de dates'
+
+	partition 'Historique des analyses' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="app_analyses"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

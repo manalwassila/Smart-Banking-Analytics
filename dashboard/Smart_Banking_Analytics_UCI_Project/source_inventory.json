@@ -1,0 +1,59 @@
+{
+  "schema": "uci_taiwan",
+  "database": "smart_banking_db",
+  "postgres_host": "127.0.0.1:5432",
+  "sources": {
+    "Client Profile": "v_client_profile",
+    "Monthly History": "monthly_history",
+    "OOF Predictions": "v_oof_predictions",
+    "Model Metrics": "v_model_metric_detail",
+    "Model Registry": "v_model_registry_bi",
+    "SHAP Global": "v_shap_global",
+    "SHAP Top 20": "v_shap_global_top20",
+    "Portfolio Summary": "v_portfolio",
+    "Default Distribution": "v_default_distribution",
+    "Credit Limit Profile": "v_credit_limit_profile",
+    "Monthly History Summary": "v_monthly_payment_history",
+    "Financial Period Summary": "v_payment_financials",
+    "Risk Profiles": "v_risk_profiles",
+    "Prediction Errors": "v_prediction_errors",
+    "Payment Status Distribution": "v_payment_status_distribution",
+    "Model Comparison Summary": "v_model_metric_comparison",
+    "Model Fold Metrics": "v_model_metric_folds",
+    "Data Quality Summary": "v_data_quality_summary"
+  },
+  "relationships": [
+    [
+      "Monthly History.Identifiant client",
+      "Client Profile.Identifiant client"
+    ],
+    [
+      "OOF Predictions.Identifiant client",
+      "Client Profile.Identifiant client"
+    ],
+    [
+      "OOF Predictions.Identifiant modèle",
+      "Model Registry.Identifiant modèle"
+    ],
+    [
+      "Model Metrics.Identifiant modèle",
+      "Model Registry.Identifiant modèle"
+    ]
+  ],
+  "measure_count": 36,
+  "page_count": 8,
+  "data_visual_count": 36,
+  "image_visual_count": 4,
+  "analytical_visual_count": 40,
+  "total_visual_count": 128,
+  "semantic_table_count": 20,
+  "sql_verified": {
+    "clients": 30000,
+    "defaults": 6636,
+    "default_rate": 0.2212,
+    "monthly_history": 180000,
+    "oof_predictions": 72000
+  },
+  "schema_verification": "cached_prior_inventory_only; current SQL connectivity and view shape not verified",
+  "money_unit_note": "NT dollars (TWD), as documented by the UCI dataset source."
+}

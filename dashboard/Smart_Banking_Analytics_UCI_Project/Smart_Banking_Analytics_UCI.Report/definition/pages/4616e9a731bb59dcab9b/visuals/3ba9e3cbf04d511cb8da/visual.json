@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3ba9e3cbf04d511cb8da",
+  "position": {
+    "x": 260,
+    "y": 710,
+    "z": 1,
+    "height": 205,
+    "width": 1620,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Accuracy OOF RF-B brut"
+                }
+              },
+              "queryRef": "Key Measures.Accuracy OOF RF-B brut",
+              "nativeQueryRef": "Accuracy OOF RF-B brut",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Précision OOF RF-B brut"
+                }
+              },
+              "queryRef": "Key Measures.Précision OOF RF-B brut",
+              "nativeQueryRef": "Précision OOF RF-B brut",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Recall OOF RF-B brut"
+                }
+              },
+              "queryRef": "Key Measures.Recall OOF RF-B brut",
+              "nativeQueryRef": "Recall OOF RF-B brut",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "F1 OOF RF-B brut"
+                }
+              },
+              "queryRef": "Key Measures.F1 OOF RF-B brut",
+              "nativeQueryRef": "F1 OOF RF-B brut",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "F2 OOF RF-B brut"
+                }
+              },
+              "queryRef": "Key Measures.F2 OOF RF-B brut",
+              "nativeQueryRef": "F2 OOF RF-B brut",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Taux de faux positifs OOF"
+                }
+              },
+              "queryRef": "Key Measures.Taux de faux positifs OOF",
+              "nativeQueryRef": "Taux de faux positifs OOF",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Spécificité OOF RF-B brut"
+                }
+              },
+              "queryRef": "Key Measures.Spécificité OOF RF-B brut",
+              "nativeQueryRef": "Spécificité OOF RF-B brut",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Métriques OOF RF-B'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

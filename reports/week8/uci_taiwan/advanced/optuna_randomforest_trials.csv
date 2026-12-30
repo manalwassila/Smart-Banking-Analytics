@@ -1,0 +1,3 @@
+trial,model,feature_set,mean_cv_ap,std_cv_ap,mean_train_ap,generalization_gap_ap,params_json,use_test
+0,RandomForest,engineered67,0.5611133672438244,0.017802424903974125,0.6969324929615998,0.13581912571777532,"{""class_weight"": ""balanced_subsample"", ""max_depth"": 10, ""max_features"": 0.8, ""min_samples_leaf"": 30, ""min_samples_split"": 5, ""n_estimators"": 150}",False
+4,RandomForest,engineered67,0.5612837127303446,0.01570443282411315,0.6243933534589725,0.0631096407286279,"{""class_weight"": null, ""max_depth"": 6, ""max_features"": 0.6, ""min_samples_leaf"": 20, ""min_samples_split"": 10, ""n_estimators"": 250}",False

@@ -14,6 +14,8 @@ import threading
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 import uuid
+import os
+from dotenv import load_dotenv
 
 import joblib
 import numpy as np
@@ -27,6 +29,8 @@ ROOT = Path(__file__).resolve().parents[2]
 WEB_DIR = ROOT / "web"
 DATA_DIR = ROOT / "data" / "raw"
 REPORT_DIR = ROOT / "reports" / "week5"
+UCI_WEB_DIR = ROOT / "web" / "uci"
+APP_BUILD = "amethyst-luxe-2026-12-22"
 BASELINE_METRICS = ROOT / "reports" / "model_metrics.csv"
 _lock = threading.Lock()
 _cache: dict[str, Any] = {}
@@ -192,7 +196,7 @@ def repayments_summary() -> dict:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "SmartBankingDemo/1.0"
+    server_version = f"SmartBankingDemo/{APP_BUILD}"
 
     def _send(self, status: int, value: Any, content_type="application/json; charset=utf-8"):
         body = value if isinstance(value, bytes) else (json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8") if content_type.startswith("application/json") else str(value).encode("utf-8"))
@@ -208,6 +212,56 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path)
         try:
+            load_dotenv(ROOT / ".env")
+            uci_enabled = os.getenv("UCI_DEMO_ENABLED", "0").strip().lower() in {"1","true","yes"}
+            if path.path == "/uci" or path.path.startswith("/uci/"):
+                if not uci_enabled: return self._send(404,{"error":"Parcours UCI désactivé par configuration."})
+                if path.path.startswith('/uci/figures/'):
+                    name=path.path.rsplit('/',1)[-1]
+                    if name not in {'roc.png','precision_recall.png','calibration.png','shap_beeswarm_raw.png'}:return self._send(404,{"error":"Graphique UCI inconnu."})
+                    image=UCI_WEB_DIR/'figures'/name
+                    if not image.is_file():image=ROOT/'reports/week8/uci_taiwan/rf_b_calibration/figures'/name
+                    if not image.is_file():return self._send(404,{"error":"Graphique indisponible."})
+                    return self._send(200,image.read_bytes(),'image/png')
+                asset = "index.html" if path.path in ("/uci","/uci/") else path.path.rsplit("/",1)[-1]
+                types={"index.html":"text/html; charset=utf-8","app.js":"text/javascript; charset=utf-8","styles.css":"text/css; charset=utf-8"}
+                if asset not in types:return self._send(404,{"error":"Ressource UCI inconnue."})
+                payload=(UCI_WEB_DIR/asset).read_bytes()
+                if asset=="index.html":payload=payload.replace(b"__APP_BUILD__",APP_BUILD.encode("ascii"))
+                return self._send(200,payload,types[asset])
+            if path.path.startswith("/api/uci/"):
+                if not uci_enabled:return self._send(404,{"error":"API UCI désactivée par configuration."})
+                from src.web import uci_api as api
+                if path.path=="/api/uci/health":
+                    from sqlalchemy import text
+                    from src.ml.uci_taiwan_service import engine_from_env
+                    api.service()  # verifies candidate SHA-256 and manifest before reporting healthy
+                    e=engine_from_env()
+                    try:
+                        with e.connect() as c: c.execute(text('select 1 from uci_taiwan.clients limit 1'))
+                    finally:e.dispose()
+                    return self._send(200,{"status":"ok","dataset":"UCI Taiwan","active":False,"model_loaded":True})
+                if path.path=="/api/uci/version":return self._send(200,{"build":APP_BUILD,"source":"working-tree","experiments_route":True})
+                if path.path=="/api/uci/quality":
+                    try:return self._send(200,api.quality_summary())
+                    except FileNotFoundError as exc:return self._send(404,{"error":str(exc)})
+                if path.path=="/api/uci/dashboard":return self._send(200,api.dashboard())
+                if path.path=="/api/uci/clients":
+                    q=parse_qs(path.query);return self._send(200,api.clients((q.get('q') or [''])[0],(q.get('page') or [1])[0],(q.get('size') or [25])[0],(q.get('default') or [None])[0],(q.get('sort') or ['id'])[0],(q.get('direction') or ['asc'])[0]))
+                if path.path.startswith('/api/uci/clients/'):
+                    cid=path.path.rsplit('/',1)[-1]
+                    if path.path.endswith('/score'):
+                        cid=path.path.split('/')[-2]; result=api.score_client(cid,True);return self._send(200,result) if result else self._send(404,{"error":"Client introuvable."})
+                    result=api.client_detail(cid);return self._send(200,result) if result else self._send(404,{"error":"Client introuvable."})
+                if path.path=="/api/uci/shap/global":return self._send(200,api.shap_global())
+                if path.path=="/api/uci/performance":return self._send(200,api.performance())
+                if path.path=="/api/uci/experiments":
+                    try:return self._send(200,api.experiment_summary((parse_qs(path.query).get('week') or [''])[0]))
+                    except (ValueError,FileNotFoundError) as exc:return self._send(400,{"error":str(exc)})
+                if path.path=="/api/uci/errors":return self._send(200,api.errors())
+                if path.path=="/api/uci/history":return self._send(200,{"items":api.analysis_history()})
+                if path.path.startswith('/api/uci/history/'):
+                    result=api.analysis_detail(path.path.rsplit('/',1)[-1]);return self._send(200,result) if result else self._send(404,{"error":"Analyse introuvable."})
             if path.path in ("/", "/index.html"):
                 return self._send(200, (WEB_DIR / "index.html").read_bytes(), "text/html; charset=utf-8")
             if path.path == "/app.js": return self._send(200, (WEB_DIR / "app.js").read_bytes(), "text/javascript; charset=utf-8")
@@ -258,6 +312,16 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(500, {"error": "Échec de lecture", "type": type(exc).__name__})
 
     def do_POST(self):
+        path=urlparse(self.path).path
+        load_dotenv(ROOT / ".env")
+        if path.startswith('/api/uci/'):
+            if os.getenv('UCI_DEMO_ENABLED','0').strip().lower() not in {'1','true','yes'}:return self._send(404,{"error":"Parcours UCI désactivé par configuration."})
+            if path!='/api/uci/score':return self._send(404,{"error":"Route inconnue."})
+            try:
+                from src.web.uci_api import score_new
+                return self._send(200,score_new(self._body()))
+            except (ValueError,KeyError,TypeError) as exc:return self._send(422,{"error":str(exc)})
+            except Exception as exc:return self._send(500,{"error":"Scoring UCI indisponible","type":type(exc).__name__})
         if urlparse(self.path).path not in ("/api/analyze", "/api/scenarios"):
             return self._send(404, {"error":"Route inconnue."})
         try:
@@ -279,9 +343,17 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    host, port = "127.0.0.1", 8000
-    print(f"Smart Banking Analytics: http://{host}:{port} (loopback uniquement)")
-    ThreadingHTTPServer((host, port), Handler).serve_forever()
+    host = os.getenv("SMART_BANKING_HOST", "127.0.0.1").strip() or "127.0.0.1"
+    try:
+        port = int(os.getenv("SMART_BANKING_PORT", "8000"))
+    except ValueError as exc:
+        raise SystemExit("SMART_BANKING_PORT doit être un entier.") from exc
+    try:
+        server = ThreadingHTTPServer((host, port), Handler)
+    except OSError as exc:
+        raise SystemExit(f"Impossible de démarrer Smart Banking Analytics sur {host}:{port}. Un autre serveur peut déjà occuper ce port. Arrêtez l’ancienne instance ou lancez avec SMART_BANKING_PORT=8001.") from exc
+    print(f"Smart Banking Analytics · build {APP_BUILD} · http://{host}:{port}")
+    server.serve_forever()
 
 
 if __name__ == "__main__": main()

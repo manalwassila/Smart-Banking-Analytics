@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e4ef05560fa35cf09bc1",
+  "position": {
+    "x": 260,
+    "y": 225,
+    "z": 0,
+    "height": 220,
+    "width": 790,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Nombre de clients"
+                }
+              },
+              "queryRef": "Key Measures.Nombre de clients",
+              "nativeQueryRef": "Nombre de clients",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Défauts observés"
+                }
+              },
+              "queryRef": "Key Measures.Défauts observés",
+              "nativeQueryRef": "Défauts observés",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Clients sans défaut observé"
+                }
+              },
+              "queryRef": "Key Measures.Clients sans défaut observé",
+              "nativeQueryRef": "Clients sans défaut observé",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Taux de défaut observé"
+                }
+              },
+              "queryRef": "Key Measures.Taux de défaut observé",
+              "nativeQueryRef": "Taux de défaut observé",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Limite moyenne (TWD)"
+                }
+              },
+              "queryRef": "Key Measures.Limite moyenne (TWD)",
+              "nativeQueryRef": "Limite moyenne (TWD)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Portefeuille'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,6 @@
+feature_a,feature_b,abs_spearman_rho,partition
+payment_sum_to_limit,payment_mean_to_limit,0.9999999951014726,development
+max_positive_delay_months,any_delay_indicator,0.9823778270820706,development
+positive_delay_month_count,max_positive_delay_months,0.9814439264163841,development
+positive_delay_month_count,any_delay_indicator,0.9750581543029957,development
+bill_mean_to_limit,bill_max_to_limit,0.9541782563934355,development

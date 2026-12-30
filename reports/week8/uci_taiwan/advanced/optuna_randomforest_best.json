@@ -1,0 +1,14 @@
+{
+  "completed_trials": 2,
+  "best_value": 0.5612837127303446,
+  "best_params": {
+    "n_estimators": 250,
+    "max_depth": 6,
+    "min_samples_leaf": 20,
+    "min_samples_split": 10,
+    "max_features": 0.6,
+    "class_weight": null
+  },
+  "study_db": "C:\\Users\\hibaa\\smart-banking-analytics\\reports\\week8\\uci_taiwan\\advanced\\optuna_randomforest_eng67.db",
+  "use_test": false
+}

@@ -1,0 +1,49 @@
+feature,source,availability_class,leakage_risk,evidence_and_limit,included_in_48_reference
+CREDIT_TYPE,credit_applications,Démontrée par la sémantique documentée du champ intake,Faible à l’échelle du schéma; dataset synthétique sans journal opérationnel,Valeur présente dans la demande et dictionnaire indique intake.,True
+AMOUNT_REQUESTED_MAD,credit_applications,Démontrée par la sémantique documentée du champ intake,Faible à l’échelle du schéma; dataset synthétique sans journal opérationnel,Valeur présente dans la demande et dictionnaire indique intake.,True
+CREDIT_TERM_MONTHS,credit_applications,Démontrée par la sémantique documentée du champ intake,Faible à l’échelle du schéma; dataset synthétique sans journal opérationnel,Valeur présente dans la demande et dictionnaire indique intake.,True
+MONTHLY_INCOME_MAD,financial_profiles,"Incertaine: snapshot supposé à l’intake, sans date as-of",Modéré,Table liée au client sans date de validité dans le CSV.,True
+MONTHLY_EXPENSES_MAD,financial_profiles,"Incertaine: snapshot supposé à l’intake, sans date as-of",Modéré,Table liée au client sans date de validité dans le CSV.,True
+EXISTING_DEBT_MAD,financial_profiles,"Incertaine: snapshot supposé à l’intake, sans date as-of",Modéré,Table liée au client sans date de validité dans le CSV.,True
+OTHER_MONTHLY_PAYMENTS_MAD,financial_profiles,"Incertaine: snapshot supposé à l’intake, sans date as-of",Modéré,Table liée au client sans date de validité dans le CSV.,True
+SAVINGS_MAD,financial_profiles,"Incertaine: snapshot supposé à l’intake, sans date as-of",Modéré,Table liée au client sans date de validité dans le CSV.,True
+AVG_ACCOUNT_BALANCE_MAD,financial_profiles,"Incertaine: snapshot supposé à l’intake, sans date as-of",Modéré,Table liée au client sans date de validité dans le CSV.,True
+INCOME_SOURCE,financial_profiles,"Incertaine: snapshot supposé à l’intake, sans date as-of",Modéré,Table liée au client sans date de validité dans le CSV.,True
+MONTHLY_FAMILY_EXPENSES_MAD,financial_profiles,"Incertaine: snapshot supposé à l’intake, sans date as-of",Modéré,Table liée au client sans date de validité dans le CSV.,True
+ADDITIONAL_MONTHLY_INCOME_MAD,financial_profiles,"Incertaine: snapshot supposé à l’intake, sans date as-of",Modéré,Table liée au client sans date de validité dans le CSV.,True
+HOUSEHOLD_INCOME_MAD,dérivée de financial_profiles / application,Incertaine: hérite du statut temporel des sources financières,Modéré,Ratio déterministe des entrées de base; aucune observation temporelle indépendante.,True
+TOTAL_COMMITMENTS_MAD,dérivée de financial_profiles / application,Incertaine: hérite du statut temporel des sources financières,Modéré,Ratio déterministe des entrées de base; aucune observation temporelle indépendante.,True
+DISPOSABLE_INCOME_MAD,dérivée de financial_profiles / application,Incertaine: hérite du statut temporel des sources financières,Modéré,Ratio déterministe des entrées de base; aucune observation temporelle indépendante.,True
+DEBT_TO_HOUSEHOLD_INCOME,dérivée de financial_profiles / application,Incertaine: hérite du statut temporel des sources financières,Modéré,Ratio déterministe des entrées de base; aucune observation temporelle indépendante.,True
+COMMITMENTS_TO_HOUSEHOLD_INCOME,dérivée de financial_profiles / application,Incertaine: hérite du statut temporel des sources financières,Modéré,Ratio déterministe des entrées de base; aucune observation temporelle indépendante.,True
+LOAN_TO_ANNUAL_HOUSEHOLD_INCOME,dérivée de financial_profiles / application,Incertaine: hérite du statut temporel des sources financières,Modéré,Ratio déterministe des entrées de base; aucune observation temporelle indépendante.,True
+SAVINGS_TO_LOAN,dérivée de financial_profiles / application,Incertaine: hérite du statut temporel des sources financières,Modéré,Ratio déterministe des entrées de base; aucune observation temporelle indépendante.,True
+BALANCE_TO_HOUSEHOLD_INCOME,dérivée de financial_profiles / application,Incertaine: hérite du statut temporel des sources financières,Modéré,Ratio déterministe des entrées de base; aucune observation temporelle indépendante.,True
+ADDITIONAL_INCOME_SHARE,dérivée de financial_profiles / application,Incertaine: hérite du statut temporel des sources financières,Modéré,Ratio déterministe des entrées de base; aucune observation temporelle indépendante.,True
+EXPENSE_TO_HOUSEHOLD_INCOME,dérivée de financial_profiles / application,Incertaine: hérite du statut temporel des sources financières,Modéré,Ratio déterministe des entrées de base; aucune observation temporelle indépendante.,True
+prior_credit_count,credit_history,"Incertaine: date de début antérieure, disponibilité du snapshot/champs non journalisée",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_credit_orig_amount_sum,credit_history,"Incertaine: date de début antérieure, disponibilité du snapshot/champs non journalisée",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_credit_orig_amount_mean,credit_history,"Incertaine: date de début antérieure, disponibilité du snapshot/champs non journalisée",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_credit_term_mean,credit_history,"Incertaine: date de début antérieure, disponibilité du snapshot/champs non journalisée",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_credit_age_days_mean,credit_history,"Incertaine: date de début antérieure, disponibilité du snapshot/champs non journalisée",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_credit_age_days_min,credit_history,"Incertaine: date de début antérieure, disponibilité du snapshot/champs non journalisée",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+bureau_prior_snapshot_count,bureau_monthly,"Incertaine: MONTH_DATE pré-demande, mais available_at / construction fenêtre inconnus",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+bureau_latest_snapshot_age_days,bureau_monthly,"Incertaine: MONTH_DATE pré-demande, mais available_at / construction fenêtre inconnus",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+bureau_latest_utilization,bureau_monthly,"Incertaine: MONTH_DATE pré-demande, mais available_at / construction fenêtre inconnus",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+bureau_latest_balance_mad,bureau_monthly,"Incertaine: MONTH_DATE pré-demande, mais available_at / construction fenêtre inconnus",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+bureau_latest_overdue_mad,bureau_monthly,Élevée,Élevé,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+bureau_latest_active_credit_count,bureau_monthly,"Incertaine: MONTH_DATE pré-demande, mais available_at / construction fenêtre inconnus",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+bureau_latest_missed_payment_count_12m,bureau_monthly,Élevée,Élevé,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+bureau_utilization_change_prev_snapshot,bureau_monthly,"Incertaine: MONTH_DATE pré-demande, mais available_at / construction fenêtre inconnus",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+bureau_balance_change_prev_snapshot,bureau_monthly,"Incertaine: MONTH_DATE pré-demande, mais available_at / construction fenêtre inconnus",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+bureau_overdue_change_prev_snapshot,bureau_monthly,Élevée,Élevé,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_repayment_count,repayments,"Incertaine: dates paiement/échéance pré-demande, availability_at et lien de prêt non prouvés",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_amount_due_sum_mad,repayments,"Incertaine: dates paiement/échéance pré-demande, availability_at et lien de prêt non prouvés",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_amount_paid_sum_mad,repayments,"Incertaine: dates paiement/échéance pré-demande, availability_at et lien de prêt non prouvés",Modéré,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_delay_mean_days,repayments,Élevée,Élevé,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_delay_max_days,repayments,Élevée,Élevé,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_late_count,repayments,Élevée,Élevé,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_late_30_count,repayments,Élevée,Élevé,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_late_rate,repayments,Élevée,Élevé,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_partial_count,repayments,Élevée,Élevé,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True
+prior_amount_paid_to_due_ratio,repayments,Élevée,Élevé,Agrégat recalculé avec dates événement < APPLICATION_DATE; aucune trace d’ingestion/correction.,True

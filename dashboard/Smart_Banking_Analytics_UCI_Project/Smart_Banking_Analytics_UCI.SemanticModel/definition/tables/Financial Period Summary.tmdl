@@ -1,0 +1,78 @@
+table 'Financial Period Summary'
+	lineageTag: bdca3e4f-a505-40c5-9333-ecac06690328
+
+	column Période
+		dataType: string
+		lineageTag: 3fb24834-f2ab-4f12-be0b-dd44209107ec
+		summarizeBy: none
+		sourceColumn: period_label
+		sortByColumn: 'Ordre chronologique'
+
+	column 'Cible observée'
+		dataType: int64
+		isHidden
+		lineageTag: 22d934b4-0712-4c2c-ac5e-1cc3050a2c03
+		summarizeBy: none
+		sourceColumn: default_next_month
+
+	column 'Mois clients'
+		dataType: int64
+		lineageTag: cf696dd7-1bad-40e3-b7ee-621190e9f74b
+		summarizeBy: sum
+		sourceColumn: client_months
+
+	column 'Montant moyen facturé (TWD)'
+		dataType: double
+		formatString: #,##0 "TWD"
+		lineageTag: 4def5834-dea9-4ec2-a7c3-817f73727055
+		summarizeBy: sum
+		sourceColumn: mean_bill
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Montant moyen remboursé (TWD)'
+		dataType: double
+		formatString: #,##0 "TWD"
+		lineageTag: 6bad8123-eab2-49a5-aa80-a544866ba611
+		summarizeBy: sum
+		sourceColumn: mean_payment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statut moyen de paiement'
+		dataType: double
+		lineageTag: 1081032f-e52e-4d75-bfeb-8bd46d1897ec
+		summarizeBy: sum
+		sourceColumn: mean_status
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Défaut le mois suivant'
+		dataType: string
+		lineageTag: 0cd408a0-42dc-443c-a3fc-c1ed01fc956a
+		summarizeBy: none
+		sourceColumn: default_label
+		sortByColumn: 'Cible observée'
+
+	column 'Ordre chronologique'
+		dataType: int64
+		isHidden
+		lineageTag: c3eeea0f-dc12-4e14-acd7-c5859d37f2be
+		summarizeBy: none
+		sourceColumn: chronological_month
+
+	partition 'Financial Period Summary' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_payment_financials"]}[Data],
+				    Étape1 = Table.AddColumn(Data, "default_label", each if [default_next_month] = 1 then "Défaut le mois suivant" else if [default_next_month] = 0 then "Sans défaut le mois suivant" else "Code non documenté", type text),
+				    Étape2 = Table.AddColumn(Étape1, "chronological_month", each Number.FromText(Text.End([period_label], 2)), Int64.Type)
+				in
+				    Étape2
+
+	annotation PBI_ResultType = Table
+

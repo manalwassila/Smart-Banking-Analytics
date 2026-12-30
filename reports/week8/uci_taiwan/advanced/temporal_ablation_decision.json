@@ -1,0 +1,373 @@
+{
+  "baseline": "RandomForest|B_existing67",
+  "best_oof_config": "RandomForest|C_existing_plus_temporal",
+  "best_oof_ap": 0.5581536427495877,
+  "ap_gain_vs_baseline": 0.0005592057921466331,
+  "preregistered_ap_minimum": 0.01,
+  "qualifying_candidates": [],
+  "decision": "retain_reference_rf_b_and_close_uci_optimization",
+  "candidates": [
+    {
+      "config": "RandomForest|C_existing_plus_temporal",
+      "delta_ap": 0.0005592057921466331,
+      "delta_ap_ci95": [
+        -0.0015504707234161226,
+        0.0028051314110392827
+      ],
+      "delta_roc_auc": 4.609468988059362e-05,
+      "delta_roc_auc_ci95": [
+        -0.0008969261774541409,
+        0.0010651709570363042
+      ],
+      "delta_brier": -9.74525627100431e-05,
+      "delta_brier_ci95": [
+        -0.00029827058495683205,
+        9.81192152513674e-05
+      ],
+      "delta_fpr20_recall": -0.0041439065737427505,
+      "delta_fpr20_recall_ci95": [
+        -0.008506638107920706,
+        0.00018748360548055397
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "LightGBM|A_raw23",
+      "delta_ap": 0.00035192459437205503,
+      "delta_ap_ci95": [
+        -0.005544474588145063,
+        0.006056116352897935
+      ],
+      "delta_roc_auc": 0.0005862158193489231,
+      "delta_roc_auc_ci95": [
+        -0.0019571852150558925,
+        0.0031604382276199296
+      ],
+      "delta_brier": 0.0001141226360415748,
+      "delta_brier_ci95": [
+        -0.0004024405918187611,
+        0.000603614597665935
+      ],
+      "delta_fpr20_recall": -0.010548125824072385,
+      "delta_fpr20_recall_ci95": [
+        -0.01782091356615554,
+        -0.003865459454731287
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "RandomForest|D_selected_temporal",
+      "delta_ap": 0.00022045327521347247,
+      "delta_ap_ci95": [
+        -0.001571206691845628,
+        0.0020537305371965213
+      ],
+      "delta_roc_auc": -0.00010426731719503923,
+      "delta_roc_auc_ci95": [
+        -0.0006773022251033683,
+        0.0004979683638419774
+      ],
+      "delta_brier": -4.709792461854434e-05,
+      "delta_brier_ci95": [
+        -0.00022322122896316354,
+        0.00010146090866863373
+      ],
+      "delta_fpr20_recall": -0.0033904690148803818,
+      "delta_fpr20_recall_ci95": [
+        -0.006960153129373145,
+        0.00037413076931976926
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "LightGBM|C_existing_plus_temporal",
+      "delta_ap": -0.0004145682680746221,
+      "delta_ap_ci95": [
+        -0.004340301778410863,
+        0.0035644622344747604
+      ],
+      "delta_roc_auc": 0.0029664915891450816,
+      "delta_roc_auc_ci95": [
+        0.0010919331917920356,
+        0.00484294076352472
+      ],
+      "delta_brier": -0.00017949599066849342,
+      "delta_brier_ci95": [
+        -0.0005631021710041095,
+        0.00019351811741160908
+      ],
+      "delta_fpr20_recall": -0.006215859860614126,
+      "delta_fpr20_recall_ci95": [
+        -0.012708791063030966,
+        0.00018614263602022827
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "LightGBM|B_existing67",
+      "delta_ap": -0.0014878172588393968,
+      "delta_ap_ci95": [
+        -0.0047572892528015,
+        0.001990348689084292
+      ],
+      "delta_roc_auc": 0.0027672837224603786,
+      "delta_roc_auc_ci95": [
+        0.0010291768036354953,
+        0.004289538187947572
+      ],
+      "delta_brier": -0.0001060562248373087,
+      "delta_brier_ci95": [
+        -0.0004479672362909526,
+        0.0002145218975399085
+      ],
+      "delta_fpr20_recall": -0.0069692974194763835,
+      "delta_fpr20_recall_ci95": [
+        -0.012437115795907653,
+        -0.0015111608494785408
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "HistGradientBoosting|C_existing_plus_temporal",
+      "delta_ap": -0.0016736208081692405,
+      "delta_ap_ci95": [
+        -0.006857455345914368,
+        0.0035671946720819093
+      ],
+      "delta_roc_auc": 0.0009206341045138178,
+      "delta_roc_auc_ci95": [
+        -0.0008158003718832935,
+        0.0027111078213991053
+      ],
+      "delta_brier": 0.00014483318678923385,
+      "delta_brier_ci95": [
+        -0.0002501259392808271,
+        0.0005163389079948898
+      ],
+      "delta_fpr20_recall": -0.01280843850065927,
+      "delta_fpr20_recall_ci95": [
+        -0.017907339818313335,
+        -0.0076547041935662585
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "LightGBM|D_selected_temporal",
+      "delta_ap": -0.0024023684362428632,
+      "delta_ap_ci95": [
+        -0.006729746822338406,
+        0.001533677339329792
+      ],
+      "delta_roc_auc": 0.002702454876810645,
+      "delta_roc_auc_ci95": [
+        0.0007877459974482609,
+        0.004633161297330873
+      ],
+      "delta_brier": -0.0002458456623219696,
+      "delta_brier_ci95": [
+        -0.0006108214007755957,
+        0.00013099848367917815
+      ],
+      "delta_fpr20_recall": -0.002260312676586995,
+      "delta_fpr20_recall_ci95": [
+        -0.008082759612568241,
+        0.003400301304884542
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "HistGradientBoosting|D_selected_temporal",
+      "delta_ap": -0.0028238144078430727,
+      "delta_ap_ci95": [
+        -0.007711254279951477,
+        0.0021182650989572506
+      ],
+      "delta_roc_auc": 0.0003589167965553086,
+      "delta_roc_auc_ci95": [
+        -0.0013732351975887236,
+        0.0020318742351285446
+      ],
+      "delta_brier": 0.00018672139501171858,
+      "delta_brier_ci95": [
+        -0.00018493861730531287,
+        0.0005388104387131935
+      ],
+      "delta_fpr20_recall": -0.009606328875494508,
+      "delta_fpr20_recall_ci95": [
+        -0.014328185307211156,
+        -0.004632031501895904
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "HistGradientBoosting|A_raw23",
+      "delta_ap": -0.003989809594632021,
+      "delta_ap_ci95": [
+        -0.010893621902204793,
+        0.0027454219219117497
+      ],
+      "delta_roc_auc": -0.003166702171536473,
+      "delta_roc_auc_ci95": [
+        -0.005968547669958302,
+        -0.00044522696854553426
+      ],
+      "delta_brier": 0.0008743225215474548,
+      "delta_brier_ci95": [
+        0.00035275838167327865,
+        0.0014110754702184002
+      ],
+      "delta_fpr20_recall": -0.015445469956677393,
+      "delta_fpr20_recall_ci95": [
+        -0.021732510336402923,
+        -0.009638247213087986
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "XGBoost|B_existing67",
+      "delta_ap": -0.005322305909697622,
+      "delta_ap_ci95": [
+        -0.01010615969578548,
+        -0.000695511483675302
+      ],
+      "delta_roc_auc": 0.0010388940926530088,
+      "delta_roc_auc_ci95": [
+        -0.0005370553839327497,
+        0.0026727990143184054
+      ],
+      "delta_brier": 0.00012178730032622043,
+      "delta_brier_ci95": [
+        -0.000267576142993578,
+        0.000473674551513449
+      ],
+      "delta_fpr20_recall": 0.007346016198907512,
+      "delta_fpr20_recall_ci95": [
+        0.0024626370346200075,
+        0.012432496668673625
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "HistGradientBoosting|B_existing67",
+      "delta_ap": -0.0058706439519100595,
+      "delta_ap_ci95": [
+        -0.00969436589004632,
+        -0.0018496509842115235
+      ],
+      "delta_roc_auc": 0.00013666662370259708,
+      "delta_roc_auc_ci95": [
+        -0.001435342068349571,
+        0.001689318489553826
+      ],
+      "delta_brier": 0.0002807264915012653,
+      "delta_brier_ci95": [
+        -8.50485964644189e-05,
+        0.0006490323999918514
+      ],
+      "delta_fpr20_recall": -0.004708984742889499,
+      "delta_fpr20_recall_ci95": [
+        -0.009628474356900183,
+        0.00018873991359210084
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "RandomForest|A_raw23",
+      "delta_ap": -0.006594856269637628,
+      "delta_ap_ci95": [
+        -0.01252978274451974,
+        -0.0008406646638196138
+      ],
+      "delta_roc_auc": -0.010385126575826797,
+      "delta_roc_auc_ci95": [
+        -0.013346615251656216,
+        -0.007587729275119823
+      ],
+      "delta_brier": 0.0017333883847901188,
+      "delta_brier_ci95": [
+        0.0012104501808998026,
+        0.0022667935238680622
+      ],
+      "delta_fpr20_recall": -0.01732906385383315,
+      "delta_fpr20_recall_ci95": [
+        -0.022976451736567337,
+        -0.012018962675448781
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "XGBoost|A_raw23",
+      "delta_ap": -0.0066691433442058745,
+      "delta_ap_ci95": [
+        -0.013750745106305187,
+        0.00010371442749912465
+      ],
+      "delta_roc_auc": -0.003011351779788729,
+      "delta_roc_auc_ci95": [
+        -0.005937235396667922,
+        -0.0003609298708720047
+      ],
+      "delta_brier": 0.0009871188189567448,
+      "delta_brier_ci95": [
+        0.00040788387946043904,
+        0.001576056874789132
+      ],
+      "delta_fpr20_recall": -0.007346016198907512,
+      "delta_fpr20_recall_ci95": [
+        -0.014525952942501304,
+        -0.0005519418172221387
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "XGBoost|D_selected_temporal",
+      "delta_ap": -0.00867300021627071,
+      "delta_ap_ci95": [
+        -0.013643626655536997,
+        -0.003709601398484726
+      ],
+      "delta_roc_auc": -0.003096229900802938,
+      "delta_roc_auc_ci95": [
+        -0.004994497960865143,
+        -0.0012426375504919433
+      ],
+      "delta_brier": 0.0009647454496719277,
+      "delta_brier_ci95": [
+        0.0005819802085469235,
+        0.0013492402318910004
+      ],
+      "delta_fpr20_recall": 0.005274062912036137,
+      "delta_fpr20_recall_ci95": [
+        0.0005645498730164177,
+        0.01024797006080195
+      ],
+      "meets_preregistered_rule": false
+    },
+    {
+      "config": "XGBoost|C_existing_plus_temporal",
+      "delta_ap": -0.01265286938393484,
+      "delta_ap_ci95": [
+        -0.017807702809387416,
+        -0.007537289813499759
+      ],
+      "delta_roc_auc": -0.0063883823886883295,
+      "delta_roc_auc_ci95": [
+        -0.008584879490703985,
+        -0.004210201011571863
+      ],
+      "delta_brier": 0.0022129284257219883,
+      "delta_brier_ci95": [
+        0.0017046960192501355,
+        0.0027084005225696574
+      ],
+      "delta_fpr20_recall": -0.009794688265210016,
+      "delta_fpr20_recall_ci95": [
+        -0.014538207929802552,
+        -0.004712519947174363
+      ],
+      "meets_preregistered_rule": false
+    }
+  ],
+  "holdout_used": false,
+  "app_db_powerbi_modified": false
+}

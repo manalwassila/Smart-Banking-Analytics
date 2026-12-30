@@ -60,6 +60,14 @@ def test_input_contract_rejects_target_and_missing_model_features():
         validate_features({k:v for k,v in features.items() if k != "CREDIT_TYPE"})
 
 
+def test_synthetic_form_accepts_loaded_source_values_and_negative_account_balance():
+    html = (ROOT / "web/index.html").read_text(encoding="utf-8")
+    assert 'name="AMOUNT_REQUESTED_MAD" type="number" min="1" step="any"' in html
+    assert 'name="MONTHLY_INCOME_MAD" type="number" min="0" step="any"' in html
+    assert 'name="AVG_ACCOUNT_BALANCE_MAD" type="number" step="any"' in html
+    assert 'name="AVG_ACCOUNT_BALANCE_MAD" type="number" min="0"' not in html
+
+
 def test_negative_average_account_balance_is_valid_overdraft_feature():
     from src.web.app import validate_features
     features = sample_features()

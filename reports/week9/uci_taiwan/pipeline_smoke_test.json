@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "n_train": 1200,
+  "n_validation": 400,
+  "validation_group_overlap": 0,
+  "holdout_rows_excluded": 6000
+}

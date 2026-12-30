@@ -1,0 +1,12 @@
+{
+  "event_cutoffs_strictly_before_application": true,
+  "bureau_monthly": "MONTH_DATE < APPLICATION_DATE; latest and last-observation deltas",
+  "repayments": "both DUE_DATE and PAYMENT_DATE strictly before APPLICATION_DATE; delays and late indicators recomputed from dates",
+  "credit_history": "CREDIT_START_DATE strictly before APPLICATION_DATE; origination amount and term only; current status/arrears/balance excluded",
+  "assets_insurance": "excluded: no as-of/validity timestamp",
+  "financial_profiles": "baseline assumption retained; no timestamp in source",
+  "target_used_only_as_label": true,
+  "raw_csv_modified": false,
+  "historical_test_loaded": false,
+  "provenance": "synthetic dataset; no generator script located; timestamp filtering is the strongest observable PIT proxy, not audit-log proof"
+}

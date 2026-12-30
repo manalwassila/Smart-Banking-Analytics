@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "7e00b0b2f65f54e8aec4",
+  "displayName": "03 Analyse financière",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "7281ea77e2775ba59b49",
+    "type": "Default",
+    "parameters": []
+  }
+}

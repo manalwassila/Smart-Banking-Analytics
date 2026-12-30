@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a95f242e591851f79ca1",
+  "position": {
+    "x": 1080,
+    "y": 575,
+    "z": 3,
+    "height": 350,
+    "width": 790,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OOF Predictions"
+                    }
+                  },
+                  "Property": "Identifiant client"
+                }
+              },
+              "queryRef": "OOF Predictions.Identifiant client",
+              "nativeQueryRef": "Identifiant client",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OOF Predictions"
+                    }
+                  },
+                  "Property": "Pli d’évaluation"
+                }
+              },
+              "queryRef": "OOF Predictions.Pli d’évaluation",
+              "nativeQueryRef": "Pli d’évaluation",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OOF Predictions"
+                    }
+                  },
+                  "Property": "Probabilité de défaut"
+                }
+              },
+              "queryRef": "OOF Predictions.Probabilité de défaut",
+              "nativeQueryRef": "Probabilité de défaut",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OOF Predictions"
+                    }
+                  },
+                  "Property": "Défaut prédit"
+                }
+              },
+              "queryRef": "OOF Predictions.Défaut prédit",
+              "nativeQueryRef": "Défaut prédit",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OOF Predictions"
+                    }
+                  },
+                  "Property": "Défaut observé"
+                }
+              },
+              "queryRef": "OOF Predictions.Défaut observé",
+              "nativeQueryRef": "Défaut observé",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "OOF Predictions"
+                    }
+                  },
+                  "Property": "Résultat de classification"
+                }
+              },
+              "queryRef": "OOF Predictions.Résultat de classification",
+              "nativeQueryRef": "Résultat de classification",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Prédictions détaillées'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

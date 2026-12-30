@@ -2,82 +2,102 @@ table 'S6 Calibration Validation'
 	lineageTag: 739aacd96f8855dab7cf3a7ce817e0b4
 
 	column model
+		lineageTag: 9cf9ad7b-3574-4db3-80ba-3617a85482fb
 		isNameInferred
 		sourceColumn: [model]
 
 	column method
+		lineageTag: 804f9367-531a-4363-9a5e-b109129baf40
 		isNameInferred
 		sourceColumn: [method]
 
 	column threshold
+		lineageTag: 23ee1b9b-3978-4fa8-a54f-02aba502f1f2
 		isNameInferred
 		sourceColumn: [threshold]
 
 	column accuracy
+		lineageTag: 5e046ced-d171-49b8-8322-0b986a614d0a
 		isNameInferred
 		sourceColumn: [accuracy]
 
 	column precision_default
+		lineageTag: d93ae30e-1f92-4f6a-8e43-259dc7fb025b
 		isNameInferred
 		sourceColumn: [precision_default]
 
 	column recall_default
+		lineageTag: 5e7181c0-d272-4dde-ab94-8ab5afd2295a
 		isNameInferred
 		sourceColumn: [recall_default]
 
 	column f1_default
+		lineageTag: daf15d7d-defc-4b03-bd1a-60e7d46942dc
 		isNameInferred
 		sourceColumn: [f1_default]
 
 	column f2_default
+		lineageTag: 13fb28f9-cc4b-413d-bf04-1a1d31ff9014
 		isNameInferred
 		sourceColumn: [f2_default]
 
 	column false_positive_rate
+		lineageTag: 2fdec244-da3c-4968-add7-e619083894d0
 		isNameInferred
 		sourceColumn: [false_positive_rate]
 
 	column false_negative_rate
+		lineageTag: fd71ce03-e981-4a6d-89f6-860f17db61d8
 		isNameInferred
 		sourceColumn: [false_negative_rate]
 
 	column roc_auc
+		lineageTag: 3c7793ca-0c14-45fe-8ef6-8b0585f378e6
 		isNameInferred
 		sourceColumn: [roc_auc]
 
 	column pr_auc
+		lineageTag: b2b35d15-cc74-4690-b6be-eaea337fb092
 		isNameInferred
 		sourceColumn: [pr_auc]
 
 	column brier_score
+		lineageTag: eebb5ed4-fd26-41eb-aa00-0809fee644f1
 		isNameInferred
 		sourceColumn: [brier_score]
 
 	column log_loss
+		lineageTag: 67f2c557-a77f-4144-b0ac-b84bfb1945d9
 		isNameInferred
 		sourceColumn: [log_loss]
 
 	column tn
+		lineageTag: 47381798-5aed-4afa-9a3c-9c3effdc53e1
 		isNameInferred
 		sourceColumn: [tn]
 
 	column fp
+		lineageTag: cb2e04ca-aa20-45f7-ae68-cf641f1ddd23
 		isNameInferred
 		sourceColumn: [fp]
 
 	column fn
+		lineageTag: caffadf2-7a4d-4cb0-90ab-8e6e74b2cbf0
 		isNameInferred
 		sourceColumn: [fn]
 
 	column tp
+		lineageTag: 8819f3a7-2037-4bae-8578-461aefc8230e
 		isNameInferred
 		sourceColumn: [tp]
 
 	column calibration_fit_rows
+		lineageTag: 1583d634-5726-4932-9c5a-07e66763628f
 		isNameInferred
 		sourceColumn: [calibration_fit_rows]
 
 	column assessment_rows
+		lineageTag: 64f625b6-33bb-4d79-9102-f17f124debc7
 		isNameInferred
 		sourceColumn: [assessment_rows]
 

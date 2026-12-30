@@ -1,0 +1,26 @@
+{
+  "determination": "The previous tuning runs were manually interrupted after prolonged periods with no visible completed-candidate output. No Python exception, OOM message, or memory exhaustion event was captured; therefore memory saturation cannot be claimed as the cause.",
+  "evidence": [
+    {
+      "run": "initial search",
+      "design": "RandomizedSearchCV 15 candidates per finalist x 3 stratified folds; n_jobs=3; progress verbosity disabled; cv_results and CSV written only after search.fit returned and finalist loop completed."
+    },
+    {
+      "run": "reduced search",
+      "design": "RandomizedSearchCV 5 candidates per finalist x 3 folds; n_jobs=1; verbose announced 15 total fits, but no persisted per-fold/per-candidate checkpoints existed. The run was manually interrupted while the first finalist search was still in fit; no completed results could be recovered."
+    },
+    {
+      "run": "post-fit diagnostic tail",
+      "design": "Threshold search originally evaluated each unique probability separately by repeatedly recomputing all metrics; this quadratic loop was replaced with a vectorized cumulative-count implementation and then produced complete threshold metrics."
+    }
+  ],
+  "conclusion": "The exact operational failure was lack of observable, resumable checkpoints combined with a blocking multi-fit search that had not returned before manual interruption. The available logs do not prove OOM or CPU saturation. The new runner sets one native thread, saves every fold and completed configuration, and skips saved work on restart.",
+  "hardware_at_advanced_run": {
+    "ram_total_gib": 15.73,
+    "ram_available_gib": 5.06,
+    "logical_cpus": 12,
+    "threads_per_fit": 1
+  },
+  "previous_trials_recoverable": false,
+  "test_holdout_used_by_new_run": false
+}

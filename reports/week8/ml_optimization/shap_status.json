@@ -1,0 +1,8 @@
+{
+  "available": true,
+  "explainer": "LinearExplainer",
+  "candidate": "A_logistic_plain",
+  "output": "Raw model output before sigmoid calibration; not a decomposition of calibrated default probability",
+  "rows_explained": 350,
+  "causal_interpretation": false
+}

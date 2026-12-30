@@ -1,0 +1,18 @@
+{
+  "development_rows": 24000,
+  "historical_holdout_rows_excluded": 6000,
+  "outer_folds": 3,
+  "inner_folds": 3,
+  "grouping": "exact raw 23-predictor profile, ID and TARGET excluded",
+  "threshold": "internal OOF F1 maximum subject to FPR <= 0.20",
+  "specialist_gate": "at least one strictly positive code in PAY_0, PAY_2..PAY_6",
+  "features": "67 existing plus signed logs, robust quantiles/medians/ratios, interactions and changes",
+  "status_encodings": [
+    "onehot",
+    "ordinal",
+    "severity"
+  ],
+  "optuna_trials_per_model_outer_fold": 2,
+  "holdout_metrics_opened": false,
+  "tuning_uses_external_folds": false
+}

@@ -1,0 +1,11 @@
+{
+  "models": [
+    "LightGBM screen",
+    "Random Forest regularized Optuna",
+    "XGBoost Optuna"
+  ],
+  "mean_pairwise_probability_correlation": 0.9886163485492706,
+  "stacking_tested": false,
+  "stacking_decision": "No meta-model fit; correlations/ensemble OOF scores are reported first, and any same-OOF comparison remains exploratory.",
+  "use_test": false
+}

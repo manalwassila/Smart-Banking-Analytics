@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ae52aae790895ee0b647",
+  "displayName": "02 Analyse des clients",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "cef3b2500a4c578b969c",
+    "type": "Default",
+    "parameters": []
+  }
+}

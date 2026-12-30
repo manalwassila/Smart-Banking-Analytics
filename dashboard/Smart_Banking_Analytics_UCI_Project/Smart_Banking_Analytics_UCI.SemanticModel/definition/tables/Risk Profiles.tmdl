@@ -1,0 +1,89 @@
+table 'Risk Profiles'
+	lineageTag: 438beec2-199b-48e7-840f-781d5c9f9b28
+
+	column 'Code sexe'
+		dataType: int64
+		isHidden
+		lineageTag: f9da2702-76c6-4f1f-b592-d4ea984930df
+		summarizeBy: none
+		sourceColumn: sex
+
+	column 'Code études'
+		dataType: int64
+		isHidden
+		lineageTag: a7a281ea-82af-45d6-9eb2-a9ecc584adce
+		summarizeBy: none
+		sourceColumn: education
+
+	column 'Code situation matrimoniale'
+		dataType: int64
+		isHidden
+		lineageTag: 9c0b2633-1504-4154-a282-3df891bcde45
+		summarizeBy: none
+		sourceColumn: marriage
+
+	column 'Code tranche d’âge'
+		dataType: int64
+		isHidden
+		lineageTag: f49580d2-1f63-4807-aab7-d2a2bd15c9d3
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column 'Effectif clients'
+		dataType: int64
+		lineageTag: ddf39fb5-33a8-43db-9b97-cc83bba98393
+		summarizeBy: sum
+		sourceColumn: clients
+
+	column 'Taux de défaut observé'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: da9114de-84f4-4bf9-88be-e85bd4fd1b1c
+		summarizeBy: sum
+		sourceColumn: observed_default_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexe
+		dataType: string
+		lineageTag: 45f04c45-403f-48cd-bea8-a3b540b429ce
+		summarizeBy: none
+		sourceColumn: sex_label
+		sortByColumn: 'Code sexe'
+
+	column 'Niveau d’études'
+		dataType: string
+		lineageTag: 84d0c080-c08c-4472-bb8a-201267522a93
+		summarizeBy: none
+		sourceColumn: education_label
+		sortByColumn: 'Code études'
+
+	column 'Situation matrimoniale'
+		dataType: string
+		lineageTag: c9c8dbf8-3317-423e-95e2-a24f815849ae
+		summarizeBy: none
+		sourceColumn: marriage_label
+		sortByColumn: 'Code situation matrimoniale'
+
+	column 'Tranche d’âge'
+		dataType: string
+		lineageTag: 857ff637-b671-457e-b092-92cbc8aef85a
+		summarizeBy: none
+		sourceColumn: age_band_label
+		sortByColumn: 'Code tranche d’âge'
+
+	partition 'Risk Profiles' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_risk_profiles"]}[Data],
+				    Étape1 = Table.AddColumn(Data, "sex_label", each if [sex] = 1 then "Homme" else if [sex] = 2 then "Femme" else "Code non documenté (" & Text.From([sex]) & ")", type text),
+				    Étape2 = Table.AddColumn(Étape1, "education_label", each if [education] = 1 then "Études supérieures" else if [education] = 2 then "Université" else if [education] = 3 then "Lycée" else if [education] = 4 then "Autres" else if [education] = 5 then "Inconnu (code UCI 5)" else if [education] = 6 then "Inconnu (code UCI 6)" else "Code non documenté (" & Text.From([education]) & ")", type text),
+				    Étape3 = Table.AddColumn(Étape2, "marriage_label", each if [marriage] = 1 then "Marié(e)" else if [marriage] = 2 then "Célibataire" else if [marriage] = 3 then "Autre" else "Code non documenté (" & Text.From([marriage]) & ")", type text),
+				    Étape4 = Table.AddColumn(Étape3, "age_band_label", each if [age_band] = 1 then "18–28 ans" else if [age_band] = 2 then "29–38 ans" else if [age_band] = 3 then "39–48 ans" else if [age_band] = 4 then "49–59 ans" else if [age_band] = 5 then "60–69 ans" else if [age_band] = 6 then "70–79 ans" else "Âge hors des bornes", type text)
+				in
+				    Étape4
+
+	annotation PBI_ResultType = Table
+

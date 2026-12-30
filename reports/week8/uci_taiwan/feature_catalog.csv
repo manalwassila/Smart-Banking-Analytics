@@ -1,0 +1,68 @@
+feature,group,formula,sensitive
+LIMIT_BAL,raw,UCI source column,False
+SEX,raw,UCI source column,True
+EDUCATION,raw,UCI source column,True
+MARRIAGE,raw,UCI source column,True
+AGE,raw,UCI source column,True
+PAY_0,raw,UCI source column,False
+PAY_2,raw,UCI source column,False
+PAY_3,raw,UCI source column,False
+PAY_4,raw,UCI source column,False
+PAY_5,raw,UCI source column,False
+PAY_6,raw,UCI source column,False
+BILL_AMT1,raw,UCI source column,False
+BILL_AMT2,raw,UCI source column,False
+BILL_AMT3,raw,UCI source column,False
+BILL_AMT4,raw,UCI source column,False
+BILL_AMT5,raw,UCI source column,False
+BILL_AMT6,raw,UCI source column,False
+PAY_AMT1,raw,UCI source column,False
+PAY_AMT2,raw,UCI source column,False
+PAY_AMT3,raw,UCI source column,False
+PAY_AMT4,raw,UCI source column,False
+PAY_AMT5,raw,UCI source column,False
+PAY_AMT6,raw,UCI source column,False
+bill_amt1_to_limit,engineered,BILL_AMT1 / LIMIT_BAL; undefined denominator remains missing,False
+bill_amt2_to_limit,engineered,BILL_AMT2 / LIMIT_BAL; undefined denominator remains missing,False
+bill_amt3_to_limit,engineered,BILL_AMT3 / LIMIT_BAL; undefined denominator remains missing,False
+bill_amt4_to_limit,engineered,BILL_AMT4 / LIMIT_BAL; undefined denominator remains missing,False
+bill_amt5_to_limit,engineered,BILL_AMT5 / LIMIT_BAL; undefined denominator remains missing,False
+bill_amt6_to_limit,engineered,BILL_AMT6 / LIMIT_BAL; undefined denominator remains missing,False
+bill_mean_to_limit,engineered,mean(BILL_AMT1..6) / LIMIT_BAL,False
+bill_max_to_limit,engineered,max(BILL_AMT1..6) / LIMIT_BAL,False
+bill_std_to_limit,engineered,sample_std(BILL_AMT1..6) / LIMIT_BAL,False
+pay_amt1_to_limit,engineered,PAY_AMT1 / LIMIT_BAL,False
+pay_amt1_to_same_index_bill,engineered,"PAY_AMT1 / BILL_AMT1; aligned UCI monthly index, descriptive only, not contractual coverage",False
+pay_amt2_to_limit,engineered,PAY_AMT2 / LIMIT_BAL,False
+pay_amt2_to_same_index_bill,engineered,"PAY_AMT2 / BILL_AMT2; aligned UCI monthly index, descriptive only, not contractual coverage",False
+pay_amt3_to_limit,engineered,PAY_AMT3 / LIMIT_BAL,False
+pay_amt3_to_same_index_bill,engineered,"PAY_AMT3 / BILL_AMT3; aligned UCI monthly index, descriptive only, not contractual coverage",False
+pay_amt4_to_limit,engineered,PAY_AMT4 / LIMIT_BAL,False
+pay_amt4_to_same_index_bill,engineered,"PAY_AMT4 / BILL_AMT4; aligned UCI monthly index, descriptive only, not contractual coverage",False
+pay_amt5_to_limit,engineered,PAY_AMT5 / LIMIT_BAL,False
+pay_amt5_to_same_index_bill,engineered,"PAY_AMT5 / BILL_AMT5; aligned UCI monthly index, descriptive only, not contractual coverage",False
+pay_amt6_to_limit,engineered,PAY_AMT6 / LIMIT_BAL,False
+pay_amt6_to_same_index_bill,engineered,"PAY_AMT6 / BILL_AMT6; aligned UCI monthly index, descriptive only, not contractual coverage",False
+payment_sum_to_limit,engineered,sum(PAY_AMT1..6) / LIMIT_BAL,False
+payment_mean_to_limit,engineered,mean(PAY_AMT1..6) / LIMIT_BAL,False
+payment_sum_to_bill_sum,engineered,sum(PAY_AMT1..6) / sum(BILL_AMT1..6),False
+positive_delay_month_count,engineered,"count(PAY_0,PAY_2..PAY_6 > 0)",False
+max_positive_delay_months,engineered,"max(max(PAY status,0)); positive codes are delay months per UCI definition",False
+latest_positive_delay_months,engineered,"max(PAY_0,0), PAY_0 is September 2005",False
+latest_minus_oldest_status,engineered,PAY_0 - PAY_6; September minus April 2005 status code,False
+any_delay_indicator,engineered,"1 if any documented payment-status code > 0, else 0",False
+bill_change_1_2,engineered,BILL_AMT1 - BILL_AMT2,False
+bill_change_ratio_1_2,engineered,(BILL_AMT1 - BILL_AMT2) / BILL_AMT2,False
+bill_change_2_3,engineered,BILL_AMT2 - BILL_AMT3,False
+bill_change_ratio_2_3,engineered,(BILL_AMT2 - BILL_AMT3) / BILL_AMT3,False
+bill_change_3_4,engineered,BILL_AMT3 - BILL_AMT4,False
+bill_change_ratio_3_4,engineered,(BILL_AMT3 - BILL_AMT4) / BILL_AMT4,False
+bill_change_4_5,engineered,BILL_AMT4 - BILL_AMT5,False
+bill_change_ratio_4_5,engineered,(BILL_AMT4 - BILL_AMT5) / BILL_AMT5,False
+bill_change_5_6,engineered,BILL_AMT5 - BILL_AMT6,False
+bill_change_ratio_5_6,engineered,(BILL_AMT5 - BILL_AMT6) / BILL_AMT6,False
+payment_change_1_2,engineered,PAY_AMT1 - PAY_AMT2,False
+payment_change_2_3,engineered,PAY_AMT2 - PAY_AMT3,False
+payment_change_3_4,engineered,PAY_AMT3 - PAY_AMT4,False
+payment_change_4_5,engineered,PAY_AMT4 - PAY_AMT5,False
+payment_change_5_6,engineered,PAY_AMT5 - PAY_AMT6,False

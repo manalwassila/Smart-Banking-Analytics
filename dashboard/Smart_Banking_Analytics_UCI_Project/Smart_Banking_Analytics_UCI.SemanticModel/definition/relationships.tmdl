@@ -1,0 +1,26 @@
+relationship 708535bb-fc98-402f-a078-233e0bbea1b1
+	fromColumn: 'Monthly History'.'Identifiant client'
+	toColumn: 'Client Profile'.'Identifiant client'
+
+relationship b83b8b5e-444e-4303-ad10-4f732dcbfd92
+	fromColumn: 'OOF Predictions'.'Identifiant client'
+	toColumn: 'Client Profile'.'Identifiant client'
+
+relationship 416f97e9-3a8b-4c4c-b639-d9c371e1ed43
+	fromColumn: 'OOF Predictions'.'Identifiant modèle'
+	toColumn: 'Model Registry'.'Identifiant modèle'
+
+relationship 007c4356-bcda-454d-9711-326c4ee0df79
+	fromColumn: 'Model Metrics'.'Identifiant modèle'
+	toColumn: 'Model Registry'.'Identifiant modèle'
+
+relationship 5311036c-17ff-49d8-8e6a-915e714e4a5b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Model Registry'.'Date de création'
+	toColumn: LocalDateTable_1186cf0d-fd68-4e0e-9358-92b51139ec8f.Date
+
+relationship 1dd3548f-0769-4a8e-bc05-9f9f58e194da
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Historique des analyses'.'Date de création'
+	toColumn: LocalDateTable_f446dc39-f7d0-4f04-9c30-33e7d1ddc2e7.Date
+

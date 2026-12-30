@@ -1,0 +1,9 @@
+variable_or_group,candidate_formula,mismatch_count_50000_rows,decision
+HOUSEHOLD_MONTHLY_INCOME_MAD,MONTHLY_INCOME_MAD + ADDITIONAL_MONTHLY_INCOME_MAD,0,Exact duplicate of engineered household income; omit from C/D.
+TOTAL_MONTHLY_COMMITMENTS_MAD,MONTHLY_EXPENSES_MAD + OTHER_MONTHLY_PAYMENTS_MAD,0,Exact duplicate of engineered total commitments; omit.
+DISPOSABLE_INCOME_MAD,HOUSEHOLD_MONTHLY_INCOME_MAD - TOTAL_MONTHLY_COMMITMENTS_MAD,0,Exact duplicate of engineered disposable income; omit.
+HOUSEHOLD_EXPENSE_RATIO,TOTAL_MONTHLY_COMMITMENTS_MAD / HOUSEHOLD_MONTHLY_INCOME_MAD,0,Rounded duplicate of commitments/income ratio; omit.
+SAVINGS_TO_MONTHLY_INCOME,SAVINGS_MAD / HOUSEHOLD_MONTHLY_INCOME_MAD,0,Formula reproduces to tolerance; add one non-duplicate ratio to C (temporal availability still uncertain).
+BANK_TENURE_YEARS,No source time series available,NA,"Potential stability proxy, but stored in client snapshot without validity date; excluded."
+income_stability,Within-person variation across prior dated income observations,NA,"No repeated dated income history exists; not measurable, not fabricated."
+SAVINGS_TO_EXISTING_DEBT,SAVINGS_MAD / EXISTING_DEBT_MAD,NA,Exploratory engineered ratio; debt periodicity/stock meaning undocumented; zero denominator -> missing.

@@ -1,0 +1,64 @@
+table 'Data Quality Summary'
+	lineageTag: 402f4d80-23df-4b5b-b68e-fde19e22d56f
+
+	column client_rows
+		dataType: int64
+		lineageTag: 86a87729-5238-4bda-8930-4e0128ea0218
+		summarizeBy: sum
+		sourceColumn: client_rows
+
+	column unique_client_ids
+		dataType: int64
+		lineageTag: 0dd00fbb-0759-40e5-82c3-59614dbe8e96
+		summarizeBy: sum
+		sourceColumn: unique_client_ids
+
+	column monthly_history_rows
+		dataType: int64
+		lineageTag: f2ce710e-abfe-4da3-9119-326c47ce9ef3
+		summarizeBy: sum
+		sourceColumn: monthly_history_rows
+
+	column outcome_rows
+		dataType: int64
+		lineageTag: b782ad5a-112d-4618-b9ac-3864aa8ece6b
+		summarizeBy: sum
+		sourceColumn: outcome_rows
+
+	column 'Minimum de variables'
+		dataType: int64
+		lineageTag: 4c839a36-1c21-4bb7-a5fd-ed4bc0d75b8c
+		summarizeBy: none
+		sourceColumn: min_feature_count
+
+	column 'Maximum de variables'
+		dataType: int64
+		lineageTag: 19282866-0c3c-4a6a-ae41-c2be535b08a3
+		summarizeBy: none
+		sourceColumn: max_feature_count
+
+	column 'Cellules sources manquantes'
+		dataType: int64
+		lineageTag: 96c17c61-0423-4900-b875-da6b4ec1140b
+		summarizeBy: sum
+		sourceColumn: source_null_cells_by_row
+
+	column 'Profils identiques répétés'
+		dataType: double
+		lineageTag: 2cdce0d5-92ab-449e-babc-51781f8e3b51
+		summarizeBy: sum
+		sourceColumn: repeated_profile_rows
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Data Quality Summary' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5432", "smart_banking_db"),
+				    Data = Source{[Schema="uci_taiwan",Item="v_data_quality_summary"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

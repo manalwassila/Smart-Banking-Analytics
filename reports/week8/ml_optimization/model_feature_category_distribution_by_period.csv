@@ -1,0 +1,28 @@
+feature,partition,category,share,count
+CREDIT_TYPE,train,Personnel,0.4006315439587834,12053
+CREDIT_TYPE,train,Immobilier,0.19810536812364965,5960
+CREDIT_TYPE,train,Automobile,0.18115339870367292,5450
+CREDIT_TYPE,train,Équipement,0.11876350340701346,3573
+CREDIT_TYPE,train,Trésorerie,0.10134618580688051,3049
+CREDIT_TYPE,validation,Personnel,0.4025278058645096,3981
+CREDIT_TYPE,validation,Immobilier,0.19352881698685542,1914
+CREDIT_TYPE,validation,Automobile,0.1846309403437816,1826
+CREDIT_TYPE,validation,Équipement,0.12062689585439838,1193
+CREDIT_TYPE,validation,Trésorerie,0.09868554095045501,976
+CREDIT_TYPE,historical_test_previously_consulted,Personnel,0.40079800498753115,4018
+CREDIT_TYPE,historical_test_previously_consulted,Immobilier,0.2005985037406484,2011
+CREDIT_TYPE,historical_test_previously_consulted,Automobile,0.1742643391521197,1747
+CREDIT_TYPE,historical_test_previously_consulted,Équipement,0.11930174563591023,1196
+CREDIT_TYPE,historical_test_previously_consulted,Trésorerie,0.10503740648379052,1053
+INCOME_SOURCE,train,Salaire,0.5808874854578694,17476
+INCOME_SOURCE,train,Activité indépendante,0.32195446235665615,9686
+INCOME_SOURCE,train,Aucun,0.06840618248296493,2058
+INCOME_SOURCE,train,Pension,0.028751869702509557,865
+INCOME_SOURCE,validation,Salaire,0.5867542972699696,5803
+INCOME_SOURCE,validation,Activité indépendante,0.319211324570273,3157
+INCOME_SOURCE,validation,Aucun,0.06703741152679474,663
+INCOME_SOURCE,validation,Pension,0.02699696663296259,267
+INCOME_SOURCE,historical_test_previously_consulted,Salaire,0.5778553615960099,5793
+INCOME_SOURCE,historical_test_previously_consulted,Activité indépendante,0.3227930174563591,3236
+INCOME_SOURCE,historical_test_previously_consulted,Aucun,0.06783042394014963,680
+INCOME_SOURCE,historical_test_previously_consulted,Pension,0.031521197007481294,316

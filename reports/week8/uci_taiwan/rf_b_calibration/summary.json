@@ -1,0 +1,155 @@
+[
+  {
+    "method": "raw",
+    "median_inner_threshold": 0.2267833036,
+    "accuracy": 0.765375,
+    "precision": 0.4769010043,
+    "recall": 0.6261066114,
+    "f1": 0.5414121671,
+    "f2": 0.5892363327,
+    "specificity": 0.8049328554,
+    "fpr": 0.1950671446,
+    "confusion_matrix": [
+      [
+        15045,
+        3646
+      ],
+      [
+        1985,
+        3324
+      ]
+    ],
+    "roc_auc": 0.7826735593,
+    "average_precision": 0.5545834711,
+    "brier": 0.1339469524,
+    "log_loss": 0.4273723315,
+    "threshold_0_5_accuracy": 0.82125,
+    "threshold_0_5_precision": 0.6858810653,
+    "threshold_0_5_recall": 0.3541156527,
+    "threshold_0_5_f1": 0.4670807453,
+    "threshold_0_5_f2": 0.3920423739,
+    "threshold_0_5_specificity": 0.953935049,
+    "threshold_0_5_fpr": 0.046064951,
+    "threshold_0_5_roc_auc": 0.7826735593,
+    "threshold_0_5_average_precision": 0.5545834711,
+    "threshold_0_5_brier": 0.1339469524,
+    "threshold_0_5_log_loss": 0.4273723315,
+    "thresholds_by_fold": [
+      0.2349510285,
+      0.220260575,
+      0.2267833036
+    ],
+    "threshold_0_5_confusion_matrix": [
+      [
+        17830,
+        861
+      ],
+      [
+        3429,
+        1880
+      ]
+    ]
+  },
+  {
+    "method": "sigmoid",
+    "median_inner_threshold": 0.2378787822,
+    "accuracy": 0.7689583333,
+    "precision": 0.4827686916,
+    "recall": 0.6227161424,
+    "f1": 0.543884182,
+    "f2": 0.5885913688,
+    "specificity": 0.8104970307,
+    "fpr": 0.1895029693,
+    "confusion_matrix": [
+      [
+        15149,
+        3542
+      ],
+      [
+        2003,
+        3306
+      ]
+    ],
+    "roc_auc": 0.7827791115,
+    "average_precision": 0.5531199753,
+    "brier": 0.1339512563,
+    "log_loss": 0.4274687028,
+    "threshold_0_5_accuracy": 0.82175,
+    "threshold_0_5_precision": 0.6823487796,
+    "threshold_0_5_recall": 0.3633452628,
+    "threshold_0_5_f1": 0.4741887906,
+    "threshold_0_5_f2": 0.40082284,
+    "threshold_0_5_specificity": 0.9519554866,
+    "threshold_0_5_fpr": 0.0480445134,
+    "threshold_0_5_roc_auc": 0.7827791115,
+    "threshold_0_5_average_precision": 0.5531199753,
+    "threshold_0_5_brier": 0.1339512563,
+    "threshold_0_5_log_loss": 0.4274687028,
+    "thresholds_by_fold": [
+      0.2408849255,
+      0.2378787822,
+      0.2285991572
+    ],
+    "threshold_0_5_confusion_matrix": [
+      [
+        17793,
+        898
+      ],
+      [
+        3380,
+        1929
+      ]
+    ]
+  },
+  {
+    "method": "isotonic",
+    "median_inner_threshold": 0.24,
+    "accuracy": 0.7688333333,
+    "precision": 0.4824702949,
+    "recall": 0.6195140328,
+    "f1": 0.5424707241,
+    "f2": 0.5862118134,
+    "specificity": 0.8112460543,
+    "fpr": 0.1887539457,
+    "confusion_matrix": [
+      [
+        15163,
+        3528
+      ],
+      [
+        2020,
+        3289
+      ]
+    ],
+    "roc_auc": 0.7793175807,
+    "average_precision": 0.5457272223,
+    "brier": 0.1349245349,
+    "log_loss": 0.4461467067,
+    "threshold_0_5_accuracy": 0.820375,
+    "threshold_0_5_precision": 0.6661118509,
+    "threshold_0_5_recall": 0.3769071388,
+    "threshold_0_5_f1": 0.4814146518,
+    "threshold_0_5_f2": 0.4127475248,
+    "threshold_0_5_specificity": 0.9463378096,
+    "threshold_0_5_fpr": 0.0536621904,
+    "threshold_0_5_roc_auc": 0.7793175807,
+    "threshold_0_5_average_precision": 0.5457272223,
+    "threshold_0_5_brier": 0.1349245349,
+    "threshold_0_5_log_loss": 0.4461467067,
+    "thresholds_by_fold": [
+      0.21875,
+      0.24,
+      0.2781886132
+    ],
+    "threshold_0_5_confusion_matrix": [
+      [
+        17688,
+        1003
+      ],
+      [
+        3308,
+        2001
+      ]
+    ]
+  }
+]

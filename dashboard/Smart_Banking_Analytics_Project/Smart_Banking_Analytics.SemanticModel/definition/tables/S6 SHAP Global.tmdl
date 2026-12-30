@@ -2,10 +2,12 @@ table 'S6 SHAP Global'
 	lineageTag: e2099eb179a750d383615bf0ea925156
 
 	column feature
+		lineageTag: 3efc31c4-b74c-4adc-bcbb-53649c765ac2
 		isNameInferred
 		sourceColumn: [feature]
 
 	column mean_absolute_shap_probability
+		lineageTag: 881e15c6-4c90-48cf-b0bb-c4461ffe07db
 		isNameInferred
 		sourceColumn: [mean_absolute_shap_probability]
 

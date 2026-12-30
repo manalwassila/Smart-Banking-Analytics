@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "df1a36e0b9065fa9b913",
+  "displayName": "07 IA explicable et erreurs",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "63627ccfa14758abbd01",
+    "type": "Default",
+    "parameters": []
+  }
+}

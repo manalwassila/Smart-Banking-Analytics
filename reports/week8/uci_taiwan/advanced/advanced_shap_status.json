@@ -1,0 +1,7 @@
+{
+  "available": true,
+  "model": "Optuna LightGBM fit on development only",
+  "rows_explained": 400,
+  "features_after_preprocessing": 147,
+  "use_test": false
+}
